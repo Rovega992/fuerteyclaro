@@ -1,15 +1,14 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
-
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\Admin\DashboardController;
 
 
 /*
 |--------------------------------------------------------------------------
-| RUTAS PÚBLICAS
+| Sitio web público
 |--------------------------------------------------------------------------
 */
 
@@ -22,54 +21,56 @@ Route::get('/', function () {
 
 /*
 |--------------------------------------------------------------------------
-| INTERNACIONALIZACIÓN
+| Internacionalización
 |--------------------------------------------------------------------------
 */
 
-Route::get('/language/{locale}', [LanguageController::class, 'switchLanguage'])
+Route::get('/language/{locale}', [
+    LanguageController::class,
+    'switchLanguage'
+])
     ->whereIn('locale', ['es', 'en'])
     ->name('language.switch');
 
 
 /*
 |--------------------------------------------------------------------------
-| AUTENTICACIÓN - USUARIOS NO AUTENTICADOS
+| Autenticación - Usuarios invitados
 |--------------------------------------------------------------------------
 */
 
 Route::middleware('guest')->group(function () {
 
-    // Mostrar formulario de inicio de sesión.
+    Route::get('/login', [
+        AuthController::class,
+        'showLogin'
+    ])->name('login');
 
-    Route::get('/login', [AuthController::class, 'showLogin'])
-        ->name('login');
-
-
-    // Procesar inicio de sesión.
-
-    Route::post('/login', [AuthController::class, 'login'])
-        ->name('login.store');
+    Route::post('/login', [
+        AuthController::class,
+        'login'
+    ])->name('login.store');
 
 });
 
 
 /*
 |--------------------------------------------------------------------------
-| AUTENTICACIÓN - USUARIOS AUTENTICADOS
+| Usuarios autenticados
 |--------------------------------------------------------------------------
 */
 
 Route::middleware('auth')->group(function () {
 
-    // Cerrar sesión.
-
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
+    Route::post('/logout', [
+        AuthController::class,
+        'logout'
+    ])->name('logout');
 
 
     /*
     |--------------------------------------------------------------------------
-    | Redirección al panel correspondiente
+    | Redirección según el rol del usuario
     |--------------------------------------------------------------------------
     */
 
@@ -98,7 +99,7 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| PANEL DE ADMINISTRACIÓN
+| Panel de administración
 |--------------------------------------------------------------------------
 */
 
@@ -107,18 +108,23 @@ Route::prefix('admin')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
 
-        Route::get('/dashboard', function () {
+        /*
+        |--------------------------------------------------------------------------
+        | Dashboard
+        |--------------------------------------------------------------------------
+        */
 
-            return 'Panel de administración - Fuerte y Claro';
-
-        })->name('dashboard');
+        Route::get('/dashboard', [
+            DashboardController::class,
+            'index'
+        ])->name('dashboard');
 
     });
 
 
 /*
 |--------------------------------------------------------------------------
-| PANEL DE PROFESORES
+| Panel de profesores
 |--------------------------------------------------------------------------
 */
 
@@ -138,7 +144,7 @@ Route::prefix('profesor')
 
 /*
 |--------------------------------------------------------------------------
-| PANEL DE ESTUDIANTES
+| Panel de estudiantes
 |--------------------------------------------------------------------------
 */
 

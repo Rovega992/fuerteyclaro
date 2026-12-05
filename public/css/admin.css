@@ -1,0 +1,1150 @@
+/*
+|--------------------------------------------------------------------------
+| FUERTE Y CLARO
+| Panel de administración
+|--------------------------------------------------------------------------
+*/
+
+/* =========================================================
+   1. VARIABLES DEL PANEL
+   ========================================================= */
+
+.admin-body {
+    --admin-sidebar-width: 260px;
+    --admin-sidebar-collapsed-width: 80px;
+    --admin-topbar-height: 72px;
+    --admin-content-max-width: 1600px;
+    --admin-sidebar-text: var(--fc-marfil);
+    --admin-sidebar-muted: var(--fc-arena);
+    --admin-sidebar-hover: rgba(255, 255, 255, 0.07);
+    --admin-sidebar-active: rgba(255, 255, 255, 0.12);
+    --admin-sidebar-border: rgba(255, 255, 255, 0.12);
+
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fc-marfil);
+    color: var(--fc-texto);
+    font-family: var(--fc-font-textos);
+    font-size: 0.925rem;
+}
+
+
+/* =========================================================
+   2. ESTRUCTURA GENERAL
+   ========================================================= */
+
+.admin-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-left: var(--admin-sidebar-width);
+    transition: margin-left 220ms ease;
+}
+
+.admin-content {
+    flex: 1;
+    width: 100%;
+    padding: 2rem;
+}
+
+.admin-content-inner {
+    width: 100%;
+    max-width: var(--admin-content-max-width);
+    margin: 0 auto;
+}
+
+
+/* =========================================================
+   3. MENÚ LATERAL
+   ========================================================= */
+
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+
+    display: flex;
+    flex-direction: column;
+
+    width: var(--admin-sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+
+    background: var(--fc-oliva);
+    color: var(--admin-sidebar-text);
+
+    overflow: hidden;
+
+    transition:
+        width 220ms ease,
+        transform 220ms ease;
+}
+
+.admin-sidebar-header {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    min-height: var(--admin-topbar-height);
+    padding: 1.25rem 1.5rem;
+
+    border-bottom: 1px solid var(--admin-sidebar-border);
+}
+
+.admin-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    color: var(--fc-marfil);
+    text-decoration: none;
+}
+
+.admin-sidebar-brand:hover {
+    color: var(--fc-blanco);
+}
+
+.admin-brand-name {
+    font-family: var(--fc-font-titulos);
+    font-size: 1.85rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.admin-brand-short {
+    display: none;
+    font-family: var(--fc-font-titulos);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.admin-brand-subtitle {
+    margin-top: 0.4rem;
+
+    color: var(--admin-sidebar-muted);
+
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   4. NAVEGACIÓN LATERAL
+   ========================================================= */
+
+.admin-sidebar-nav {
+    flex: 1;
+    min-height: 0;
+
+    padding: 1.25rem 0.85rem;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.admin-nav-group {
+    margin-bottom: 1.5rem;
+}
+
+.admin-nav-group:last-child {
+    margin-bottom: 0;
+}
+
+.admin-nav-heading {
+    display: block;
+
+    margin: 0 0 0.65rem;
+    padding: 0 0.75rem;
+
+    color: var(--admin-sidebar-muted);
+
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.admin-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.admin-nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    width: 100%;
+    min-height: 43px;
+    padding: 0.7rem 0.8rem;
+
+    border: 0;
+    border-radius: var(--fc-radius-md, 8px);
+
+    background: transparent;
+    color: var(--admin-sidebar-text);
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: left;
+    text-decoration: none;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+.admin-nav-link .bi {
+    flex-shrink: 0;
+
+    width: 21px;
+
+    color: var(--admin-sidebar-muted);
+
+    font-size: 1.05rem;
+    text-align: center;
+}
+
+.admin-nav-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.admin-nav-link:hover {
+    background: var(--admin-sidebar-hover);
+    color: var(--fc-blanco);
+}
+
+.admin-nav-link.active {
+    background: var(--admin-sidebar-active);
+    color: var(--fc-blanco);
+    font-weight: 600;
+}
+
+.admin-nav-link.active::before {
+    position: absolute;
+    top: 9px;
+    bottom: 9px;
+    left: 0;
+
+    width: 3px;
+
+    border-radius: 0 3px 3px 0;
+    background: var(--fc-arena);
+
+    content: "";
+}
+
+.admin-nav-link.active .bi {
+    color: var(--fc-marfil);
+}
+
+.admin-nav-link.disabled,
+.admin-nav-link[aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+}
+
+.admin-nav-link:focus-visible {
+    outline: 2px solid var(--fc-arena);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   5. PIE DEL MENÚ LATERAL
+   ========================================================= */
+
+.admin-sidebar-footer {
+    flex-shrink: 0;
+
+    padding: 1rem 0.85rem;
+
+    border-top: 1px solid var(--admin-sidebar-border);
+}
+
+.admin-sidebar-footer form {
+    margin: 0;
+}
+
+.admin-logout-button {
+    cursor: pointer;
+}
+
+.admin-logout-button:hover {
+    background: rgba(166, 111, 80, 0.25);
+    color: var(--fc-blanco);
+}
+
+
+/* =========================================================
+   6. BARRA SUPERIOR
+   ========================================================= */
+
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    min-height: var(--admin-topbar-height);
+    padding: 0.75rem 2rem;
+
+    border-bottom: 1px solid var(--fc-borde);
+
+    background: var(--fc-blanco);
+}
+
+.admin-topbar-left,
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    min-width: 0;
+}
+
+.admin-topbar-title {
+    margin: 0;
+
+    color: var(--fc-cafe);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.admin-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: var(--fc-radius-md, 8px);
+
+    background: transparent;
+    color: var(--fc-cafe);
+
+    font-size: 1.15rem;
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.admin-icon-button:hover {
+    background: var(--fc-marfil);
+    border-color: var(--fc-borde);
+}
+
+.admin-icon-button:focus-visible {
+    outline: 2px solid var(--fc-terracota-oscuro);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   7. SELECTOR DE IDIOMA
+   ========================================================= */
+
+.admin-language {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.admin-language-link {
+    padding: 0.25rem;
+
+    color: var(--fc-texto-secundario);
+
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.admin-language-link:hover {
+    color: var(--fc-cafe);
+}
+
+.admin-language-link.active {
+    color: var(--fc-cafe);
+    font-weight: 700;
+}
+
+.admin-language-separator {
+    color: var(--fc-borde-control);
+    font-size: 0.75rem;
+}
+
+.admin-topbar-divider {
+    width: 1px;
+    height: 30px;
+
+    background: var(--fc-borde);
+}
+
+
+/* =========================================================
+   8. CUENTA DEL USUARIO
+   ========================================================= */
+
+.admin-user-button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    min-width: 0;
+    padding: 0.25rem;
+
+    border: 0;
+    border-radius: var(--fc-radius-md, 8px);
+
+    background: transparent;
+    color: var(--fc-texto);
+
+    text-align: left;
+    cursor: pointer;
+}
+
+.admin-user-button:hover {
+    background: var(--fc-marfil);
+}
+
+.admin-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid var(--fc-borde);
+    border-radius: 50%;
+
+    background: var(--fc-arena);
+    color: var(--fc-cafe-oscuro);
+
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.admin-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+
+    min-width: 0;
+}
+
+.admin-user-name {
+    max-width: 180px;
+
+    overflow: hidden;
+
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-user-role {
+    color: var(--fc-texto-secundario);
+    font-size: 0.72rem;
+}
+
+.admin-user-chevron {
+    margin-left: 0.25rem;
+    color: var(--fc-texto-secundario);
+    font-size: 0.7rem;
+}
+
+.admin-topbar .dropdown-menu {
+    min-width: 220px;
+    padding: 0.5rem;
+
+    border: 1px solid var(--fc-borde);
+    border-radius: var(--fc-radius-md, 8px);
+
+    background: var(--fc-blanco);
+    box-shadow: 0 8px 24px rgba(52, 61, 50, 0.08);
+}
+
+.admin-topbar .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.65rem 0.75rem;
+
+    border-radius: 4px;
+
+    color: var(--fc-texto);
+    font-size: 0.85rem;
+}
+
+.admin-topbar .dropdown-item:hover,
+.admin-topbar .dropdown-item:focus {
+    background: var(--fc-marfil);
+    color: var(--fc-cafe);
+}
+
+
+/* =========================================================
+   9. ENCABEZADOS DE PÁGINA
+   ========================================================= */
+
+.admin-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+}
+
+.admin-page-eyebrow {
+    display: block;
+
+    margin-bottom: 0.45rem;
+
+    color: var(--fc-terracota-oscuro);
+
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.admin-page-title {
+    margin: 0 0 0.35rem;
+
+    color: var(--fc-cafe);
+
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.2rem, 3vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.admin-page-description {
+    margin: 0;
+
+    color: var(--fc-texto-secundario);
+
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.admin-page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+
+/* =========================================================
+   10. TARJETAS GENERALES
+   ========================================================= */
+
+.admin-card {
+    height: 100%;
+
+    border: 1px solid var(--fc-borde);
+    border-radius: var(--fc-radius-lg, 12px);
+
+    background: var(--fc-blanco);
+    box-shadow: 0 2px 8px rgba(52, 61, 50, 0.035);
+}
+
+.admin-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    padding: 1.25rem 1.5rem;
+
+    border-bottom: 1px solid var(--fc-borde);
+}
+
+.admin-card-title {
+    margin: 0;
+
+    color: var(--fc-cafe);
+
+    font-family: var(--fc-font-titulos);
+    font-size: 1.55rem;
+    font-weight: 600;
+}
+
+.admin-card-subtitle {
+    margin: 0.25rem 0 0;
+
+    color: var(--fc-texto-secundario);
+    font-size: 0.8rem;
+}
+
+.admin-card-body {
+    padding: 1.5rem;
+}
+
+.admin-card-footer {
+    padding: 1rem 1.5rem;
+
+    border-top: 1px solid var(--fc-borde);
+}
+
+
+/* =========================================================
+   11. TARJETAS DE INDICADORES
+   ========================================================= */
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+
+    margin-bottom: 1.5rem;
+}
+
+.admin-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+
+    min-width: 0;
+    min-height: 170px;
+    padding: 1.25rem;
+
+    border: 1px solid var(--fc-borde);
+    border-radius: var(--fc-radius-lg, 12px);
+
+    background: var(--fc-blanco);
+}
+
+.admin-stat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: var(--fc-radius-md, 8px);
+
+    background: rgba(166, 111, 80, 0.12);
+    color: var(--fc-terracota-oscuro);
+
+    font-size: 1.2rem;
+}
+
+.admin-stat-label {
+    margin: 0;
+
+    color: var(--fc-texto-secundario);
+
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.admin-stat-value {
+    margin: 0;
+
+    color: var(--fc-cafe);
+
+    font-family: var(--fc-font-titulos);
+    font-size: 2.3rem;
+    font-weight: 600;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.admin-stat-detail {
+    margin: 0;
+
+    color: var(--fc-texto-secundario);
+
+    font-size: 0.73rem;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   12. DISTRIBUCIÓN DEL DASHBOARD
+   ========================================================= */
+
+.admin-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.admin-dashboard-grid > * {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   13. ESTADOS VACÍOS
+   ========================================================= */
+
+.admin-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    min-height: 210px;
+    padding: 2rem 1rem;
+
+    text-align: center;
+}
+
+.admin-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    background: var(--fc-marfil);
+    color: var(--fc-terracota-oscuro);
+
+    font-size: 1.5rem;
+}
+
+.admin-empty-title {
+    margin: 0;
+
+    color: var(--fc-cafe);
+
+    font-family: var(--fc-font-titulos);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.admin-empty-description {
+    max-width: 320px;
+    margin: 0;
+
+    color: var(--fc-texto-secundario);
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   14. TABLAS ADMINISTRATIVAS
+   ========================================================= */
+
+.admin-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    margin-bottom: 0;
+
+    color: var(--fc-texto);
+    font-size: 0.85rem;
+
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--fc-texto);
+    --bs-table-border-color: var(--fc-borde);
+    --bs-table-hover-bg: rgba(213, 191, 165, 0.15);
+}
+
+.admin-table thead th {
+    padding: 0.85rem 1rem;
+
+    border-bottom: 1px solid var(--fc-borde);
+
+    background: var(--fc-marfil);
+    color: var(--fc-cafe);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.admin-table tbody td {
+    padding: 0.9rem 1rem;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   15. FILTROS Y FORMULARIOS
+   ========================================================= */
+
+.admin-filters {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+
+    border: 1px solid var(--fc-borde);
+    border-radius: var(--fc-radius-lg, 12px);
+
+    background: var(--fc-blanco);
+}
+
+.admin-filters .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.admin-filters .form-control,
+.admin-filters .form-select {
+    min-height: 42px;
+    font-size: 0.85rem;
+}
+
+.admin-form-section {
+    margin-bottom: 1.5rem;
+}
+
+.admin-form-section-title {
+    margin-bottom: 1rem;
+
+    color: var(--fc-cafe);
+
+    font-family: var(--fc-font-titulos);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   16. PIE DE PÁGINA
+   ========================================================= */
+
+.admin-footer {
+    padding: 1.25rem 2rem;
+
+    border-top: 1px solid var(--fc-borde);
+
+    color: var(--fc-texto-secundario);
+
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.admin-footer p {
+    margin: 0;
+}
+
+
+/* =========================================================
+   17. MENÚ LATERAL CONTRAÍDO
+   ========================================================= */
+
+@media (min-width: 992px) {
+
+    .admin-body.sidebar-collapsed .admin-sidebar {
+        width: var(--admin-sidebar-collapsed-width);
+    }
+
+    .admin-body.sidebar-collapsed .admin-main {
+        margin-left: var(--admin-sidebar-collapsed-width);
+    }
+
+    .admin-body.sidebar-collapsed .admin-sidebar-header {
+        justify-content: center;
+        padding-inline: 0.5rem;
+    }
+
+    .admin-body.sidebar-collapsed .admin-brand-name,
+    .admin-body.sidebar-collapsed .admin-brand-subtitle,
+    .admin-body.sidebar-collapsed .admin-nav-heading,
+    .admin-body.sidebar-collapsed .admin-nav-label {
+        display: none;
+    }
+
+    .admin-body.sidebar-collapsed .admin-brand-short {
+        display: block;
+    }
+
+    .admin-body.sidebar-collapsed .admin-nav-link {
+        justify-content: center;
+        gap: 0;
+        padding-inline: 0.5rem;
+    }
+
+    .admin-body.sidebar-collapsed .admin-nav-link .bi {
+        font-size: 1.2rem;
+    }
+
+    .admin-body.sidebar-collapsed .admin-nav-group {
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+
+        border-bottom: 1px solid var(--admin-sidebar-border);
+    }
+
+    .admin-body.sidebar-collapsed .admin-nav-group:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+}
+
+
+/* =========================================================
+   18. FONDO DEL MENÚ MÓVIL
+   ========================================================= */
+
+.admin-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+
+    display: none;
+
+    background: rgba(37, 45, 36, 0.55);
+}
+
+.admin-mobile-close {
+    display: none;
+}
+
+
+/* =========================================================
+   19. DISEÑO RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 1399.98px) {
+
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1199.98px) {
+
+    .admin-content {
+        padding: 1.5rem;
+    }
+
+    .admin-topbar {
+        padding-inline: 1.5rem;
+    }
+
+    .admin-dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 991.98px) {
+
+    .admin-sidebar {
+        width: min(var(--admin-sidebar-width), 85vw);
+
+        transform: translateX(-100%);
+        visibility: hidden;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .admin-body.sidebar-open {
+        overflow: hidden;
+    }
+
+    .admin-body.sidebar-open .admin-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    .admin-body.sidebar-open .admin-sidebar-overlay {
+        display: block;
+    }
+
+    .admin-sidebar-header {
+        justify-content: space-between;
+    }
+
+    .admin-mobile-close {
+        display: inline-flex;
+        color: var(--fc-marfil);
+    }
+
+    .admin-mobile-close:hover {
+        background: var(--admin-sidebar-hover);
+        border-color: transparent;
+        color: var(--fc-blanco);
+    }
+
+    .admin-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .admin-body {
+        --admin-topbar-height: 64px;
+    }
+
+    .admin-topbar {
+        padding: 0.65rem 1rem;
+        gap: 0.5rem;
+    }
+
+    .admin-topbar-left,
+    .admin-topbar-right {
+        gap: 0.5rem;
+    }
+
+    .admin-topbar-title,
+    .admin-user-info,
+    .admin-user-chevron,
+    .admin-topbar-divider {
+        display: none;
+    }
+
+    .admin-content {
+        padding: 1.25rem 1rem;
+    }
+
+    .admin-page-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .admin-page-title {
+        font-size: 2.2rem;
+    }
+
+    .admin-page-description {
+        font-size: 0.85rem;
+    }
+
+    .admin-stats-grid {
+        gap: 0.75rem;
+    }
+
+    .admin-stat-card {
+        min-height: 150px;
+        padding: 1rem;
+        gap: 0.65rem;
+    }
+
+    .admin-stat-value {
+        font-size: 1.9rem;
+    }
+
+    .admin-stat-label {
+        font-size: 0.75rem;
+    }
+
+    .admin-stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .admin-card-header,
+    .admin-card-body,
+    .admin-card-footer {
+        padding: 1rem;
+    }
+
+    .admin-dashboard-grid {
+        gap: 1rem;
+    }
+
+    .admin-footer {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 359.98px) {
+
+    .admin-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* =========================================================
+   20. ACCESIBILIDAD
+   ========================================================= */
+
+.admin-body :focus-visible {
+    outline: 2px solid var(--fc-terracota-oscuro);
+    outline-offset: 3px;
+}
+
+.admin-sidebar :focus-visible {
+    outline-color: var(--fc-arena);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .admin-sidebar,
+    .admin-main,
+    .admin-nav-link,
+    .admin-icon-button {
+        transition: none;
+    }
+}
