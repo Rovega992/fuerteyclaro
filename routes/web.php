@@ -8,70 +8,61 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Public\HomeController;
 
 
 /*
 |--------------------------------------------------------------------------
-| Sitio web público
+| SITIO PÚBLICO
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', function () {
-
-    return view('welcome');
-
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 
 /*
 |--------------------------------------------------------------------------
-| Internacionalización
+| CAMBIO DE IDIOMA
 |--------------------------------------------------------------------------
 */
 
-Route::get('/language/{locale}', [
-    LanguageController::class,
-    'switchLanguage'
-])
+Route::get('/language/{locale}', [LanguageController::class, 'switchLanguage'])
     ->whereIn('locale', ['es', 'en'])
     ->name('language.switch');
 
 
 /*
 |--------------------------------------------------------------------------
-| Autenticación y registro público
+| RUTAS PARA VISITANTES NO AUTENTICADOS
 |--------------------------------------------------------------------------
-| Rutas disponibles únicamente para usuarios no autenticados.
 */
 
 Route::middleware('guest')->group(function () {
 
-    // Inicio de sesión
+    /*
+    |--------------------------------------------------------------------------
+    | Inicio de sesión
+    |--------------------------------------------------------------------------
+    */
 
-    Route::get('/login', [
-        AuthController::class,
-        'showLogin'
-    ])->name('login');
+    Route::get('/login', [AuthController::class, 'showLogin'])
+        ->name('login');
 
-
-    Route::post('/login', [
-        AuthController::class,
-        'login'
-    ])->name('login.store');
-
-
-    // Registro público de estudiantes
-
-    Route::get('/register', [
-        RegisterController::class,
-        'showRegister'
-    ])->name('register');
+    Route::post('/login', [AuthController::class, 'login'])
+        ->name('login.store');
 
 
-    Route::post('/register', [
-        RegisterController::class,
-        'register'
-    ])
+    /*
+    |--------------------------------------------------------------------------
+    | Registro público de estudiantes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::get('/register', [RegisterController::class, 'showRegister'])
+        ->name('register');
+
+    Route::post('/register', [RegisterController::class, 'register'])
         ->middleware('throttle:5,1')
         ->name('register.store');
 
@@ -80,32 +71,29 @@ Route::middleware('guest')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Cierre de sesión
+| CIERRE DE SESIÓN
 |--------------------------------------------------------------------------
 */
 
 Route::middleware('auth')->group(function () {
 
-    Route::post('/logout', [
-        AuthController::class,
-        'logout'
-    ])->name('logout');
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
 });
 
 
 /*
 |--------------------------------------------------------------------------
-| Usuarios autenticados y activos
+| RUTAS PARA USUARIOS AUTENTICADOS Y ACTIVOS
 |--------------------------------------------------------------------------
 */
 
 Route::middleware(['auth', 'active'])->group(function () {
 
-
     /*
     |--------------------------------------------------------------------------
-    | Redirección al panel correspondiente
+    | Redirección al panel correspondiente según el rol
     |--------------------------------------------------------------------------
     */
 
@@ -138,14 +126,23 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Verificación de correo electrónico
+    | VERIFICACIÓN DE CORREO ELECTRÓNICO
     |--------------------------------------------------------------------------
+    |
+    | Disponible para usuarios con rol de estudiante.
+    |
+    | La verificación no es obligatoria para ingresar al panel,
+    | pero será requerida para contratar servicios.
+    |
     */
 
     Route::middleware('role:estudiante')->group(function () {
 
-
-        // Pantalla de verificación
+        /*
+        |--------------------------------------------------------------------------
+        | Aviso de verificación pendiente
+        |--------------------------------------------------------------------------
+        */
 
         Route::get('/email/verify', function (Request $request) {
 
@@ -153,10 +150,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
                 return redirect()
                     ->route('estudiante.dashboard')
-                    ->with(
-                        'success',
-                        __('auth.verify_email_already_verified')
-                    );
+                    ->with('success', __('auth.verify_email_already_verified'));
 
             }
 
@@ -165,7 +159,11 @@ Route::middleware(['auth', 'active'])->group(function () {
         })->name('verification.notice');
 
 
-        // Procesar enlace firmado de verificación
+        /*
+        |--------------------------------------------------------------------------
+        | Confirmación del correo electrónico
+        |--------------------------------------------------------------------------
+        */
 
         Route::get('/email/verify/{id}/{hash}', function (
             EmailVerificationRequest $request
@@ -175,17 +173,18 @@ Route::middleware(['auth', 'active'])->group(function () {
 
             return redirect()
                 ->route('estudiante.dashboard')
-                ->with(
-                    'success',
-                    __('auth.verify_email_success')
-                );
+                ->with('success', __('auth.verify_email_success'));
 
         })
             ->middleware(['signed', 'throttle:6,1'])
             ->name('verification.verify');
 
 
-        // Reenviar correo de verificación
+        /*
+        |--------------------------------------------------------------------------
+        | Reenvío del correo de verificación
+        |--------------------------------------------------------------------------
+        */
 
         Route::post('/email/verification-notification', function (
             Request $request
@@ -195,10 +194,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
                 return redirect()
                     ->route('estudiante.dashboard')
-                    ->with(
-                        'success',
-                        __('auth.verify_email_already_verified')
-                    );
+                    ->with('success', __('auth.verify_email_already_verified'));
 
             }
 
@@ -210,17 +206,13 @@ Route::middleware(['auth', 'active'])->group(function () {
 
                 report($exception);
 
-                return back()->with(
-                    'error',
-                    __('auth.verify_email_error')
-                );
+                return back()
+                    ->with('error', __('auth.verify_email_error'));
 
             }
 
-            return back()->with(
-                'success',
-                __('auth.verify_email_resent')
-            );
+            return back()
+                ->with('success', __('auth.verify_email_resent'));
 
         })
             ->middleware('throttle:3,1')
@@ -231,7 +223,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Panel de administración
+    | PANEL DE ADMINISTRACIÓN
     |--------------------------------------------------------------------------
     */
 
@@ -240,19 +232,25 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->middleware('role:admin')
         ->group(function () {
 
-            Route::get('/dashboard', [
-                DashboardController::class,
-                'index'
-            ])->name('dashboard');
+            /*
+            |--------------------------------------------------------------------------
+            | Dashboard administrativo
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get('/dashboard', [DashboardController::class, 'index'])
+                ->name('dashboard');
 
         });
 
 
     /*
     |--------------------------------------------------------------------------
-    | Panel de profesores
+    | PANEL DE PROFESORES
     |--------------------------------------------------------------------------
+    |
     | Reservado para una futura etapa de desarrollo.
+    |
     */
 
     Route::prefix('profesor')
@@ -271,7 +269,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | Panel de estudiantes
+    | PANEL DE ESTUDIANTES
     |--------------------------------------------------------------------------
     */
 
@@ -280,12 +278,13 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->middleware('role:estudiante')
         ->group(function () {
 
-
             /*
             |--------------------------------------------------------------------------
-            | Panel principal
+            | Dashboard del estudiante
             |--------------------------------------------------------------------------
-            | No requiere correo electrónico verificado.
+            |
+            | Vista provisional hasta desarrollar el panel definitivo.
+            |
             */
 
             Route::get('/dashboard', function () {
@@ -293,15 +292,6 @@ Route::middleware(['auth', 'active'])->group(function () {
                 return 'Panel de estudiantes - Fuerte y Claro';
 
             })->name('dashboard');
-
-
-            /*
-            |--------------------------------------------------------------------------
-            | Contratación de servicios
-            |--------------------------------------------------------------------------
-            | Las futuras rutas comerciales estarán protegidas mediante
-            | la verificación de correo y la habilitación del estudiante.
-            */
 
         });
 

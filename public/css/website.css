@@ -1,0 +1,1579 @@
+/* ==========================================================================
+   FUERTE Y CLARO
+   Sitio web público - Landing Page
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. CONFIGURACIÓN GENERAL
+   ========================================================================== */
+
+.website-body {
+    --website-header-height: 88px;
+    --website-container-width: 1280px;
+    --website-section-spacing: 110px;
+    --website-transition: 250ms ease;
+
+    margin: 0;
+    background-color: var(--fc-marfil);
+    color: var(--fc-oliva);
+    font-family: var(--fc-font-textos);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+}
+
+html:has(.website-body) {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--website-header-height, 88px) + 16px);
+}
+
+.website-body *,
+.website-body *::before,
+.website-body *::after {
+    box-sizing: border-box;
+}
+
+.website-body [hidden] {
+    display: none !important;
+}
+
+.website-body img {
+    display: block;
+    max-width: 100%;
+}
+
+.website-body a {
+    transition:
+        color var(--website-transition),
+        background-color var(--website-transition),
+        border-color var(--website-transition);
+}
+
+.website-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.website-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.website-container {
+    width: 100%;
+    max-width: var(--website-container-width);
+    margin-inline: auto;
+    padding-inline: 32px;
+}
+
+.website-section {
+    position: relative;
+    padding-block: var(--website-section-spacing);
+    scroll-margin-top: calc(var(--website-header-height) + 16px);
+}
+
+.website-skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 2000;
+    padding: 12px 20px;
+    background-color: var(--fc-oliva);
+    color: var(--fc-marfil);
+}
+
+.website-flash-messages {
+    padding-top: 24px;
+}
+
+
+/* ==========================================================================
+   02. TIPOGRAFÍA Y ELEMENTOS COMPARTIDOS
+   ========================================================================== */
+
+.website-eyebrow {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--fc-terracota-oscuro);
+    font-family: var(--fc-font-textos);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.website-section-title {
+    margin: 0 0 24px;
+    color: var(--fc-oliva);
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.8rem, 4.8vw, 4.8rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+}
+
+.website-section-description {
+    max-width: 720px;
+    margin-bottom: 24px;
+    color: var(--fc-texto-secundario);
+    font-size: 1.05rem;
+    line-height: 1.85;
+}
+
+.website-section-header {
+    max-width: 780px;
+    margin-bottom: 56px;
+}
+
+.website-section-header-centered {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.website-section-header-centered .website-section-description {
+    margin-inline: auto;
+}
+
+.website-divider {
+    width: 64px;
+    height: 1px;
+    margin-block: 28px;
+    background-color: var(--fc-terracota);
+}
+
+.website-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fc-cafe);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.website-text-link:hover {
+    color: var(--fc-terracota-oscuro);
+}
+
+.website-text-link i {
+    transition: transform var(--website-transition);
+}
+
+.website-text-link:hover i {
+    transform: translateX(4px);
+}
+
+
+/* ==========================================================================
+   03. BOTONES
+   ========================================================================== */
+
+.website-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 13px 26px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-family: var(--fc-font-textos);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background-color var(--website-transition),
+        color var(--website-transition),
+        border-color var(--website-transition);
+}
+
+.website-btn-primary {
+    border-color: var(--fc-oliva);
+    background-color: var(--fc-oliva);
+    color: var(--fc-marfil);
+}
+
+.website-btn-primary:hover {
+    border-color: var(--fc-oliva-oscuro);
+    background-color: var(--fc-oliva-oscuro);
+    color: var(--fc-marfil);
+}
+
+.website-btn-outline {
+    border-color: var(--fc-oliva);
+    background-color: transparent;
+    color: var(--fc-oliva);
+}
+
+.website-btn-outline:hover {
+    background-color: var(--fc-oliva);
+    color: var(--fc-marfil);
+}
+
+.website-btn-light {
+    border-color: var(--fc-marfil);
+    background-color: var(--fc-marfil);
+    color: var(--fc-oliva);
+}
+
+.website-btn-light:hover {
+    border-color: var(--fc-arena);
+    background-color: var(--fc-arena);
+    color: var(--fc-oliva);
+}
+
+.website-btn:focus-visible,
+.website-body a:focus-visible,
+.website-body button:focus-visible {
+    outline: 2px solid var(--fc-terracota);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   04. BARRA DE NAVEGACIÓN
+   ========================================================================== */
+
+.website-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--fc-marfil);
+    border-bottom: 1px solid rgba(112, 71, 53, 0.12);
+    transition: box-shadow var(--website-transition);
+}
+
+.website-navbar.is-scrolled {
+    box-shadow: 0 4px 24px rgba(52, 61, 50, 0.08);
+}
+
+.website-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: var(--website-header-height);
+}
+
+.website-brand {
+    display: inline-flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--fc-oliva);
+    text-decoration: none;
+}
+
+.website-brand:hover {
+    color: var(--fc-cafe);
+}
+
+.website-brand-name {
+    font-family: var(--fc-font-titulos);
+    font-size: 2.1rem;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1;
+}
+
+.website-brand-tagline {
+    margin-top: 6px;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.website-brand-logo {
+    width: auto;
+    max-width: 190px;
+    max-height: 64px;
+    object-fit: contain;
+}
+
+.website-navbar-collapse {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.website-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.website-nav-link {
+    position: relative;
+    display: inline-block;
+    padding-block: 10px;
+    color: var(--fc-oliva);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.website-nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 1px;
+    background-color: var(--fc-terracota);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--website-transition);
+}
+
+.website-nav-link:hover,
+.website-nav-link.active {
+    color: var(--fc-cafe);
+}
+
+.website-nav-link:hover::after,
+.website-nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.website-navbar-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 16px;
+}
+
+.website-navbar-actions .website-btn {
+    min-height: 42px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+}
+
+.website-login-link {
+    color: var(--fc-oliva);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.website-login-link:hover {
+    color: var(--fc-terracota-oscuro);
+}
+
+.website-language {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+}
+
+.website-language-link {
+    color: var(--fc-texto-secundario);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.website-language-link.active {
+    color: var(--fc-oliva);
+    font-weight: 700;
+}
+
+.website-language-link:hover {
+    color: var(--fc-cafe);
+}
+
+.website-language-separator {
+    color: var(--fc-arena);
+    font-size: 0.75rem;
+}
+
+.website-navbar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--fc-borde);
+    border-radius: 4px;
+    background-color: transparent;
+    color: var(--fc-oliva);
+    font-size: 1.5rem;
+}
+
+
+/* ==========================================================================
+   05. INICIO - HERO
+   ========================================================================== */
+
+.website-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--website-header-height));
+    padding-block: 64px;
+    background-color: var(--fc-marfil);
+    scroll-margin-top: var(--website-header-height);
+}
+
+.website-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: clamp(40px, 6vw, 100px);
+}
+
+.website-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.website-hero-title {
+    margin: 0 0 30px;
+    color: var(--fc-oliva);
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(3.6rem, 6.5vw, 6.6rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+}
+
+.website-hero-title span {
+    display: block;
+}
+
+.website-hero-title em {
+    color: var(--fc-cafe);
+    font-weight: 500;
+}
+
+.website-hero-description {
+    max-width: 490px;
+    margin-bottom: 34px;
+    color: var(--fc-texto-secundario);
+    font-size: 1.08rem;
+    line-height: 1.85;
+}
+
+.website-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.website-hero-visual {
+    position: relative;
+    padding: 0 20px 20px 0;
+}
+
+.website-hero-visual::before {
+    position: absolute;
+    top: 20px;
+    right: 0;
+    bottom: 0;
+    left: 20px;
+    border: 1px solid var(--fc-terracota);
+    content: "";
+    pointer-events: none;
+}
+
+.website-hero-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 680px;
+    background-color: var(--fc-arena);
+    object-fit: cover;
+}
+
+.website-hero-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+    color: var(--fc-texto-secundario);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.website-hero-scroll:hover {
+    color: var(--fc-cafe);
+}
+
+
+/* ==========================================================================
+   06. LA PROPUESTA
+   ========================================================================== */
+
+.website-proposal {
+    background-color: var(--fc-blanco);
+}
+
+.website-proposal-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    align-items: center;
+    gap: clamp(40px, 7vw, 100px);
+}
+
+.website-proposal-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: var(--fc-arena);
+    object-fit: cover;
+}
+
+.website-proposal-intro {
+    margin-bottom: 24px;
+    color: var(--fc-cafe);
+    font-family: var(--fc-font-titulos);
+    font-size: 1.8rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.website-proposal-text {
+    margin-bottom: 20px;
+    color: var(--fc-texto-secundario);
+    line-height: 1.85;
+}
+
+.website-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px;
+    margin-top: 72px;
+}
+
+.website-pillar {
+    padding-top: 28px;
+    border-top: 1px solid var(--fc-arena);
+}
+
+.website-pillar-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 18px;
+    color: var(--fc-terracota-oscuro);
+    font-size: 1.8rem;
+}
+
+.website-pillar-title {
+    margin-bottom: 12px;
+    color: var(--fc-oliva);
+    font-family: var(--fc-font-titulos);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.website-pillar-description {
+    margin: 0;
+    color: var(--fc-texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.75;
+}
+
+
+/* ==========================================================================
+   07. LOS ENCUENTROS
+   ========================================================================== */
+
+.website-meetings {
+    background-color: var(--fc-arena);
+}
+
+.website-meetings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.website-meeting-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    height: 100%;
+    padding: clamp(28px, 4vw, 52px);
+    border: 1px solid rgba(112, 71, 53, 0.15);
+    border-radius: 4px;
+    background-color: var(--fc-marfil);
+    transition:
+        box-shadow var(--website-transition),
+        transform var(--website-transition);
+}
+
+.website-meeting-card:hover {
+    box-shadow: 0 12px 32px rgba(112, 71, 53, 0.08);
+    transform: translateY(-4px);
+}
+
+.website-meeting-icon {
+    margin-bottom: 24px;
+    color: var(--fc-cafe);
+    font-size: 2rem;
+}
+
+.website-meeting-label {
+    margin-bottom: 16px;
+    color: var(--fc-terracota-oscuro);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.website-meeting-title {
+    margin-bottom: 20px;
+    color: var(--fc-oliva);
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.2rem, 3.2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.website-meeting-description {
+    margin-bottom: 24px;
+    color: var(--fc-texto-secundario);
+    line-height: 1.75;
+}
+
+.website-meeting-features {
+    width: 100%;
+    margin: 0 0 30px;
+    padding: 0;
+    list-style: none;
+}
+
+.website-meeting-features li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-block: 10px;
+    border-bottom: 1px solid rgba(112, 71, 53, 0.12);
+    color: var(--fc-oliva);
+    font-size: 0.9rem;
+}
+
+.website-meeting-features i {
+    color: var(--fc-terracota-oscuro);
+}
+
+.website-meeting-card .website-text-link,
+.website-meeting-card .website-btn {
+    margin-top: auto;
+}
+
+.website-topics {
+    margin-top: 64px;
+    text-align: center;
+}
+
+.website-topics-title {
+    margin-bottom: 24px;
+    color: var(--fc-oliva);
+    font-family: var(--fc-font-titulos);
+    font-size: 2.2rem;
+    font-weight: 500;
+}
+
+.website-topics-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.website-topic {
+    display: inline-block;
+    padding: 8px 20px;
+    border: 1px solid rgba(112, 71, 53, 0.45);
+    border-radius: 50px;
+    color: var(--fc-cafe);
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================================================
+   08. QUIÉN SOY
+   ========================================================================== */
+
+.website-about {
+    background-color: var(--fc-marfil);
+}
+
+.website-about-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr;
+    align-items: center;
+    gap: clamp(40px, 8vw, 110px);
+}
+
+.website-about-visual {
+    position: relative;
+    padding: 0 0 20px 20px;
+}
+
+.website-about-visual::before {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    bottom: 0;
+    left: 0;
+    border: 1px solid var(--fc-terracota);
+    content: "";
+    pointer-events: none;
+}
+
+.website-about-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 620px;
+    background-color: var(--fc-arena);
+    object-fit: cover;
+    object-position: center;
+}
+
+.website-about-intro {
+    margin-bottom: 24px;
+    color: var(--fc-cafe);
+    font-family: var(--fc-font-titulos);
+    font-size: 1.85rem;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.website-about-text {
+    margin-bottom: 20px;
+    color: var(--fc-texto-secundario);
+    line-height: 1.85;
+}
+
+.website-about-quote {
+    margin: 32px 0 0;
+    padding: 8px 0 8px 24px;
+    border-left: 2px solid var(--fc-terracota);
+    color: var(--fc-cafe);
+    font-family: var(--fc-font-titulos);
+    font-size: 1.8rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+
+/* ==========================================================================
+   09. MEMBRESÍA
+   ========================================================================== */
+
+.website-membership {
+    background-color: var(--fc-oliva);
+    color: var(--fc-marfil);
+}
+
+.website-membership .website-eyebrow {
+    color: var(--fc-arena);
+}
+
+.website-membership .website-section-title {
+    color: var(--fc-marfil);
+}
+
+.website-membership .website-section-description {
+    color: var(--fc-arena);
+}
+
+.website-membership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.website-membership-card {
+    min-width: 0;
+    padding: 32px;
+    border: 1px solid rgba(213, 191, 165, 0.35);
+    border-radius: 4px;
+    background-color: rgba(243, 235, 221, 0.035);
+    text-align: left;
+    transition:
+        background-color var(--website-transition),
+        border-color var(--website-transition);
+}
+
+.website-membership-card:hover {
+    border-color: var(--fc-arena);
+    background-color: rgba(243, 235, 221, 0.07);
+}
+
+.website-membership-icon {
+    margin-bottom: 20px;
+    color: var(--fc-arena);
+    font-size: 1.8rem;
+}
+
+.website-membership-title {
+    margin-bottom: 16px;
+    color: var(--fc-marfil);
+    font-family: var(--fc-font-titulos);
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.website-membership-description {
+    margin: 0;
+    color: var(--fc-arena);
+    font-size: 0.95rem;
+    line-height: 1.75;
+}
+
+.website-membership-action {
+    margin-top: 48px;
+    text-align: center;
+}
+
+.website-membership-note {
+    margin: 18px 0 0;
+    color: var(--fc-arena);
+    font-size: 0.82rem;
+}
+
+
+/* ==========================================================================
+   10. CONTACTO
+   ========================================================================== */
+
+.website-contact {
+    background-color: var(--fc-blanco);
+    text-align: center;
+}
+
+.website-contact-content {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.website-contact-content .website-section-description {
+    margin-inline: auto;
+}
+
+.website-contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.website-contact-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-width: 120px;
+    color: var(--fc-cafe);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.website-contact-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--fc-arena);
+    border-radius: 50%;
+    color: var(--fc-cafe);
+    font-size: 1.5rem;
+    transition:
+        background-color var(--website-transition),
+        color var(--website-transition),
+        border-color var(--website-transition);
+}
+
+.website-contact-link:hover {
+    color: var(--fc-oliva);
+}
+
+.website-contact-link:hover .website-contact-icon {
+    border-color: var(--fc-oliva);
+    background-color: var(--fc-oliva);
+    color: var(--fc-marfil);
+}
+
+
+/* ==========================================================================
+   11. PIE DE PÁGINA
+   ========================================================================== */
+
+.website-footer {
+    padding: 64px 0 24px;
+    background-color: var(--fc-cafe);
+    color: var(--fc-marfil);
+}
+
+.website-footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 0.8fr;
+    gap: 40px;
+}
+
+.website-footer-brand {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--fc-marfil);
+    font-family: var(--fc-font-titulos);
+    font-size: 2.6rem;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.website-footer-brand:hover {
+    color: var(--fc-arena);
+}
+
+.website-footer-description {
+    max-width: 280px;
+    margin: 0;
+    color: var(--fc-marfil);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+
+.website-footer-heading {
+    margin-bottom: 20px;
+    color: var(--fc-marfil);
+    font-family: var(--fc-font-textos);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.website-footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.website-footer-link {
+    color: var(--fc-marfil);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.website-footer-link:hover {
+    color: var(--fc-arena);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.website-footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.website-footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(243, 235, 221, 0.4);
+    border-radius: 50%;
+    color: var(--fc-marfil);
+    font-size: 1rem;
+    text-decoration: none;
+}
+
+.website-footer-social a:hover {
+    border-color: var(--fc-marfil);
+    background-color: var(--fc-marfil);
+    color: var(--fc-cafe);
+}
+
+.website-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(243, 235, 221, 0.2);
+}
+
+.website-footer-copyright {
+    margin: 0;
+    color: var(--fc-marfil);
+    font-size: 0.75rem;
+}
+
+.website-footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.website-footer-legal a,
+.website-footer-legal span {
+    color: var(--fc-marfil);
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+.website-footer-legal a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   12. IMÁGENES PROVISIONALES
+   ========================================================================== */
+
+.website-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 30px;
+    background-color: var(--fc-arena);
+    color: var(--fc-cafe);
+    text-align: center;
+}
+
+.website-image-placeholder i {
+    font-size: 2.8rem;
+    opacity: 0.65;
+}
+
+.website-image-placeholder span {
+    max-width: 220px;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================================
+   13. BOTÓN VOLVER AL INICIO
+   ========================================================================== */
+
+.website-back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1020;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--fc-oliva);
+    border-radius: 50%;
+    background-color: var(--fc-oliva);
+    box-shadow: 0 4px 16px rgba(52, 61, 50, 0.15);
+    color: var(--fc-marfil);
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.website-back-to-top:hover {
+    border-color: var(--fc-cafe);
+    background-color: var(--fc-cafe);
+    color: var(--fc-marfil);
+}
+
+
+/* ==========================================================================
+   14. PANTALLAS GRANDES
+   ========================================================================== */
+
+@media (min-width: 1600px) {
+
+    .website-body {
+        --website-container-width: 1440px;
+        --website-section-spacing: 130px;
+    }
+
+    .website-hero-title {
+        font-size: 7rem;
+    }
+
+    .website-hero-grid {
+        gap: 120px;
+    }
+
+}
+
+
+/* ==========================================================================
+   15. COMPUTADORAS PORTÁTILES
+   ========================================================================== */
+
+@media (max-width: 1399.98px) {
+
+    .website-navbar-inner {
+        gap: 18px;
+    }
+
+    .website-navbar-collapse {
+        gap: 18px;
+    }
+
+    .website-nav {
+        gap: 15px;
+    }
+
+    .website-nav-link {
+        font-size: 0.78rem;
+    }
+
+    .website-navbar-actions {
+        gap: 12px;
+    }
+
+    .website-brand-name {
+        font-size: 1.85rem;
+    }
+
+}
+
+
+/* ==========================================================================
+   16. TABLETS Y NAVEGACIÓN MÓVIL
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+
+    .website-body {
+        --website-header-height: 76px;
+        --website-section-spacing: 90px;
+    }
+
+    .website-navbar-inner {
+        flex-wrap: wrap;
+        gap: 0;
+    }
+
+    .website-navbar-toggle {
+        display: inline-flex;
+    }
+
+    .website-navbar-collapse {
+        display: block;
+        flex-basis: 100%;
+        width: 100%;
+        max-height: calc(100dvh - var(--website-header-height));
+        overflow-y: auto;
+    }
+
+    .website-navbar-collapse.collapse:not(.show) {
+        display: none;
+    }
+
+    .website-navbar-collapse.show {
+        padding-block: 16px 24px;
+        border-top: 1px solid var(--fc-borde);
+    }
+
+    .website-nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .website-nav-link {
+        display: block;
+        padding-block: 14px;
+        font-size: 0.95rem;
+    }
+
+    .website-nav-link::after {
+        display: none;
+    }
+
+    .website-nav-link.active {
+        color: var(--fc-cafe);
+        font-weight: 700;
+    }
+
+    .website-navbar-actions {
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 16px;
+        padding-top: 20px;
+        border-top: 1px solid var(--fc-borde);
+    }
+
+    .website-navbar-actions .website-btn {
+        font-size: 0.85rem;
+    }
+
+    .website-hero {
+        min-height: auto;
+        padding-block: 72px;
+    }
+
+    .website-hero-grid {
+        gap: 40px;
+    }
+
+    .website-footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr;
+    }
+
+}
+
+
+/* ==========================================================================
+   17. TABLETS VERTICALES
+   ========================================================================== */
+
+@media (max-width: 991.98px) {
+
+    .website-body {
+        --website-section-spacing: 80px;
+    }
+
+    .website-container {
+        padding-inline: 28px;
+    }
+
+    .website-hero-grid,
+    .website-proposal-grid,
+    .website-about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+    }
+
+    .website-hero-content {
+        max-width: 680px;
+    }
+
+    .website-hero-title {
+        font-size: clamp(4rem, 9vw, 6rem);
+    }
+
+    .website-hero-visual {
+        max-width: 680px;
+    }
+
+    .website-hero-image {
+        aspect-ratio: 5 / 4;
+        max-height: none;
+    }
+
+    .website-proposal-image {
+        aspect-ratio: 5 / 3;
+    }
+
+    .website-about-visual {
+        width: 100%;
+        max-width: 540px;
+        margin-inline: auto;
+    }
+
+    .website-pillars {
+        gap: 24px;
+        margin-top: 48px;
+    }
+
+    .website-membership-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .website-membership-card {
+        padding: 28px;
+    }
+
+    .website-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================================================
+   18. CELULARES
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+
+    .website-body {
+        --website-header-height: 70px;
+        --website-section-spacing: 64px;
+
+        font-size: 15px;
+    }
+
+    .website-container {
+        padding-inline: 24px;
+    }
+
+    .website-section-header {
+        margin-bottom: 36px;
+    }
+
+    .website-section-title {
+        font-size: clamp(2.6rem, 8vw, 3.6rem);
+    }
+
+    .website-section-description {
+        font-size: 1rem;
+    }
+
+    .website-eyebrow {
+        margin-bottom: 16px;
+        font-size: 0.65rem;
+    }
+
+    .website-hero {
+        padding-block: 48px;
+    }
+
+    .website-hero-grid {
+        gap: 36px;
+    }
+
+    .website-hero-title {
+        margin-bottom: 24px;
+        font-size: clamp(3.1rem, 10vw, 4.8rem);
+    }
+
+    .website-hero-description {
+        margin-bottom: 28px;
+        font-size: 1rem;
+    }
+
+    .website-hero-scroll {
+        margin-top: 28px;
+    }
+
+    .website-hero-visual {
+        padding: 0 12px 12px 0;
+    }
+
+    .website-hero-visual::before {
+        top: 12px;
+        left: 12px;
+    }
+
+    .website-hero-image {
+        aspect-ratio: 4 / 5;
+    }
+
+    .website-pillars {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .website-meetings-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .website-meeting-card {
+        padding: 30px;
+    }
+
+    .website-topics {
+        margin-top: 40px;
+    }
+
+    .website-topics-list {
+        gap: 8px;
+    }
+
+    .website-topic {
+        padding: 7px 15px;
+        font-size: 0.78rem;
+    }
+
+    .website-about-visual {
+        max-width: 440px;
+    }
+
+    .website-about-image {
+        max-height: none;
+    }
+
+    .website-about-quote {
+        font-size: 1.6rem;
+    }
+
+    .website-membership-action {
+        margin-top: 32px;
+    }
+
+    .website-contact-links {
+        gap: 16px;
+    }
+
+    .website-contact-link {
+        min-width: 85px;
+    }
+
+    .website-contact-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .website-footer {
+        padding-top: 48px;
+    }
+
+    .website-footer-grid {
+        gap: 32px;
+    }
+
+    .website-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 32px;
+    }
+
+    .website-back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 42px;
+        height: 42px;
+    }
+
+}
+
+
+/* ==========================================================================
+   19. CELULARES PEQUEÑOS
+   ========================================================================== */
+
+@media (max-width: 575.98px) {
+
+    .website-container {
+        padding-inline: 20px;
+    }
+
+    .website-brand-name {
+        font-size: 1.8rem;
+    }
+
+    .website-brand-tagline {
+        font-size: 0.5rem;
+    }
+
+    .website-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .website-hero-actions .website-btn {
+        width: 100%;
+    }
+
+    .website-meeting-card {
+        padding: 24px;
+    }
+
+    .website-membership-card {
+        padding: 24px;
+    }
+
+    .website-membership-action .website-btn {
+        width: 100%;
+    }
+
+    .website-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+
+    .website-footer-grid > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    .website-footer-description {
+        max-width: none;
+    }
+
+}
+
+@media (max-width: 359.98px) {
+
+    .website-container {
+        padding-inline: 16px;
+    }
+
+    .website-hero-title {
+        font-size: 2.8rem;
+    }
+
+    .website-footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* ==========================================================================
+   20. ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html:has(.website-body) {
+        scroll-behavior: auto;
+    }
+
+    .website-body *,
+    .website-body *::before,
+    .website-body *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .website-meeting-card:hover,
+    .website-text-link:hover i {
+        transform: none;
+    }
+
+}
