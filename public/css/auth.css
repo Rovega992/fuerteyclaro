@@ -1,0 +1,522 @@
+
+/* ==========================================================================
+   FUERTE Y CLARO
+   Pantallas de autenticación
+   Archivo: auth.css
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. ESTRUCTURA PRINCIPAL
+   ========================================================================== */
+
+.auth-body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--fc-marfil);
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+
+/* ==========================================================================
+   2. PANEL EDITORIAL
+   ========================================================================== */
+
+.auth-brand-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: clamp(2rem, 5vw, 5rem);
+    background-color: var(--fc-oliva);
+    color: var(--fc-marfil);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.auth-brand-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        ellipse at bottom right,
+        rgba(213, 191, 165, 0.12),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.auth-brand-header {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-brand-logo {
+    display: inline-block;
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--fc-marfil);
+    text-decoration: none;
+}
+
+.auth-brand-logo:hover {
+    color: var(--fc-arena);
+}
+
+.auth-brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin-block: auto;
+}
+
+.auth-brand-content .fc-eyebrow {
+    color: var(--fc-arena);
+    margin-bottom: 1.5rem;
+}
+
+.auth-brand-title {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.8rem, 4.5vw, 5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--fc-marfil);
+    margin-bottom: 1.5rem;
+}
+
+.auth-brand-title em {
+    font-weight: 400;
+    color: var(--fc-arena);
+}
+
+.auth-brand-divider {
+    width: 64px;
+    height: 1px;
+    border: 0;
+    background-color: var(--fc-arena);
+    opacity: 0.8;
+    margin-block: 2rem;
+}
+
+.auth-brand-description {
+    max-width: 420px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--fc-marfil);
+}
+
+.auth-brand-footer {
+    position: relative;
+    z-index: 1;
+    font-size: 0.8rem;
+    color: var(--fc-arena);
+}
+
+
+/* ==========================================================================
+   3. PANEL DE AUTENTICACIÓN
+   ========================================================================== */
+
+.auth-main-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.5rem, 4vw, 3.5rem);
+    background-color: var(--fc-marfil);
+}
+
+.auth-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    width: 100%;
+}
+
+.auth-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--fc-cafe);
+    text-decoration: none;
+}
+
+.auth-back-link:hover {
+    color: var(--fc-terracota-oscuro);
+    text-decoration: underline;
+}
+
+.auth-back-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   4. SELECTOR DE IDIOMA
+   ========================================================================== */
+
+.auth-language {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.auth-language-link {
+    padding: 0.3rem 0.15rem;
+    color: var(--fc-texto-secundario);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.auth-language-link:hover {
+    color: var(--fc-cafe);
+}
+
+.auth-language-link.active {
+    color: var(--fc-cafe);
+    font-weight: 700;
+    border-bottom-color: var(--fc-cafe);
+}
+
+.auth-language-separator {
+    color: var(--fc-borde-control);
+}
+
+
+/* ==========================================================================
+   5. CONTENEDOR DEL FORMULARIO
+   ========================================================================== */
+
+.auth-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-block: 3rem;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.auth-form-header {
+    margin-bottom: 2rem;
+}
+
+.auth-form-title {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--fc-cafe);
+    margin-bottom: 0.85rem;
+}
+
+.auth-form-subtitle {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--fc-texto-secundario);
+    margin-bottom: 0;
+}
+
+.auth-form-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form .form-control {
+    min-height: 52px;
+}
+
+.auth-form .form-label {
+    font-weight: 600;
+}
+
+.auth-form .alert {
+    margin-bottom: 1.5rem;
+}
+
+
+/* ==========================================================================
+   6. CAMPO DE CONTRASEÑA
+   ========================================================================== */
+
+.auth-password-wrapper {
+    position: relative;
+}
+
+.auth-password-wrapper .form-control {
+    padding-right: 3.5rem;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.5rem;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background-color: transparent;
+    color: var(--fc-cafe);
+    border: 0;
+    border-radius: var(--fc-radius-sm);
+    cursor: pointer;
+    transition:
+        background-color var(--fc-transition),
+        color var(--fc-transition);
+}
+
+.auth-password-toggle:hover {
+    background-color: var(--fc-marfil);
+    color: var(--fc-cafe-oscuro);
+}
+
+.auth-password-toggle svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+.auth-password-wrapper .form-control.is-invalid {
+    padding-right: 5rem;
+    background-position: right 3.25rem center;
+}
+
+
+/* ==========================================================================
+   7. OPCIONES DE AUTENTICACIÓN
+   ========================================================================== */
+
+.auth-form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.auth-form-options .form-check {
+    margin-bottom: 0;
+}
+
+.auth-form-options .form-check-input,
+.auth-form-options .form-check-label {
+    cursor: pointer;
+}
+
+.auth-forgot-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--fc-cafe);
+    text-decoration: none;
+}
+
+.auth-forgot-link:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   8. BOTÓN PRINCIPAL
+   ========================================================================== */
+
+.auth-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 52px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.auth-submit svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ==========================================================================
+   9. ENLACES SECUNDARIOS
+   ========================================================================== */
+
+.auth-secondary-actions {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--fc-borde);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--fc-texto-secundario);
+}
+
+.auth-secondary-actions a {
+    font-weight: 600;
+    color: var(--fc-cafe);
+    text-decoration: none;
+}
+
+.auth-secondary-actions a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   10. PIE DE PÁGINA
+   ========================================================================== */
+
+.auth-footer {
+    width: 100%;
+    padding-top: 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--fc-texto-secundario);
+}
+
+.auth-footer a {
+    color: var(--fc-cafe);
+    text-decoration: none;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   11. MARCA PARA DISPOSITIVOS MÓVILES
+   ========================================================================== */
+
+.auth-mobile-brand {
+    display: none;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.auth-mobile-brand .fc-brand {
+    font-size: 2.75rem;
+}
+
+
+/* ==========================================================================
+   12. DISEÑO RESPONSIVO
+   ========================================================================== */
+
+@media (min-width: 1600px) {
+
+    .auth-layout {
+        grid-template-columns: 48% 52%;
+    }
+
+    .auth-form-container {
+        max-width: 480px;
+    }
+}
+
+@media (max-width: 1199.98px) {
+
+    .auth-layout {
+        grid-template-columns: 42% 58%;
+    }
+
+    .auth-brand-panel {
+        padding: 2.5rem;
+    }
+
+    .auth-brand-title {
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+    }
+}
+
+@media (max-width: 991.98px) {
+
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-brand-panel {
+        display: none;
+    }
+
+    .auth-main-panel {
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 2rem;
+    }
+
+    .auth-mobile-brand {
+        display: block;
+    }
+
+    .auth-content {
+        padding-block: 2.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .auth-main-panel {
+        padding: 1.25rem;
+    }
+
+    .auth-content {
+        justify-content: flex-start;
+        padding-top: 2.5rem;
+        padding-bottom: 2rem;
+    }
+
+    .auth-form-title {
+        font-size: 2.5rem;
+    }
+
+    .auth-form-header {
+        margin-bottom: 1.75rem;
+    }
+
+    .auth-form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .auth-mobile-brand {
+        margin-bottom: 2rem;
+    }
+
+    .auth-mobile-brand .fc-brand {
+        font-size: 2.4rem;
+    }
+
+    .auth-form .form-control {
+        font-size: 1rem;
+    }
+
+    .auth-form-options {
+        gap: 0.75rem;
+    }
+}

@@ -2,21 +2,18 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
+     * Campos permitidos para asignación masiva.
      */
     protected $fillable = [
         'name',
@@ -25,9 +22,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
+     * Campos ocultos en la serialización.
      */
     protected $hidden = [
         'password',
@@ -35,9 +30,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
+     * Conversión de atributos.
      */
     protected function casts(): array
     {
@@ -45,5 +38,63 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Roles asignados al usuario.
+     */
+    public function roles(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Role::class,
+            'role_user',
+            'user_id',
+            'role_id'
+        )->withTimestamps();
+    }
+
+    /**
+     * Verificar si el usuario tiene un rol determinado.
+     */
+    public function hasRole(string $codigo): bool
+    {
+        return $this->roles()
+            ->where('roles.codigo', $codigo)
+            ->exists();
+    }
+
+    /**
+     * Verificar si el usuario tiene al menos uno
+     * de los roles indicados.
+     */
+    public function hasAnyRole(array $codigos): bool
+    {
+        return $this->roles()
+            ->whereIn('roles.codigo', $codigos)
+            ->exists();
+    }
+
+    /**
+     * Verificar si el usuario es administrador.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->hasRole('admin');
+    }
+
+    /**
+     * Verificar si el usuario es profesor.
+     */
+    public function isProfesor(): bool
+    {
+        return $this->hasRole('profesor');
+    }
+
+    /**
+     * Verificar si el usuario es estudiante.
+     */
+    public function isEstudiante(): bool
+    {
+        return $this->hasRole('estudiante');
     }
 }

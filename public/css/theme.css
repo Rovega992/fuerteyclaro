@@ -1,0 +1,622 @@
+
+/* ==========================================================================
+   FUERTE Y CLARO
+   Sistema de identidad visual
+   Archivo: theme.css
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. TIPOGRAFÍAS LOCALES
+   ========================================================================== */
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/cormorant-garamond/CormorantGaramond-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('../fonts/cormorant-garamond/CormorantGaramond-Italic-VariableFont_wght.ttf') format('truetype');
+    font-weight: 300 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/dm-sans/DMSans-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DM Sans';
+    src: url('../fonts/dm-sans/DMSans-Italic-VariableFont_opsz,wght.ttf') format('truetype');
+    font-weight: 100 1000;
+    font-style: italic;
+    font-display: swap;
+}
+
+
+/* ==========================================================================
+   2. VARIABLES GLOBALES
+   ========================================================================== */
+
+:root {
+
+    /* Paleta principal */
+
+    --fc-marfil: #F3EBDD;
+    --fc-terracota: #A66F50;
+    --fc-cafe: #704735;
+    --fc-oliva: #343D32;
+    --fc-arena: #D5BFA5;
+
+    /* Colores complementarios */
+
+    --fc-blanco: #FFFCF7;
+    --fc-terracota-oscuro: #8B5539;
+    --fc-cafe-oscuro: #563527;
+    --fc-oliva-oscuro: #252D24;
+    --fc-texto: #343D32;
+    --fc-texto-secundario: #70665C;
+    --fc-borde: #D5BFA5;
+    --fc-borde-control: #99836E;
+
+    /* Estados del sistema */
+
+    --fc-exito: #456347;
+    --fc-error: #A13D36;
+    --fc-advertencia: #93651F;
+    --fc-informacion: #426477;
+
+    /* Tipografías */
+
+    --fc-font-titulos: 'Cormorant Garamond', Georgia, serif;
+    --fc-font-textos: 'DM Sans', Arial, sans-serif;
+
+    /* Bordes */
+
+    --fc-radius-sm: 4px;
+    --fc-radius-md: 8px;
+    --fc-radius-lg: 12px;
+    --fc-radius-xl: 20px;
+
+    /* Sombras */
+
+    --fc-shadow-sm: 0 2px 8px rgba(52, 61, 50, 0.05);
+    --fc-shadow-md: 0 8px 24px rgba(52, 61, 50, 0.08);
+    --fc-shadow-lg: 0 16px 48px rgba(52, 61, 50, 0.12);
+
+    /* Transiciones */
+
+    --fc-transition: 180ms ease;
+
+    /* Dimensiones generales */
+
+    --fc-container-width: 1280px;
+    --fc-section-spacing: clamp(3rem, 7vw, 6rem);
+
+    /* Personalización de Bootstrap */
+
+    --bs-body-font-family: var(--fc-font-textos);
+    --bs-body-font-size: 1rem;
+    --bs-body-font-weight: 400;
+    --bs-body-line-height: 1.65;
+
+    --bs-body-color: var(--fc-texto);
+    --bs-body-color-rgb: 52, 61, 50;
+
+    --bs-body-bg: var(--fc-marfil);
+    --bs-body-bg-rgb: 243, 235, 221;
+
+    --bs-primary: var(--fc-terracota-oscuro);
+    --bs-primary-rgb: 139, 85, 57;
+
+    --bs-secondary: var(--fc-cafe);
+    --bs-secondary-rgb: 112, 71, 53;
+
+    --bs-success: var(--fc-exito);
+    --bs-success-rgb: 69, 99, 71;
+
+    --bs-danger: var(--fc-error);
+    --bs-danger-rgb: 161, 61, 54;
+
+    --bs-warning: var(--fc-advertencia);
+    --bs-warning-rgb: 147, 101, 31;
+
+    --bs-info: var(--fc-informacion);
+    --bs-info-rgb: 66, 100, 119;
+
+    --bs-border-color: var(--fc-borde);
+    --bs-border-radius: var(--fc-radius-md);
+
+    --bs-link-color: var(--fc-cafe);
+    --bs-link-color-rgb: 112, 71, 53;
+
+    --bs-link-hover-color: var(--fc-terracota-oscuro);
+    --bs-link-hover-color-rgb: 139, 85, 57;
+}
+
+
+/* ==========================================================================
+   3. ESTILOS GENERALES
+   ========================================================================== */
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--fc-marfil);
+    color: var(--fc-texto);
+    font-family: var(--fc-font-textos);
+    font-optical-sizing: auto;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+}
+
+::selection {
+    background-color: var(--fc-cafe);
+    color: var(--fc-marfil);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--fc-cafe);
+    text-underline-offset: 3px;
+    transition: color var(--fc-transition);
+}
+
+a:hover {
+    color: var(--fc-terracota-oscuro);
+}
+
+:focus-visible {
+    outline: 2px solid var(--fc-terracota-oscuro);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================================
+   4. TÍTULOS Y TEXTOS
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--fc-font-titulos);
+    color: var(--fc-cafe);
+    font-weight: 600;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+h1 {
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+}
+
+h2 {
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+}
+
+h3 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+h4 {
+    font-size: 1.65rem;
+}
+
+h5 {
+    font-size: 1.4rem;
+}
+
+h6 {
+    font-size: 1.2rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.fc-editorial {
+    font-family: var(--fc-font-titulos);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.25;
+}
+
+.fc-eyebrow {
+    display: block;
+    font-family: var(--fc-font-textos);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fc-terracota-oscuro);
+    margin-bottom: 1rem;
+}
+
+.fc-brand {
+    font-family: var(--fc-font-titulos);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--fc-cafe);
+    text-decoration: none;
+}
+
+.fc-brand:hover {
+    color: var(--fc-cafe);
+}
+
+
+/* ==========================================================================
+   5. CONTENEDORES Y SECCIONES
+   ========================================================================== */
+
+.fc-container {
+    width: 100%;
+    max-width: var(--fc-container-width);
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    margin-inline: auto;
+}
+
+.fc-section {
+    padding-block: var(--fc-section-spacing);
+}
+
+.fc-divider {
+    width: 64px;
+    height: 1px;
+    background-color: var(--fc-terracota);
+    border: 0;
+    opacity: 1;
+    margin-block: 1.5rem;
+}
+
+
+/* ==========================================================================
+   6. BOTONES
+   ========================================================================== */
+
+.btn {
+    font-family: var(--fc-font-textos);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--fc-radius-sm);
+    transition:
+        background-color var(--fc-transition),
+        border-color var(--fc-transition),
+        color var(--fc-transition),
+        box-shadow var(--fc-transition);
+}
+
+.btn-primary {
+    --bs-btn-color: var(--fc-blanco);
+    --bs-btn-bg: var(--fc-terracota-oscuro);
+    --bs-btn-border-color: var(--fc-terracota-oscuro);
+
+    --bs-btn-hover-color: var(--fc-blanco);
+    --bs-btn-hover-bg: var(--fc-cafe);
+    --bs-btn-hover-border-color: var(--fc-cafe);
+
+    --bs-btn-active-color: var(--fc-blanco);
+    --bs-btn-active-bg: var(--fc-cafe-oscuro);
+    --bs-btn-active-border-color: var(--fc-cafe-oscuro);
+
+    --bs-btn-disabled-color: var(--fc-blanco);
+    --bs-btn-disabled-bg: var(--fc-terracota-oscuro);
+    --bs-btn-disabled-border-color: var(--fc-terracota-oscuro);
+
+    --bs-btn-focus-shadow-rgb: 139, 85, 57;
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--fc-marfil);
+    --bs-btn-bg: var(--fc-cafe);
+    --bs-btn-border-color: var(--fc-cafe);
+
+    --bs-btn-hover-color: var(--fc-marfil);
+    --bs-btn-hover-bg: var(--fc-cafe-oscuro);
+    --bs-btn-hover-border-color: var(--fc-cafe-oscuro);
+
+    --bs-btn-active-color: var(--fc-marfil);
+    --bs-btn-active-bg: var(--fc-cafe-oscuro);
+    --bs-btn-active-border-color: var(--fc-cafe-oscuro);
+
+    --bs-btn-disabled-color: var(--fc-marfil);
+    --bs-btn-disabled-bg: var(--fc-cafe);
+    --bs-btn-disabled-border-color: var(--fc-cafe);
+
+    --bs-btn-focus-shadow-rgb: 112, 71, 53;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--fc-cafe);
+    --bs-btn-border-color: var(--fc-cafe);
+
+    --bs-btn-hover-color: var(--fc-marfil);
+    --bs-btn-hover-bg: var(--fc-cafe);
+    --bs-btn-hover-border-color: var(--fc-cafe);
+
+    --bs-btn-active-color: var(--fc-marfil);
+    --bs-btn-active-bg: var(--fc-cafe-oscuro);
+    --bs-btn-active-border-color: var(--fc-cafe-oscuro);
+
+    --bs-btn-disabled-color: var(--fc-cafe);
+    --bs-btn-disabled-border-color: var(--fc-cafe);
+
+    --bs-btn-focus-shadow-rgb: 112, 71, 53;
+}
+
+.btn-fc-oliva {
+    --bs-btn-color: var(--fc-marfil);
+    --bs-btn-bg: var(--fc-oliva);
+    --bs-btn-border-color: var(--fc-oliva);
+
+    --bs-btn-hover-color: var(--fc-marfil);
+    --bs-btn-hover-bg: var(--fc-oliva-oscuro);
+    --bs-btn-hover-border-color: var(--fc-oliva-oscuro);
+
+    --bs-btn-active-color: var(--fc-marfil);
+    --bs-btn-active-bg: var(--fc-oliva-oscuro);
+    --bs-btn-active-border-color: var(--fc-oliva-oscuro);
+
+    --bs-btn-disabled-color: var(--fc-marfil);
+    --bs-btn-disabled-bg: var(--fc-oliva);
+    --bs-btn-disabled-border-color: var(--fc-oliva);
+
+    --bs-btn-focus-shadow-rgb: 52, 61, 50;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.05rem;
+}
+
+
+/* ==========================================================================
+   7. FORMULARIOS
+   ========================================================================== */
+
+.form-label {
+    font-family: var(--fc-font-textos);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--fc-cafe);
+    margin-bottom: 0.5rem;
+}
+
+.form-control,
+.form-select {
+    font-family: var(--fc-font-textos);
+    font-size: 0.95rem;
+    color: var(--fc-texto);
+    background-color: var(--fc-blanco);
+    border: 1px solid var(--fc-borde-control);
+    border-radius: var(--fc-radius-sm);
+    padding: 0.8rem 1rem;
+    min-height: 48px;
+    transition:
+        border-color var(--fc-transition),
+        box-shadow var(--fc-transition);
+}
+
+.form-select {
+    padding-right: 2.5rem;
+}
+
+.form-control::placeholder {
+    color: var(--fc-texto-secundario);
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    color: var(--fc-texto);
+    background-color: var(--fc-blanco);
+    border-color: var(--fc-terracota-oscuro);
+    box-shadow: 0 0 0 0.2rem rgba(166, 111, 80, 0.15);
+}
+
+.form-check-input {
+    border-color: var(--fc-borde-control);
+    background-color: var(--fc-blanco);
+}
+
+.form-check-input:checked {
+    background-color: var(--fc-cafe);
+    border-color: var(--fc-cafe);
+}
+
+.form-check-input:focus {
+    border-color: var(--fc-terracota-oscuro);
+    box-shadow: 0 0 0 0.2rem rgba(166, 111, 80, 0.15);
+}
+
+.form-check-label {
+    font-size: 0.9rem;
+    color: var(--fc-texto);
+}
+
+.form-text {
+    color: var(--fc-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--fc-error);
+}
+
+.invalid-feedback {
+    color: var(--fc-error);
+    font-size: 0.85rem;
+}
+
+
+/* ==========================================================================
+   8. TARJETAS
+   ========================================================================== */
+
+.card {
+    --bs-card-bg: var(--fc-blanco);
+    --bs-card-border-color: var(--fc-borde);
+    --bs-card-border-radius: var(--fc-radius-md);
+    --bs-card-inner-border-radius: var(--fc-radius-md);
+    box-shadow: var(--fc-shadow-sm);
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid var(--fc-borde);
+}
+
+.card-footer {
+    background-color: transparent;
+    border-top: 1px solid var(--fc-borde);
+}
+
+.fc-card {
+    background-color: var(--fc-blanco);
+    border: 1px solid var(--fc-borde);
+    border-radius: var(--fc-radius-md);
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    box-shadow: var(--fc-shadow-sm);
+}
+
+
+/* ==========================================================================
+   9. COLORES UTILITARIOS
+   ========================================================================== */
+
+.fc-bg-marfil {
+    background-color: var(--fc-marfil) !important;
+}
+
+.fc-bg-arena {
+    background-color: var(--fc-arena) !important;
+}
+
+.fc-bg-blanco {
+    background-color: var(--fc-blanco) !important;
+}
+
+.fc-bg-cafe {
+    background-color: var(--fc-cafe) !important;
+    color: var(--fc-marfil);
+}
+
+.fc-bg-oliva {
+    background-color: var(--fc-oliva) !important;
+    color: var(--fc-marfil);
+}
+
+.fc-text-cafe {
+    color: var(--fc-cafe) !important;
+}
+
+.fc-text-terracota {
+    color: var(--fc-terracota-oscuro) !important;
+}
+
+.fc-text-oliva {
+    color: var(--fc-oliva) !important;
+}
+
+.fc-text-marfil {
+    color: var(--fc-marfil) !important;
+}
+
+.fc-text-muted {
+    color: var(--fc-texto-secundario) !important;
+}
+
+.fc-bg-oliva :is(h1, h2, h3, h4, h5, h6),
+.fc-bg-cafe :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--fc-marfil);
+}
+
+.fc-bg-oliva .fc-eyebrow,
+.fc-bg-cafe .fc-eyebrow {
+    color: var(--fc-arena);
+}
+
+.fc-bg-oliva a:not(.btn),
+.fc-bg-cafe a:not(.btn) {
+    color: var(--fc-marfil);
+}
+
+
+/* ==========================================================================
+   10. ALERTAS
+   ========================================================================== */
+
+.alert {
+    border-radius: var(--fc-radius-sm);
+    font-size: 0.9rem;
+    padding: 1rem 1.25rem;
+}
+
+.alert-success {
+    --bs-alert-color: #345238;
+    --bs-alert-bg: #E4EBE0;
+    --bs-alert-border-color: #B9CBB4;
+}
+
+.alert-danger {
+    --bs-alert-color: #8B302B;
+    --bs-alert-bg: #F5E3DF;
+    --bs-alert-border-color: #DDB9B2;
+}
+
+.alert-warning {
+    --bs-alert-color: #765019;
+    --bs-alert-bg: #F5EBD7;
+    --bs-alert-border-color: #DEC89F;
+}
+
+.alert-info {
+    --bs-alert-color: #36576A;
+    --bs-alert-bg: #E2EBEF;
+    --bs-alert-border-color: #B9CDD7;
+}
+
+
+/* ==========================================================================
+   11. ACCESIBILIDAD
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
