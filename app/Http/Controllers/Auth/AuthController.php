@@ -4,10 +4,10 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\App;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -26,77 +26,119 @@ class AuthController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | Autenticar usuario
+    | Iniciar sesión
     |--------------------------------------------------------------------------
     */
 
-    public function login(LoginRequest $request): RedirectResponse
-    {
-        // Validar las credenciales del usuario.
+    public function login(
+        LoginRequest $request
+    ): RedirectResponse {
+
+        // Autenticar al usuario
 
         $request->authenticate();
 
 
-        // Regenerar la sesión por seguridad.
+        // Regenerar la sesión
 
         $request->session()->regenerate();
 
 
-        // Obtener el usuario autenticado.
+        // Obtener el usuario autenticado
 
         $usuario = $request->user();
 
 
         /*
         |--------------------------------------------------------------------------
-        | Redirección según el rol
+        | Determinar destino según el rol
         |--------------------------------------------------------------------------
         */
 
+        $rutaDestino = null;
+
         if ($usuario->isAdmin()) {
 
-            return redirect()->route('admin.dashboard');
+            $rutaDestino = 'admin.dashboard';
 
-        }
+        } elseif ($usuario->isProfesor()) {
 
-        if ($usuario->isProfesor()) {
+            $rutaDestino = 'profesor.dashboard';
 
-            return redirect()->route('profesor.dashboard');
+        } elseif ($usuario->isEstudiante()) {
 
-        }
-
-        if ($usuario->isEstudiante()) {
-
-            return redirect()->route('estudiante.dashboard');
+            $rutaDestino = 'estudiante.dashboard';
 
         }
 
 
         /*
         |--------------------------------------------------------------------------
-        | Usuario sin roles habilitados
+        | Usuario sin rol asignado
         |--------------------------------------------------------------------------
         */
 
-        $locale = app()->getLocale();
+        if ($rutaDestino === null) {
 
-        Auth::logout();
+            $locale = app()->getLocale();
 
-        $request->session()->invalidate();
+            Auth::logout();
 
-        $request->session()->regenerateToken();
+            $request->session()->invalidate();
 
-        // Conservar el idioma seleccionado.
+            $request->session()->regenerateToken();
+
+            $request->session()->put('locale', $locale);
+
+            return redirect()
+                ->route('login')
+                ->withErrors([
+
+                    'email' => __('auth.no_role'),
+
+                ])
+                ->withInput(
+                    $request->only('email')
+                );
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Recuperar idioma preferido
+        |--------------------------------------------------------------------------
+        */
+
+        $locale = $usuario->idioma;
+
+        if (!in_array($locale, ['es', 'en'], true)) {
+
+            $locale = app()->getLocale();
+
+        }
 
         $request->session()->put('locale', $locale);
 
+        App::setLocale($locale);
 
-        return redirect()
-            ->route('login')
-            ->withErrors([
-                'email' => __('auth.no_role'),
-            ])
-            ->withInput($request->only('email'));
+
+        /*
+        |--------------------------------------------------------------------------
+        | Registrar último acceso
+        |--------------------------------------------------------------------------
+        */
+
+        $usuario->registrarAcceso();
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Redirigir al panel correspondiente
+        |--------------------------------------------------------------------------
+        */
+
+        return redirect()->route($rutaDestino);
     }
 
 
@@ -106,34 +148,36 @@ class AuthController extends Controller
     |--------------------------------------------------------------------------
     */
 
-    public function logout(Request $request): RedirectResponse
-    {
-        // Conservar el idioma seleccionado.
+    public function logout(
+        Request $request
+    ): RedirectResponse {
+
+        // Conservar el idioma seleccionado
 
         $locale = app()->getLocale();
 
 
-        // Cerrar la sesión del usuario.
+        // Cerrar sesión
 
         Auth::logout();
 
 
-        // Invalidar la sesión anterior.
+        // Invalidar la sesión
 
         $request->session()->invalidate();
 
 
-        // Regenerar el token CSRF.
+        // Regenerar el token CSRF
 
         $request->session()->regenerateToken();
 
 
-        // Restablecer únicamente la preferencia de idioma.
+        // Restaurar el idioma
 
         $request->session()->put('locale', $locale);
 
 
-        // Regresar a la página principal.
+        // Regresar al sitio público
 
         return redirect()->route('home');
     }

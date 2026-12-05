@@ -13,7 +13,7 @@ class LoginRequest extends FormRequest
 {
     /*
     |--------------------------------------------------------------------------
-    | Autorizar la solicitud
+    | Autorización
     |--------------------------------------------------------------------------
     */
 
@@ -22,22 +22,28 @@ class LoginRequest extends FormRequest
         return true;
     }
 
+
     /*
     |--------------------------------------------------------------------------
-    | Normalizar los datos recibidos
+    | Normalización de datos
     |--------------------------------------------------------------------------
     */
 
     protected function prepareForValidation(): void
     {
         if (is_string($this->input('email'))) {
+
             $this->merge([
+
                 'email' => Str::lower(
                     trim($this->input('email'))
                 ),
+
             ]);
+
         }
     }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -48,11 +54,27 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'max:255'],
-            'password' => ['required', 'string'],
-            'remember' => ['nullable', 'boolean'],
+
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+            ],
+
+            'password' => [
+                'required',
+                'string',
+            ],
+
+            'remember' => [
+                'nullable',
+                'boolean',
+            ],
+
         ];
     }
+
 
     /*
     |--------------------------------------------------------------------------
@@ -63,17 +85,24 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
+
             'email.required' => __('auth.email_required'),
+
             'email.email' => __('auth.email_invalid'),
+
             'email.max' => __('auth.email_max'),
+
             'password.required' => __('auth.password_required'),
+
             'remember.boolean' => __('auth.remember_invalid'),
+
         ];
     }
 
+
     /*
     |--------------------------------------------------------------------------
-    | Autenticar al usuario
+    | Autenticación
     |--------------------------------------------------------------------------
     */
 
@@ -81,23 +110,64 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
+
+        /*
+        |--------------------------------------------------------------------------
+        | Credenciales y estado de la cuenta
+        |--------------------------------------------------------------------------
+        */
+
+        $credenciales = [
+
+            'email' => $this->input('email'),
+
+            'password' => $this->input('password'),
+
+            'activo' => true,
+
+        ];
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Intento de autenticación
+        |--------------------------------------------------------------------------
+        */
+
         if (!Auth::attempt(
-            $this->only('email', 'password'),
+            $credenciales,
             $this->boolean('remember')
         )) {
-            RateLimiter::hit($this->throttleKey(), 60);
+
+            RateLimiter::hit(
+                $this->throttleKey(),
+                60
+            );
 
             throw ValidationException::withMessages([
+
                 'email' => __('auth.failed'),
+
             ]);
+
         }
 
-        RateLimiter::clear($this->throttleKey());
+
+        /*
+        |--------------------------------------------------------------------------
+        | Limpiar intentos fallidos
+        |--------------------------------------------------------------------------
+        */
+
+        RateLimiter::clear(
+            $this->throttleKey()
+        );
     }
+
 
     /*
     |--------------------------------------------------------------------------
-    | Limitar intentos de inicio de sesión
+    | Protección contra intentos reiterados
     |--------------------------------------------------------------------------
     */
 
@@ -107,34 +177,52 @@ class LoginRequest extends FormRequest
             $this->throttleKey(),
             5
         )) {
+
             return;
+
         }
 
+
         event(new Lockout($this));
+
 
         $segundos = RateLimiter::availableIn(
             $this->throttleKey()
         );
 
+
         throw ValidationException::withMessages([
+
             'email' => __('auth.throttle', [
+
                 'seconds' => $segundos,
+
                 'minutes' => ceil($segundos / 60),
+
             ]),
+
         ]);
     }
 
+
     /*
     |--------------------------------------------------------------------------
-    | Identificador para el control de intentos
+    | Identificador de intentos de acceso
     |--------------------------------------------------------------------------
     */
 
     public function throttleKey(): string
     {
         return Str::transliterate(
-            Str::lower($this->string('email')->toString())
-            .'|'.$this->ip()
+
+            Str::lower(
+                $this->string('email')->toString()
+            )
+
+            . '|'
+
+            . $this->ip()
+
         );
     }
 }

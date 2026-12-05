@@ -8,45 +8,121 @@ use Illuminate\Support\Facades\App;
 
 class LanguageController extends Controller
 {
-    /**
-     * Idiomas habilitados en el sistema.
-     */
-    private const IDIOMAS_PERMITIDOS = ['es', 'en'];
+    /*
+    |--------------------------------------------------------------------------
+    | Idiomas permitidos
+    |--------------------------------------------------------------------------
+    */
 
-    /**
-     * Cambiar el idioma de la aplicación.
-     */
+    private const IDIOMAS_PERMITIDOS = [
+
+        'es',
+        'en',
+
+    ];
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Cambiar idioma
+    |--------------------------------------------------------------------------
+    */
+
     public function switchLanguage(
         Request $request,
         string $locale
     ): RedirectResponse {
 
-        // Verificar que el idioma esté habilitado.
+        /*
+        |--------------------------------------------------------------------------
+        | Validar idioma seleccionado
+        |--------------------------------------------------------------------------
+        */
 
-        if (!in_array($locale, self::IDIOMAS_PERMITIDOS, true)) {
-            abort(404);
-        }
+        abort_unless(
 
-        // Guardar el idioma seleccionado en la sesión.
+            in_array(
+                $locale,
+                self::IDIOMAS_PERMITIDOS,
+                true
+            ),
 
-        $request->session()->put('locale', $locale);
+            404
 
-        // Establecer el idioma para la solicitud actual.
+        );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Guardar idioma en la sesión
+        |--------------------------------------------------------------------------
+        */
+
+        $request->session()->put(
+            'locale',
+            $locale
+        );
 
         App::setLocale($locale);
 
-        // Regresar a la página anterior si pertenece al sitio.
+
+        /*
+        |--------------------------------------------------------------------------
+        | Guardar preferencia del usuario autenticado
+        |--------------------------------------------------------------------------
+        */
+
+        $usuario = $request->user();
+
+        if ($usuario && $usuario->isActivo()) {
+
+            if ($usuario->idioma !== $locale) {
+
+                $usuario->idioma = $locale;
+
+                $usuario->save();
+
+            }
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Obtener página anterior
+        |--------------------------------------------------------------------------
+        */
 
         $previous = url()->previous();
 
-        $base = rtrim($request->getSchemeAndHttpHost(), '/');
+        $base = rtrim(
+            $request->getSchemeAndHttpHost(),
+            '/'
+        );
 
-        if ($previous === $base ||
-            str_starts_with($previous, $base . '/')) {
+
+        /*
+        |--------------------------------------------------------------------------
+        | Evitar redirecciones externas
+        |--------------------------------------------------------------------------
+        */
+
+        if (
+            $previous === $base
+            || str_starts_with($previous, $base.'/')
+        ) {
 
             return redirect()->to($previous);
+
         }
 
-        return redirect()->to('/');
+
+        /*
+        |--------------------------------------------------------------------------
+        | Redirección alternativa
+        |--------------------------------------------------------------------------
+        */
+
+        return redirect()->route('home');
     }
 }

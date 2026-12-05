@@ -1,10 +1,3 @@
-
-/* ==========================================================================
-   FUERTE Y CLARO
-   Funcionalidades de autenticación
-   Archivo: auth.js
-   ========================================================================== */
-
 'use strict';
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -14,53 +7,168 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-/* ==========================================================================
-   1. MOSTRAR Y OCULTAR CONTRASEÑA
-   ========================================================================== */
+/*
+|--------------------------------------------------------------------------
+| Inicializar controles de visibilidad de contraseñas
+|--------------------------------------------------------------------------
+*/
 
 function inicializarVisibilidadPassword() {
 
-    const password = document.getElementById('password');
-    const toggle = document.getElementById('togglePassword');
-    const eyeOpen = document.getElementById('passwordEyeOpen');
-    const eyeClosed = document.getElementById('passwordEyeClosed');
+    /*
+    |--------------------------------------------------------------------------
+    | Contraseña principal
+    |--------------------------------------------------------------------------
+    */
 
-    // Verificar que existan los elementos necesarios.
+    configurarVisibilidadPassword(
+        'password',
+        'togglePassword',
+        'passwordEyeOpen',
+        'passwordEyeClosed'
+    );
 
-    if (!password || !toggle || !eyeOpen || !eyeClosed) {
+
+    /*
+    |--------------------------------------------------------------------------
+    | Confirmación de contraseña
+    |--------------------------------------------------------------------------
+    */
+
+    configurarVisibilidadPassword(
+        'password_confirmation',
+        'togglePasswordConfirmation',
+        'passwordConfirmationEyeOpen',
+        'passwordConfirmationEyeClosed'
+    );
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Configurar visibilidad de un campo de contraseña
+|--------------------------------------------------------------------------
+*/
+
+function configurarVisibilidadPassword(
+    inputId,
+    toggleId,
+    eyeOpenId,
+    eyeClosedId
+) {
+
+    const input = document.getElementById(inputId);
+
+    const toggle = document.getElementById(toggleId);
+
+    const eyeOpen = document.getElementById(eyeOpenId);
+
+    const eyeClosed = document.getElementById(eyeClosedId);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Verificar que existan los elementos
+    |--------------------------------------------------------------------------
+    */
+
+    if (!input || !toggle || !eyeOpen || !eyeClosed) {
+
         return;
+
     }
 
-    // Obtener las traducciones definidas en el Blade.
+
+    /*
+    |--------------------------------------------------------------------------
+    | Obtener etiquetas traducidas
+    |--------------------------------------------------------------------------
+    */
 
     const showLabel = toggle.dataset.showLabel;
+
     const hideLabel = toggle.dataset.hideLabel;
 
-    // Mostrar el botón cuando JavaScript esté disponible.
+
+    /*
+    |--------------------------------------------------------------------------
+    | Habilitar el botón
+    |--------------------------------------------------------------------------
+    */
 
     toggle.hidden = false;
 
-    // Alternar la visibilidad de la contraseña.
+
+    /*
+    |--------------------------------------------------------------------------
+    | Alternar visibilidad
+    |--------------------------------------------------------------------------
+    */
 
     toggle.addEventListener('click', function () {
 
-        const mostrar = password.type === 'password';
+        const mostrarPassword = input.type === 'password';
 
-        password.type = mostrar ? 'text' : 'password';
 
-        // Actualizar los iconos.
+        /*
+        |--------------------------------------------------------------------------
+        | Cambiar tipo de campo
+        |--------------------------------------------------------------------------
+        */
 
-        eyeOpen.classList.toggle('d-none', mostrar);
-        eyeClosed.classList.toggle('d-none', !mostrar);
+        input.type = mostrarPassword
+            ? 'text'
+            : 'password';
 
-        // Actualizar los atributos de accesibilidad.
 
-        toggle.setAttribute('aria-pressed', String(mostrar));
+        /*
+        |--------------------------------------------------------------------------
+        | Actualizar iconos
+        |--------------------------------------------------------------------------
+        */
 
-        const label = mostrar ? hideLabel : showLabel;
+        eyeOpen.classList.toggle(
+            'd-none',
+            mostrarPassword
+        );
 
-        toggle.setAttribute('aria-label', label);
-        toggle.setAttribute('title', label);
+        eyeClosed.classList.toggle(
+            'd-none',
+            !mostrarPassword
+        );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Actualizar atributos de accesibilidad
+        |--------------------------------------------------------------------------
+        */
+
+        toggle.setAttribute(
+            'aria-pressed',
+            String(mostrarPassword)
+        );
+
+
+        const label = mostrarPassword
+            ? hideLabel
+            : showLabel;
+
+
+        if (label) {
+
+            toggle.setAttribute(
+                'aria-label',
+                label
+            );
+
+            toggle.setAttribute(
+                'title',
+                label
+            );
+
+        }
 
     });
 

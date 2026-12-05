@@ -8,6 +8,12 @@ use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
 {
+    /*
+    |--------------------------------------------------------------------------
+    | Verificar roles del usuario
+    |--------------------------------------------------------------------------
+    */
+
     public function handle(
         Request $request,
         Closure $next,
@@ -16,25 +22,63 @@ class RoleMiddleware
 
         /*
         |--------------------------------------------------------------------------
-        | Verificar autenticación
+        | Obtener usuario autenticado
         |--------------------------------------------------------------------------
         */
 
         $usuario = $request->user();
 
-        if (!$usuario) {
-            abort(401, 'Debe iniciar sesión para acceder.');
-        }
 
         /*
         |--------------------------------------------------------------------------
-        | Verificar roles autorizados
+        | Verificar autenticación
         |--------------------------------------------------------------------------
         */
 
-        if (empty($roles) || !$usuario->hasAnyRole($roles)) {
-            abort(403, 'No tiene permisos para acceder a esta sección.');
+        if (!$usuario) {
+
+            abort(
+                401,
+                __('auth.session_expired')
+            );
+
         }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Verificar estado de la cuenta
+        |--------------------------------------------------------------------------
+        */
+
+        if (!$usuario->isActivo()) {
+
+            abort(
+                403,
+                __('auth.account_inactive')
+            );
+
+        }
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Verificar roles requeridos
+        |--------------------------------------------------------------------------
+        */
+
+        if (
+            empty($roles)
+            || !$usuario->hasAnyRole($roles)
+        ) {
+
+            abort(
+                403,
+                __('admin.messages.unauthorized')
+            );
+
+        }
+
 
         /*
         |--------------------------------------------------------------------------
