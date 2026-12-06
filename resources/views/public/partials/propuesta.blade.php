@@ -105,35 +105,5 @@
 
         </div>
 
-        {{-- Pilares de la propuesta --}}
-        <div class="website-proposal-pillars">
-
-            @foreach ($pilares as $pilar)
-
-                <article class="website-pillar">
-
-                    <div class="website-pillar-icon">
-
-                        <i
-                            class="bi {{ $pilar['icon'] }}"
-                            aria-hidden="true"
-                        ></i>
-
-                    </div>
-
-                    <h3 class="website-pillar-title">
-                        {{ __('website.proposal.pillars.' . $pilar['key'] . '.title') }}
-                    </h3>
-
-                    <p class="website-pillar-description">
-                        {{ __('website.proposal.pillars.' . $pilar['key'] . '.description') }}
-                    </p>
-
-                </article>
-
-            @endforeach
-
-        </div>
-
     </div>
 </section>

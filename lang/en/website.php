@@ -429,7 +429,7 @@ return [
 
                 'USD 17.50 per lesson.',
 
-                'Save USD 10 compared to purchasing lessons separately.',
+                
 
                 'Choose from available time slots.',
 

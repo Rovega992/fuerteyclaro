@@ -429,8 +429,7 @@ return [
                 '4 clases individuales.',
 
                 '17,50 USD por clase.',
-
-                'Ahorrás 10 USD respecto de la contratación individual.',
+                
 
                 'Elección de horarios según disponibilidad.',
 
