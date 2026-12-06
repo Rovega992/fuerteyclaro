@@ -4,267 +4,577 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Identidad del sitio
+    | BRAND IDENTITY
     |--------------------------------------------------------------------------
     */
 
     'brand' => [
-        'name' => 'Fuerte y Claro',
-        'tagline' => 'Conversations in Spanish',
-        'description' => 'A space to connect through conversation, share cultures and discover new perspectives.',
+
+        'name' => 'fuerte y claro.',
+
+        'tagline' => 'Spanish Conversation Club',
+
+        'description' => 'An international community brought together by the Spanish language.',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Metadatos
+    | METADATA
     |--------------------------------------------------------------------------
     */
 
     'meta' => [
-        'title' => 'Fuerte y Claro | Conversations in Spanish',
-        'description' => 'Practice Spanish through real conversations, individual and group sessions, and cultural exchange.',
+
+        'title' => 'Fuerte y Claro | Spanish Conversation Club',
+
+        'description' => 'Practice your Spanish by talking with real people. An international community for language and cultural exchange, offering group sessions and individual lessons.',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Navegación
+    | NAVIGATION
     |--------------------------------------------------------------------------
     */
 
     'nav' => [
+
         'home' => 'Home',
-        'proposal' => 'Our approach',
-        'meetings' => 'The sessions',
+
+        'proposal' => 'The concept',
+
+        'meetings' => 'Our sessions',
+
         'about' => 'About me',
+
         'membership' => 'Membership',
+
         'contact' => 'Contact',
+
         'login' => 'Log in',
+
         'register' => 'Create an account',
+
+        'join' => 'Join our community',
+
         'dashboard' => 'My space',
+
         'administration' => 'Administration',
+
         'language' => 'Select language',
+
         'open_menu' => 'Open menu',
+
         'close_menu' => 'Close menu',
-        'skip_to_content' => 'Skip to content',
+
+        'skip_to_content' => 'Skip to main content',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Inicio
+    | 01. HOME
     |--------------------------------------------------------------------------
     */
 
     'hero' => [
-        'eyebrow' => 'Conversations in Spanish',
 
-        'title_line_1' => 'One language,',
-        'title_line_2' => 'many ways',
-        'title_line_3' => 'to connect.',
+        'eyebrow' => 'Spanish Conversation Club',
 
-        'description' => 'A space to connect through conversation, share cultures and discover new perspectives through Spanish.',
+        'title_line_1' => 'An international community',
 
-        'primary_action' => 'Start a conversation',
-        'secondary_action' => 'Discover our approach',
+        'title_line_2' => 'brought together',
 
-        'image_alt' => 'A warm and welcoming space for conversation',
+        'title_line_3' => 'by the Spanish language.',
 
-        'scroll' => 'Discover more',
+        'description' => 'Practice your Spanish by talking with real people.',
+
+        'primary_action' => 'Join our community',
+
+        'secondary_action' => 'Explore our sessions',
+
+        'image_alt' => 'A space for connection, conversation and cultural exchange.',
+
+        'scroll' => 'Keep exploring',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | La propuesta
+    | 02. THE CONCEPT
     |--------------------------------------------------------------------------
     */
 
     'proposal' => [
-        'eyebrow' => 'Our approach',
 
-        'title' => 'Much more than learning a language.',
+        'eyebrow' => 'The concept',
 
-        'intro' => 'Fuerte y Claro was created as a meeting place for people, languages and cultures.',
+        'title' => 'What is it?',
 
-        'paragraph_1' => 'We believe that learning a language also means discovering new ways of seeing the world. That is why our conversations grow from real experiences, shared interests and topics that invite us to think.',
+        'intro' => 'An international community brought together by the Spanish language.',
 
-        'paragraph_2' => 'Our approach is to practice Spanish in a welcoming, relaxed and enriching environment, where every conversation is an opportunity to learn and connect.',
+        'paragraph_1' => 'An online space for language and cultural exchange, where you can practice, strengthen and enrich your Spanish as a foreign language.',
+
+        'paragraph_2' => 'Every week, we begin with a question, a story, a reading, an image or an idea, and let the conversation find its own way. It is about sharing a space with people from different parts of the world, exchanging experiences, discovering other cultures and having conversations in Spanish.',
 
         'pillars' => [
+
             'conversation' => [
-                'title' => 'Real conversations',
-                'description' => 'Spanish as a tool to express yourself and connect with others.',
+
+                'title' => 'Conversation',
+
+                'description' => 'Practice your Spanish through real, spontaneous and meaningful conversations.',
+
             ],
 
             'culture' => [
+
                 'title' => 'Cultural exchange',
-                'description' => 'Different perspectives, stories and ways of understanding the world.',
+
+                'description' => 'Discover other cultures and ways of interpreting the world through the experiences of others.',
+
             ],
 
             'confidence' => [
-                'title' => 'Confidence and freedom',
-                'description' => 'A space to express yourself, make mistakes and learn at your own pace.',
+
+                'title' => 'Confidence',
+
+                'description' => 'Strengthen your Spanish in a welcoming, respectful and enriching environment.',
+
             ],
+
         ],
 
-        'image_alt' => 'Books and cultural objects in a welcoming conversation space',
+        'action' => 'I want to join',
+
+        'image_alt' => 'Books, readings and ideas that inspire conversation and cultural discovery.',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Los encuentros
+    | 03. OUR SESSIONS
     |--------------------------------------------------------------------------
     */
 
     'meetings' => [
-        'eyebrow' => 'The sessions',
 
-        'title' => 'Find your own way to connect.',
+        'eyebrow' => 'Our sessions',
 
-        'description' => 'Different ways to practice Spanish, share experiences and build your speaking confidence.',
+        'title' => 'Different ways to connect.',
 
-        'individual' => [
-            'label' => 'Individual sessions',
+        'action' => 'Explore your options',
 
-            'title' => 'A conversation tailored to you.',
+        'image_alt' => 'Spanish conversation and learning sessions.',
 
-            'description' => 'A personalized space adapted to your interests, needs and goals.',
+        'description' => 'Join our group sessions or choose an individual learning experience to practice and strengthen your Spanish.',
 
-            'features' => [
-                'Personalized attention.',
-                'Topics based on your interests.',
-                'Learning at your own pace.',
-                'Online sessions.',
-            ],
 
-            'action' => 'I am interested',
-        ],
+        /*
+        |--------------------------------------------------------------------------
+        | Group sessions
+        |--------------------------------------------------------------------------
+        */
 
         'group' => [
-            'label' => 'Group sessions',
 
-            'title' => 'Different voices, new perspectives.',
+            'label' => 'Conversation club',
 
-            'description' => 'Shared conversations with people who also want to discover and practice Spanish.',
+            'title' => 'Group sessions',
+
+            'description' => 'A space to speak Spanish, share experiences and discover other cultures alongside people from different parts of the world.',
 
             'features' => [
-                'Sharing experiences.',
-                'Conversations about cultural topics.',
-                'Collaborative learning.',
-                'Online sessions.',
+
+                'Small groups of up to 6 participants.',
+
+                'Intermediate or advanced Spanish level.',
+
+                'Weekly online sessions.',
+
+                'Duration: 60 minutes.',
+
+                'Guided conversations inspired by cultural, social and literary prompts.',
+
             ],
 
-            'action' => 'I am interested',
+            'action' => 'Explore the membership',
+
         ],
 
+
+        /*
+        |--------------------------------------------------------------------------
+        | Individual lessons
+        |--------------------------------------------------------------------------
+        */
+
+        'individual' => [
+
+            'label' => 'Personalized learning',
+
+            'title' => 'Individual lessons',
+
+            'description' => 'A personalized learning experience to develop your Spanish according to your interests, needs and goals.',
+
+            'features' => [
+
+                'One-to-one online lessons.',
+
+                'Personalized guidance.',
+
+                'Content tailored to your interests and goals.',
+
+                'Choose from available time slots.',
+
+                'Book a single lesson or purchase a package of four lessons.',
+
+            ],
+
+            'action' => 'Explore your options',
+
+        ],
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Conversation topics
+        |--------------------------------------------------------------------------
+        */
+
         'topics' => [
+
             'title' => 'What do we talk about?',
 
             'items' => [
-                'Literature',
-                'Culture',
-                'Travel',
-                'Cinema',
-                'Music',
-                'Current affairs',
+
+                'Literature and reading',
+
+                'Cultures and traditions',
+
+                'Stories and experiences',
+
+                'Art and society',
+
+                'Languages and identities',
+
+                'Ideas and questions',
+
+                'Travel and places',
+
                 'Everyday life',
-                'Society',
+
             ],
+
         ],
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Quién soy
+    | 04. ABOUT ME
     |--------------------------------------------------------------------------
     */
 
     'about' => [
+
         'eyebrow' => 'About me',
 
-        'title' => 'Meet the person behind Fuerte y Claro.',
+        'title' => 'Who I am',
 
-        'intro' => 'Behind Fuerte y Claro is a passion for languages, culture and the conversations that bring us closer together.',
+        'intro' => 'My name is Paula.',
 
-        'paragraph_1' => 'My purpose is to guide you as you discover Spanish as a tool for communication and meaningful connection.',
+        'paragraph_1' => 'I am from Catamarca, a province in northern Argentina. I am a writer and a Language and Literature teacher, and I also teach Spanish as a foreign language.',
 
-        'paragraph_2' => 'I want every session to be an opportunity to share ideas, learn together and enjoy the language.',
+        'paragraph_2' => 'I am passionate about literature, languages and cultures. I am especially interested in discovering how people from different parts of the world see, interpret and share their own experiences. That is why I created a space where we can connect through Spanish and learn from one another.',
 
-        'quote' => 'Every conversation is an opportunity to discover something new.',
+        'quote' => '',
 
-        'image_alt' => 'Fuerte y Claro Spanish teacher',
+        'action' => 'Join our community',
+
+        'image_alt' => 'Paula, writer, Language and Literature teacher, and founder of Fuerte y Claro.',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Membresía y servicios
+    | 05. MEMBERSHIP AND INDIVIDUAL LESSONS
     |--------------------------------------------------------------------------
     */
 
     'membership' => [
-        'eyebrow' => 'Membership',
 
-        'title' => 'Make conversation a habit.',
+        'eyebrow' => 'Membership and individual lessons',
 
-        'description' => 'Choose the format that best suits your interests, goals and availability.',
+        'title' => 'Choose how you want to participate.',
 
-        'individual' => [
-            'title' => 'Individual sessions',
-            'description' => 'Personalized conversations based on your goals.',
-        ],
+        'image_alt' => 'Fuerte y Claro, a space to connect and learn Spanish.',
+
+        'description' => 'Join our community through the monthly conversation club membership or purchase individual lessons according to your needs.',
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Group membership
+        |--------------------------------------------------------------------------
+        */
 
         'group' => [
-            'title' => 'Group sessions',
-            'description' => 'Share conversations and experiences with others.',
+
+            'label' => 'Conversation club',
+
+            'title' => 'Monthly membership',
+
+            'description' => 'The monthly membership costs USD 45 and includes 4 online sessions of 60 minutes each.',
+
+            'price' => '45',
+
+            'currency' => 'USD',
+
+            'period' => '/ month',
+
+            'features' => [
+
+                '4 group sessions per month.',
+
+                '60 minutes per session.',
+
+                'Groups of up to 6 participants.',
+
+                'Intermediate or advanced level.',
+
+                'Choose your group based on availability.',
+
+                'Automatic monthly renewal.',
+
+            ],
+
+            'action' => 'Subscribe',
+
+            'note' => 'Monthly membership with automatic renewal.',
+
         ],
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Single individual lesson
+        |--------------------------------------------------------------------------
+        */
+
+        'individual' => [
+
+            'label' => 'Personalized learning',
+
+            'title' => 'Individual lesson',
+
+            'description' => 'A personalized session to practice and strengthen your Spanish.',
+
+            'price' => '20',
+
+            'currency' => 'USD',
+
+            'period' => '/ lesson',
+
+            'features' => [
+
+                '1 individual lesson.',
+
+                'Personalized guidance.',
+
+                'Choose from available time slots.',
+
+                'One-time payment, no automatic renewal.',
+
+            ],
+
+            'action' => 'Purchase a lesson',
+
+            'note' => 'You have 14 days from payment confirmation to book your lesson.',
+
+        ],
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Individual lesson package
+        |--------------------------------------------------------------------------
+        */
 
         'packages' => [
-            'title' => 'Session packages',
-            'description' => 'Build a consistent learning routine with greater flexibility.',
+
+            'label' => 'Continuous learning',
+
+            'title' => '4-lesson package',
+
+            'description' => 'Four individual sessions to continue strengthening your Spanish through a personalized learning experience.',
+
+            'price' => '70',
+
+            'currency' => 'USD',
+
+            'period' => '/ package',
+
+            'features' => [
+
+                '4 individual lessons.',
+
+                'USD 17.50 per lesson.',
+
+                'Save USD 10 compared to purchasing lessons separately.',
+
+                'Choose from available time slots.',
+
+                'One-time payment, no automatic renewal.',
+
+            ],
+
+            'action' => 'Purchase the package',
+
+            'note' => 'You have 14 days from payment confirmation to book all four lessons.',
+
         ],
 
-        'action' => 'Create your free account',
 
-        'note' => 'Registration is free, with no obligation to make a purchase.',
+        /*
+        |--------------------------------------------------------------------------
+        | How it works
+        |--------------------------------------------------------------------------
+        */
+
+        'how_it_works' => [
+
+            'title' => 'How does it work?',
+
+            'steps' => [
+
+                'choose' => [
+
+                    'title' => 'Choose your learning option',
+
+                    'description' => 'Select the group membership, a single individual lesson or a package of four lessons.',
+
+                ],
+
+                'payment' => [
+
+                    'title' => 'Complete your payment',
+
+                    'description' => 'Purchase your selected service through PayPal.',
+
+                ],
+
+                'activate' => [
+
+                    'title' => 'Activate your account',
+
+                    'description' => 'Once your payment is confirmed, you will receive an email with instructions to access your personal space. If you already have an account, log in with your existing details.',
+
+                ],
+
+                'booking' => [
+
+                    'title' => 'Choose your time slot or group',
+
+                    'description' => 'Once your payment is confirmed, access the schedule and choose from the available individual time slots or groups.',
+
+                ],
+
+                // Temporary compatibility with the previous Blade template.
+                'register' => [
+                    'title' => 'Activate your account',
+                    'description' => 'Your account is activated after payment confirmation.',
+                ],
+
+            ],
+
+        ],
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | General conditions
+        |--------------------------------------------------------------------------
+        */
+
+        'booking_deadline' => 'You have 14 days from payment confirmation to book your individual lessons or join a group. Your sessions may take place after this deadline, on their scheduled dates.',
+
+        'secure_payment' => 'Payments through PayPal.',
+
+        'account_included' => 'Your account is activated after payment confirmation.',
+
+        'free_registration' => 'Your account is activated after payment confirmation.',
+
+        'checkout_pending' => 'Online purchases will be available soon.',
+
+        'note' => 'Individual time slots and group places are subject to availability.',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Contacto
+    | 06. CONTACT
     |--------------------------------------------------------------------------
     */
 
     'contact' => [
+
         'eyebrow' => 'Contact',
 
-        'title' => 'Every conversation begins with hello.',
+        'title' => 'Let’s keep talking.',
 
-        'description' => 'If you have questions about our sessions or would like to learn more about our approach, we would love to hear from you.',
+        'description' => 'If you have any questions about Fuerte y Claro, group sessions, individual lessons or the membership, feel free to get in touch with me.',
+
+        'membership_action' => 'Explore our membership',
+
+        'image_alt' => 'A space to keep the conversation going.',
 
         'email' => 'Email',
+
         'instagram' => 'Instagram',
+
         'whatsapp' => 'WhatsApp',
 
         'action' => 'Get in touch',
+
     ],
+
 
     /*
     |--------------------------------------------------------------------------
-    | Pie de página
+    | FOOTER
     |--------------------------------------------------------------------------
     */
 
     'footer' => [
-        'description' => 'A space to connect through Spanish.',
+
+        'description' => 'An international community brought together by the Spanish language.',
+
+        'join' => 'Join our community',
 
         'navigation' => 'Explore',
-        'account' => 'Your account',
+
+        'account' => 'My account',
+
         'follow_us' => 'Find us',
 
         'terms' => 'Terms and conditions',
+
         'privacy' => 'Privacy policy',
 
         'copyright' => 'All rights reserved.',
 
         'back_to_top' => 'Back to top',
+
     ],
 
 ];

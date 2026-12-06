@@ -1,45 +1,44 @@
 @php
+    $imagenProfesora = 'images/retrato.jpeg';
 
-    $aboutImage = 'images/profesora/retrato.jpg';
-
-    $aboutImageExists = file_exists(public_path($aboutImage));
-
+    $tieneImagenProfesora = file_exists(
+        public_path($imagenProfesora)
+    );
 @endphp
 
-<section id="quien-soy"
-         class="website-section website-about"
-         aria-labelledby="websiteAboutTitle">
-
+<section    
+    id="quien-soy"
+    class="website-section website-about"
+    aria-labelledby="quien-soy-title"
+>
     <div class="website-container">
 
         <div class="website-about-grid">
 
-            {{-- ==========================================================
-                 FOTOGRAFÍA DE LA PROFESORA
-                 ========================================================== --}}
+            {{-- FOTOGRAFÍA DE PAULA --}}
 
-            <div class="website-about-visual">
+            <div class="website-about-media">
 
-                @if ($aboutImageExists)
+                @if ($tieneImagenProfesora)
 
-                    <img src="{{ asset($aboutImage) }}"
-                         alt="{{ __('website.about.image_alt') }}"
-                         class="website-about-image"
-                         loading="lazy"
-                         decoding="async">
+                    <img
+                        src="{{ asset($imagenProfesora) }}"
+                        alt="{{ __('website.about.image_alt') }}"
+                        class="website-about-image"
+                        loading="lazy"
+                        decoding="async"
+                    >
 
                 @else
 
-                    {{-- Espacio provisional para el retrato --}}
+                    <div
+                        class="website-image-placeholder website-about-image"
+                        role="img"
+                        aria-label="{{ __('website.about.image_alt') }}"
+                    >
 
-                    <div class="website-about-image website-image-placeholder"
-                         aria-hidden="true">
-
-                        <i class="bi bi-person-bounding-box"></i>
-
-                        <span>
-                            {{ __('website.about.image_alt') }}
-                        </span>
+                        <i class="bi bi-person"
+                           aria-hidden="true"></i>
 
                     </div>
 
@@ -47,73 +46,68 @@
 
             </div>
 
-
-            {{-- ==========================================================
-                 PRESENTACIÓN PERSONAL
-                 ========================================================== --}}
+            {{-- PRESENTACIÓN PERSONAL --}}
 
             <div class="website-about-content">
 
-                {{-- Identificación de la sección --}}
-
                 <span class="website-eyebrow">
-
                     {{ __('website.about.eyebrow') }}
-
                 </span>
 
-
-                {{-- Título principal --}}
-
-                <h2 id="websiteAboutTitle"
-                    class="website-section-title">
-
+                <h2
+                    id="quien-soy-title"
+                    class="website-section-title"
+                >
                     {{ __('website.about.title') }}
-
                 </h2>
 
+                <div class="website-divider"></div>
 
-                {{-- Separador decorativo --}}
-
-                <div class="website-divider"
-                     aria-hidden="true">
-                </div>
-
-
-                {{-- Introducción --}}
+                {{-- INTRODUCCIÓN --}}
 
                 <p class="website-about-intro">
-
                     {{ __('website.about.intro') }}
-
                 </p>
 
-
-                {{-- Presentación --}}
+                {{-- FORMACIÓN Y TRAYECTORIA --}}
 
                 <p class="website-about-text">
-
                     {{ __('website.about.paragraph_1') }}
-
                 </p>
 
+                {{-- MOTIVACIÓN PERSONAL --}}
 
                 <p class="website-about-text">
-
                     {{ __('website.about.paragraph_2') }}
-
                 </p>
 
+                {{-- CITA OPCIONAL --}}
 
-                {{-- ======================================================
-                     FRASE DESTACADA
-                     ====================================================== --}}
+                @if (filled(__('website.about.quote')))
 
-                <p class="website-about-quote">
+                    <blockquote class="website-about-quote">
 
-                    {{ __('website.about.quote') }}
+                        {{ __('website.about.quote') }}
 
-                </p>
+                    </blockquote>
+
+                @endif
+
+                {{-- BOTÓN COMERCIAL --}}
+
+                <div class="website-section-cta">
+
+                    <a href="#membresia"
+                       class="website-btn website-cta">
+
+                        {{ __('website.hero.primary_action') }}
+
+                        <i class="bi bi-arrow-right"
+                           aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
 
             </div>
 

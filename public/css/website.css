@@ -9,9 +9,9 @@
    ========================================================================== */
 
 .website-body {
-    --website-header-height: 88px;
-    --website-container-width: 1280px;
-    --website-section-spacing: 110px;
+    --website-header-height: 72px;
+    --website-container-width: 1120px;
+    --website-section-spacing: 64px;
     --website-transition: 250ms ease;
 
     margin: 0;
@@ -25,7 +25,6 @@
 
 html:has(.website-body) {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--website-header-height, 88px) + 16px);
 }
 
 .website-body *,
@@ -71,7 +70,7 @@ html:has(.website-body) {
 .website-section {
     position: relative;
     padding-block: var(--website-section-spacing);
-    scroll-margin-top: calc(var(--website-header-height) + 16px);
+    scroll-margin-top: var(--website-header-height);
 }
 
 .website-skip-link {
@@ -426,7 +425,7 @@ html:has(.website-body) {
     position: relative;
     display: flex;
     align-items: center;
-    min-height: calc(100svh - var(--website-header-height));
+    min-height: auto;
     padding-block: 64px;
     background-color: var(--fc-marfil);
     scroll-margin-top: var(--website-header-height);
@@ -434,7 +433,7 @@ html:has(.website-body) {
 
 .website-hero-grid {
     display: grid;
-    grid-template-columns: 1fr 0.9fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
     align-items: center;
     gap: clamp(40px, 6vw, 100px);
 }
@@ -448,10 +447,11 @@ html:has(.website-body) {
     margin: 0 0 30px;
     color: var(--fc-oliva);
     font-family: var(--fc-font-titulos);
-    font-size: clamp(3.6rem, 6.5vw, 6.6rem);
+    font-size: clamp(3rem, 4.4vw, 4.8rem);
     font-weight: 500;
     letter-spacing: -0.045em;
-    line-height: 0.98;
+    line-height: 1.06;
+    overflow-wrap: break-word;
 }
 
 .website-hero-title span {
@@ -558,7 +558,9 @@ html:has(.website-body) {
     line-height: 1.85;
 }
 
-.website-pillars {
+.website-pillars,
+
+.website-proposal-pillars {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 40px;
@@ -688,12 +690,16 @@ html:has(.website-body) {
     margin-top: auto;
 }
 
-.website-topics {
+.website-topics,
+
+.website-meeting-topics {
     margin-top: 64px;
     text-align: center;
 }
 
-.website-topics-title {
+.website-topics-title,
+
+.website-meeting-topics-title {
     margin-bottom: 24px;
     color: var(--fc-oliva);
     font-family: var(--fc-font-titulos);
@@ -701,7 +707,9 @@ html:has(.website-body) {
     font-weight: 500;
 }
 
-.website-topics-list {
+.website-topics-list,
+
+.website-meeting-topics-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -711,7 +719,9 @@ html:has(.website-body) {
     list-style: none;
 }
 
-.website-topic {
+.website-topic,
+
+.website-meeting-topic {
     display: inline-block;
     padding: 8px 20px;
     border: 1px solid rgba(112, 71, 53, 0.45);
@@ -736,12 +746,16 @@ html:has(.website-body) {
     gap: clamp(40px, 8vw, 110px);
 }
 
-.website-about-visual {
+.website-about-visual,
+
+.website-about-media {
     position: relative;
     padding: 0 0 20px 20px;
 }
 
-.website-about-visual::before {
+.website-about-visual::before,
+
+.website-about-media::before {
     position: absolute;
     top: 20px;
     right: 20px;
@@ -1082,7 +1096,7 @@ html:has(.website-body) {
 }
 
 .website-image-placeholder i {
-    font-size: 2.8rem;
+    font-size: 2.35rem;
     opacity: 0.65;
 }
 
@@ -1130,16 +1144,16 @@ html:has(.website-body) {
 @media (min-width: 1600px) {
 
     .website-body {
-        --website-container-width: 1440px;
-        --website-section-spacing: 130px;
+        --website-container-width: 1120px;
+        --website-section-spacing: 72px;
     }
 
     .website-hero-title {
-        font-size: 7rem;
+        font-size: 5.2rem;
     }
 
     .website-hero-grid {
-        gap: 120px;
+        gap: 56px;
     }
 
 }
@@ -1185,8 +1199,8 @@ html:has(.website-body) {
 @media (max-width: 1199.98px) {
 
     .website-body {
-        --website-header-height: 76px;
-        --website-section-spacing: 90px;
+        --website-header-height: 72px;
+        --website-section-spacing: 64px;
     }
 
     .website-navbar-inner {
@@ -1271,7 +1285,7 @@ html:has(.website-body) {
 @media (max-width: 991.98px) {
 
     .website-body {
-        --website-section-spacing: 80px;
+        --website-section-spacing: 56px;
     }
 
     .website-container {
@@ -1290,7 +1304,7 @@ html:has(.website-body) {
     }
 
     .website-hero-title {
-        font-size: clamp(4rem, 9vw, 6rem);
+        font-size: clamp(3.4rem, 7vw, 4.8rem);
     }
 
     .website-hero-visual {
@@ -1306,13 +1320,17 @@ html:has(.website-body) {
         aspect-ratio: 5 / 3;
     }
 
-    .website-about-visual {
+    .website-about-visual,
+
+    .website-about-media {
         width: 100%;
         max-width: 540px;
         margin-inline: auto;
     }
 
-    .website-pillars {
+    .website-pillars,
+
+    .website-proposal-pillars {
         gap: 24px;
         margin-top: 48px;
     }
@@ -1341,7 +1359,7 @@ html:has(.website-body) {
 
     .website-body {
         --website-header-height: 70px;
-        --website-section-spacing: 64px;
+        --website-section-spacing: 40px;
 
         font-size: 15px;
     }
@@ -1377,7 +1395,7 @@ html:has(.website-body) {
 
     .website-hero-title {
         margin-bottom: 24px;
-        font-size: clamp(3.1rem, 10vw, 4.8rem);
+        font-size: clamp(2.5rem, 7.5vw, 3.8rem);
     }
 
     .website-hero-description {
@@ -1402,7 +1420,9 @@ html:has(.website-body) {
         aspect-ratio: 4 / 5;
     }
 
-    .website-pillars {
+    .website-pillars,
+
+    .website-proposal-pillars {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
     }
@@ -1416,20 +1436,28 @@ html:has(.website-body) {
         padding: 30px;
     }
 
-    .website-topics {
+    .website-topics,
+
+    .website-meeting-topics {
         margin-top: 40px;
     }
 
-    .website-topics-list {
+    .website-topics-list,
+
+    .website-meeting-topics-list {
         gap: 8px;
     }
 
-    .website-topic {
+    .website-topic,
+
+    .website-meeting-topic {
         padding: 7px 15px;
         font-size: 0.78rem;
     }
 
-    .website-about-visual {
+    .website-about-visual,
+
+    .website-about-media {
         max-width: 440px;
     }
 
@@ -1544,7 +1572,7 @@ html:has(.website-body) {
     }
 
     .website-hero-title {
-        font-size: 2.8rem;
+        font-size: 2.35rem;
     }
 
     .website-footer-grid {
@@ -1576,4 +1604,125 @@ html:has(.website-body) {
         transform: none;
     }
 
+}
+/* ========================================================================== 
+   21. MEMBRESÍA Y CONTRATACIÓN - ACTUALIZACIÓN
+   ========================================================================== */
+
+.website-membership-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--fc-blanco);
+    color: var(--fc-oliva);
+    border-color: var(--fc-arena);
+}
+.website-membership-card:hover {
+    background-color: var(--fc-marfil);
+}
+.website-membership-card .website-membership-title { color: var(--fc-oliva); }
+.website-membership-card .website-membership-description,
+.website-membership-card-note { color: var(--fc-texto-secundario); }
+.website-membership-card .website-membership-icon,
+.website-membership-label { color: var(--fc-cafe); }
+.website-membership-label {
+    display: block;
+    margin-bottom: 12px;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.website-membership-card-featured {
+    background-color: var(--fc-oliva-oscuro);
+    border: 2px solid var(--fc-arena);
+    color: var(--fc-marfil);
+}
+.website-membership-card-featured:hover { background-color: var(--fc-oliva-oscuro); }
+.website-membership-card-featured .website-membership-title { color: var(--fc-marfil); }
+.website-membership-card-featured .website-membership-description,
+.website-membership-card-featured .website-membership-card-note,
+.website-membership-card-featured .website-membership-label,
+.website-membership-card-featured .website-membership-icon { color: var(--fc-arena); }
+.website-membership-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 20px;
+    line-height: 1;
+}
+.website-membership-currency { font-size: .85rem; font-weight: 600; }
+.website-membership-amount {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(3.4rem, 4vw, 4.5rem);
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.website-membership-period { font-size: .85rem; }
+.website-membership-divider { height: 1px; background: var(--fc-arena); margin: 24px 0; opacity: .65; }
+.website-membership-features { list-style: none; padding: 0; margin: 0 0 28px; }
+.website-membership-features li { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; font-size: .9rem; line-height: 1.55; }
+.website-membership-features i { flex-shrink: 0; color: var(--fc-terracota-oscuro); }
+.website-membership-card-featured .website-membership-features i { color: var(--fc-arena); }
+.website-membership-card-footer { margin-top: auto; }
+.website-membership-action { width: 100%; margin-top: 0; padding-inline: 12px; }
+.website-membership-card-note { margin: 14px 0 0; font-size: .8rem; line-height: 1.5; text-align: center; }
+.website-membership-process { margin-top: 72px; text-align: center; }
+.website-membership-process-title { color: var(--fc-marfil); font-family: var(--fc-font-titulos); font-size: 2.8rem; margin-bottom: 36px; }
+.website-membership-process-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+.website-membership-step { min-width: 0; }
+.website-membership-step-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 1px solid var(--fc-arena); border-radius: 50%; color: var(--fc-arena); font-size: 1.6rem; margin-bottom: 20px; }
+.website-membership-step-number { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fc-arena); color: var(--fc-oliva); font-size: .75rem; font-weight: 700; }
+.website-membership-step-title { color: var(--fc-marfil); font-family: var(--fc-font-textos); font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+.website-membership-step-description { color: var(--fc-arena); font-size: .9rem; line-height: 1.65; margin: 0; }
+.website-membership-deadline { display: flex; align-items: center; gap: 20px; max-width: 900px; margin: 48px auto 0; padding: 24px; border: 1px solid var(--fc-arena); border-radius: 4px; background: rgba(243,235,221,.06); }
+.website-membership-deadline-icon { flex-shrink: 0; color: var(--fc-arena); font-size: 1.8rem; }
+.website-membership-deadline p { margin: 0; color: var(--fc-marfil); font-size: .95rem; line-height: 1.65; }
+.website-membership-information { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 28px; margin-top: 28px; }
+.website-membership-information-item { display: flex; align-items: baseline; gap: 10px; color: var(--fc-arena); font-size: .82rem; }
+.website-membership-information-item i { flex-shrink: 0; }
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .website-membership-card { padding: 22px; }
+    .website-membership-grid { gap: 16px; }
+}
+@media (max-width: 991.98px) {
+    .website-membership-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .website-membership-process { margin-top: 48px; }
+}
+@media (max-width: 575.98px) {
+    .website-membership-process-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .website-membership-process-title { font-size: 2.3rem; }
+    .website-membership-deadline { align-items: flex-start; padding: 18px; gap: 12px; }
+    .website-membership-information { flex-direction: column; gap: 12px; }
+}
+
+/* 22. Diseño comercial compacto */
+.website-hero { padding-block: 48px; }
+.website-hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 48px; }
+.website-hero-title { font-size: clamp(2.8rem, 4.5vw, 4.5rem); line-height: 1.06; overflow-wrap: break-word; }
+.website-hero-image { max-height: 500px; }
+.website-section-description { max-width: 680px; }
+.website-section-header { margin-bottom: 36px; }
+.website-proposal-grid, .website-about-grid { gap: 48px; }
+.website-pillars, .website-proposal-pillars { margin-top: 36px; }
+.website-topics, .website-meeting-topics { margin-top: 36px; }
+.website-membership-process { margin-top: 48px; }
+.website-membership-card { padding: 24px; }
+.website-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 12px 24px; border: 1px solid var(--fc-terracota-oscuro); border-radius: 4px; background: var(--fc-terracota-oscuro); color: var(--fc-blanco); font-weight: 600; text-align: center; text-decoration: none; }
+.website-cta:hover { background: var(--fc-cafe); border-color: var(--fc-cafe); color: var(--fc-blanco); }
+.website-section-cta { margin-top: 28px; }
+.website-section-cta-centered { text-align: center; }
+@media (min-width: 1200px) {
+    .website-navbar .website-container { max-width: 1280px; }
+}
+@media (max-width: 991.98px) {
+    .website-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .website-hero-title { font-size: clamp(2.8rem, 6.5vw, 4.5rem); }
+    .website-proposal-grid, .website-about-grid { gap: 32px; }
+}
+@media (max-width: 575.98px) {
+    .website-hero { padding-block: 36px; }
+    .website-hero-title { font-size: clamp(2.35rem, 9vw, 3.2rem); }
+    .website-cta { width: 100%; }
+    .website-membership-card { padding: 22px; }
 }

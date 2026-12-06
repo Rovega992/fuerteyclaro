@@ -138,10 +138,10 @@
 
                         <li>
 
-                            <a href="{{ route('register') }}"
+                            <a href="{{ route('home') }}#membresia"
                                class="website-footer-link">
 
-                                {{ __('website.nav.register') }}
+                                {{ __('website.footer.join') }}
 
                             </a>
 

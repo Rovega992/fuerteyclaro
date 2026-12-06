@@ -7,13 +7,15 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\LanguageController;
-use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Public\HomeController;
+
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Estudiante\DashboardController as EstudianteDashboardController;
 
 
 /*
 |--------------------------------------------------------------------------
-| SITIO PÚBLICO
+| SITIO WEB PÚBLICO
 |--------------------------------------------------------------------------
 */
 
@@ -23,7 +25,7 @@ Route::get('/', [HomeController::class, 'index'])
 
 /*
 |--------------------------------------------------------------------------
-| CAMBIO DE IDIOMA
+| INTERNACIONALIZACIÓN
 |--------------------------------------------------------------------------
 */
 
@@ -34,7 +36,7 @@ Route::get('/language/{locale}', [LanguageController::class, 'switchLanguage'])
 
 /*
 |--------------------------------------------------------------------------
-| RUTAS PARA VISITANTES NO AUTENTICADOS
+| AUTENTICACIÓN Y REGISTRO
 |--------------------------------------------------------------------------
 */
 
@@ -85,15 +87,22 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| RUTAS PARA USUARIOS AUTENTICADOS Y ACTIVOS
+| ÁREAS PRIVADAS
 |--------------------------------------------------------------------------
+|
+| Todas las rutas de este grupo requieren:
+|
+| - Usuario autenticado.
+| - Cuenta de usuario activa.
+|
 */
 
 Route::middleware(['auth', 'active'])->group(function () {
 
+
     /*
     |--------------------------------------------------------------------------
-    | Redirección al panel correspondiente según el rol
+    | REDIRECCIÓN SEGÚN ROL
     |--------------------------------------------------------------------------
     */
 
@@ -129,18 +138,17 @@ Route::middleware(['auth', 'active'])->group(function () {
     | VERIFICACIÓN DE CORREO ELECTRÓNICO
     |--------------------------------------------------------------------------
     |
-    | Disponible para usuarios con rol de estudiante.
-    |
-    | La verificación no es obligatoria para ingresar al panel,
-    | pero será requerida para contratar servicios.
+    | La verificación es obligatoria para realizar compras,
+    | pero no para ingresar al dashboard del estudiante.
     |
     */
 
     Route::middleware('role:estudiante')->group(function () {
 
+
         /*
         |--------------------------------------------------------------------------
-        | Aviso de verificación pendiente
+        | Pantalla de verificación
         |--------------------------------------------------------------------------
         */
 
@@ -150,7 +158,10 @@ Route::middleware(['auth', 'active'])->group(function () {
 
                 return redirect()
                     ->route('estudiante.dashboard')
-                    ->with('success', __('auth.verify_email_already_verified'));
+                    ->with(
+                        'success',
+                        __('auth.verify_email_already_verified')
+                    );
 
             }
 
@@ -173,7 +184,10 @@ Route::middleware(['auth', 'active'])->group(function () {
 
             return redirect()
                 ->route('estudiante.dashboard')
-                ->with('success', __('auth.verify_email_success'));
+                ->with(
+                    'success',
+                    __('auth.verify_email_success')
+                );
 
         })
             ->middleware(['signed', 'throttle:6,1'])
@@ -194,7 +208,10 @@ Route::middleware(['auth', 'active'])->group(function () {
 
                 return redirect()
                     ->route('estudiante.dashboard')
-                    ->with('success', __('auth.verify_email_already_verified'));
+                    ->with(
+                        'success',
+                        __('auth.verify_email_already_verified')
+                    );
 
             }
 
@@ -206,13 +223,17 @@ Route::middleware(['auth', 'active'])->group(function () {
 
                 report($exception);
 
-                return back()
-                    ->with('error', __('auth.verify_email_error'));
+                return back()->with(
+                    'error',
+                    __('auth.verify_email_error')
+                );
 
             }
 
-            return back()
-                ->with('success', __('auth.verify_email_resent'));
+            return back()->with(
+                'success',
+                __('auth.verify_email_resent')
+            );
 
         })
             ->middleware('throttle:3,1')
@@ -223,7 +244,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | PANEL DE ADMINISTRACIÓN
+    | PANEL ADMINISTRATIVO
     |--------------------------------------------------------------------------
     */
 
@@ -231,6 +252,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->name('admin.')
         ->middleware('role:admin')
         ->group(function () {
+
 
             /*
             |--------------------------------------------------------------------------
@@ -240,6 +262,23 @@ Route::middleware(['auth', 'active'])->group(function () {
 
             Route::get('/dashboard', [DashboardController::class, 'index'])
                 ->name('dashboard');
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | Futuros módulos administrativos
+            |--------------------------------------------------------------------------
+            |
+            | Estudiantes
+            | Catálogo de servicios
+            | Agenda
+            | Clases
+            | Reservas
+            | Pagos
+            | Créditos
+            | Configuración
+            |
+            */
 
         });
 
@@ -269,7 +308,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
-    | PANEL DE ESTUDIANTES
+    | PANEL DEL ESTUDIANTE
     |--------------------------------------------------------------------------
     */
 
@@ -278,20 +317,104 @@ Route::middleware(['auth', 'active'])->group(function () {
         ->middleware('role:estudiante')
         ->group(function () {
 
+
             /*
             |--------------------------------------------------------------------------
             | Dashboard del estudiante
             |--------------------------------------------------------------------------
+            */
+
+            Route::get(
+                '/dashboard',
+                [EstudianteDashboardController::class, 'index']
+            )->name('dashboard');
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | CATÁLOGO DE SERVICIOS
+            |--------------------------------------------------------------------------
             |
-            | Vista provisional hasta desarrollar el panel definitivo.
+            | Próximamente:
+            |
+            | estudiante.catalog.index
+            | estudiante.catalog.show
             |
             */
 
-            Route::get('/dashboard', function () {
 
-                return 'Panel de estudiantes - Fuerte y Claro';
+            /*
+            |--------------------------------------------------------------------------
+            | CONTRATACIÓN Y PAGOS
+            |--------------------------------------------------------------------------
+            |
+            | Próximamente:
+            |
+            | estudiante.checkout.show
+            | estudiante.checkout.store
+            | estudiante.payments.index
+            | estudiante.payments.show
+            |
+            | Integración con PayPal.
+            |
+            */
 
-            })->name('dashboard');
+
+            /*
+            |--------------------------------------------------------------------------
+            | CRÉDITOS
+            |--------------------------------------------------------------------------
+            |
+            | Próximamente:
+            |
+            | estudiante.credits.index
+            |
+            */
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | RESERVAS
+            |--------------------------------------------------------------------------
+            |
+            | Próximamente:
+            |
+            | estudiante.bookings.index
+            | estudiante.bookings.store
+            | estudiante.bookings.show
+            | estudiante.bookings.cancel
+            |
+            */
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | CLASES Y AGENDA
+            |--------------------------------------------------------------------------
+            |
+            | Próximamente:
+            |
+            | estudiante.classes.index
+            | estudiante.classes.show
+            | estudiante.schedule.index
+            |
+            */
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | PERFIL Y CONFIGURACIÓN
+            |--------------------------------------------------------------------------
+            |
+            | Próximamente:
+            |
+            | estudiante.profile.edit
+            | estudiante.profile.update
+            | estudiante.password.edit
+            | estudiante.password.update
+            | estudiante.settings.index
+            |
+            */
 
         });
 

@@ -1,4 +1,6 @@
 @php
+    $imagenContacto = 'images/contacto.png';
+    $tieneImagenContacto = file_exists(public_path($imagenContacto));
 
     $email = config('website.contact.email');
 
@@ -37,95 +39,120 @@
 
     <div class="website-container">
 
-        <div class="website-contact-content">
+        <div class="website-proposal-grid">
 
-            {{-- ==========================================================
-                 ENCABEZADO DE LA SECCIÓN
-                 ========================================================== --}}
+            <div class="website-proposal-media">
+                @if ($tieneImagenContacto)
+                    <img src="{{ asset($imagenContacto) }}"
+                         alt="{{ __('website.contact.image_alt') }}"
+                         class="website-proposal-image"
+                         loading="lazy" decoding="async">
+                @else
+                    <div class="website-image-placeholder website-proposal-image"
+                         role="img" aria-label="{{ __('website.contact.image_alt') }}">
+                        <i class="bi bi-image" aria-hidden="true"></i>
+                    </div>
+                @endif
+            </div>
 
-            <span class="website-eyebrow">
+            <div class="website-contact-content">
 
-                {{ __('website.contact.eyebrow') }}
+                {{-- ==========================================================
+                     ENCABEZADO DE LA SECCIÓN
+                     ========================================================== --}}
 
-            </span>
+                <span class="website-eyebrow">
 
+                    {{ __('website.contact.eyebrow') }}
 
-            <h2 id="websiteContactTitle"
-                class="website-section-title">
-
-                {{ __('website.contact.title') }}
-
-            </h2>
-
-
-            <p class="website-section-description">
-
-                {{ __('website.contact.description') }}
-
-            </p>
-
-
-            {{-- ==========================================================
-                 CANALES DE CONTACTO
-                 ========================================================== --}}
-
-            <div class="website-contact-links">
-
-                @foreach ($canales as $canal)
-
-                    @if ($canal['url'])
-
-                        {{-- Canal de contacto habilitado --}}
-
-                        <a href="{{ $canal['url'] }}"
-                           class="website-contact-link"
-                           @if ($canal['external'])
-                               target="_blank"
-                               rel="noopener noreferrer"
-                           @endif>
-
-                            <span class="website-contact-icon"
-                                  aria-hidden="true">
-
-                                <i class="bi {{ $canal['icon'] }}"></i>
-
-                            </span>
+                </span>
 
 
-                            <span>
+                <h2 id="websiteContactTitle"
+                    class="website-section-title">
 
-                                {{ __('website.contact.' . $canal['key']) }}
+                    {{ __('website.contact.title') }}
 
-                            </span>
-
-                        </a>
-
-                    @elseif (app()->environment('local'))
-
-                        {{-- Vista provisional durante el desarrollo --}}
-
-                        <div class="website-contact-link"
-                             aria-disabled="true">
-
-                            <span class="website-contact-icon"
-                                  aria-hidden="true">
-
-                                <i class="bi {{ $canal['icon'] }}"></i>
-
-                            </span>
+                </h2>
 
 
-                            <span>
+                <p class="website-section-description">
 
-                                {{ __('website.contact.' . $canal['key']) }}
+                    {{ __('website.contact.description') }}
 
-                            </span>
+                </p>
 
-                        </div>
 
-                    @endif
+                {{-- ==========================================================
+                     CANALES DE CONTACTO
+                     ========================================================== --}}
 
-                @endforeach
+                <div class="website-contact-links">
+
+                    @foreach ($canales as $canal)
+
+                        @if ($canal['url'])
+
+                            {{-- Canal de contacto habilitado --}}
+
+                            <a href="{{ $canal['url'] }}"
+                               class="website-contact-link"
+                               @if ($canal['external'])
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                               @endif>
+
+                                <span class="website-contact-icon"
+                                      aria-hidden="true">
+
+                                    <i class="bi {{ $canal['icon'] }}"></i>
+
+                                </span>
+
+
+                                <span>
+
+                                    {{ __('website.contact.' . $canal['key']) }}
+
+                                </span>
+
+                            </a>
+
+                        @elseif (app()->environment('local'))
+
+                            {{-- Vista provisional durante el desarrollo --}}
+
+                            <div class="website-contact-link"
+                                 aria-disabled="true">
+
+                                <span class="website-contact-icon"
+                                      aria-hidden="true">
+
+                                    <i class="bi {{ $canal['icon'] }}"></i>
+
+                                </span>
+
+
+                                <span>
+
+                                    {{ __('website.contact.' . $canal['key']) }}
+
+                                </span>
+
+                            </div>
+
+                        @endif
+
+                    @endforeach
+
+                </div>
+
+                <div class="website-section-cta website-section-cta-centered">
+                    <a href="#membresia" class="website-btn website-cta">
+                        {{ __('website.contact.membership_action') }}
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
 
             </div>
 

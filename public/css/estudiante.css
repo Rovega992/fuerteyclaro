@@ -1,0 +1,1574 @@
+
+/* ==========================================================
+   FUERTE Y CLARO
+   Panel del estudiante
+   ========================================================== */
+
+
+/* ==========================================================
+   01. VARIABLES Y CONFIGURACIÓN GENERAL
+   ========================================================== */
+
+.estudiante-body {
+    --est-sidebar-width: 260px;
+    --est-sidebar-collapsed-width: 80px;
+    --est-topbar-height: 76px;
+    --est-content-max-width: 1440px;
+    --est-transition: 220ms ease;
+
+    --est-background: var(--fc-marfil, #F3EBDD);
+    --est-surface: var(--fc-blanco, #FFFCF7);
+    --est-primary: var(--fc-oliva, #343D32);
+    --est-accent: var(--fc-terracota, #A66F50);
+    --est-secondary: var(--fc-cafe, #704735);
+    --est-border: var(--fc-arena, #D5BFA5);
+    --est-muted: var(--fc-texto-secundario, #70665C);
+
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--est-background);
+    color: var(--est-primary);
+    font-family: var(--fc-font-textos, 'DM Sans', Arial, sans-serif);
+    font-size: 0.925rem;
+}
+
+.estudiante-body [hidden] {
+    display: none !important;
+}
+
+.estudiante-body a {
+    text-decoration: none;
+}
+
+.estudiante-body button,
+.estudiante-body a,
+.estudiante-body input,
+.estudiante-body select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.estudiante-body :focus-visible {
+    outline: 2px solid var(--est-accent);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   02. ESTRUCTURA PRINCIPAL
+   ========================================================== */
+
+.estudiante-layout {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.estudiante-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin-left: var(--est-sidebar-width);
+    transition: margin-left var(--est-transition);
+}
+
+.estudiante-content {
+    flex: 1;
+    min-width: 0;
+    padding: 2.25rem;
+}
+
+.estudiante-content-inner {
+    width: 100%;
+    max-width: var(--est-content-max-width);
+    margin: 0 auto;
+}
+
+.estudiante-skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 1100;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    background: var(--est-primary);
+    color: var(--est-surface);
+}
+
+.estudiante-skip-link:focus {
+    top: 1rem;
+    color: var(--est-surface);
+}
+
+
+/* ==========================================================
+   03. SIDEBAR
+   ========================================================== */
+
+.estudiante-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    width: var(--est-sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--est-primary);
+    color: var(--est-background);
+    transition:
+        width var(--est-transition),
+        transform var(--est-transition);
+}
+
+.estudiante-sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 120px;
+    padding: 1.75rem 1.5rem;
+    border-bottom: 1px solid rgba(243, 235, 221, 0.12);
+}
+
+.estudiante-sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--est-background);
+}
+
+.estudiante-sidebar-brand:hover {
+    color: var(--est-background);
+}
+
+.estudiante-brand-name {
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 2.15rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+}
+
+.estudiante-brand-short {
+    display: none;
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.estudiante-brand-subtitle {
+    margin-top: 0.65rem;
+    color: var(--est-border);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.estudiante-sidebar-close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--est-background);
+    font-size: 1.35rem;
+}
+
+.estudiante-sidebar-close:hover {
+    background-color: rgba(243, 235, 221, 0.1);
+}
+
+
+/* ==========================================================
+   04. NAVEGACIÓN LATERAL
+   ========================================================== */
+
+.estudiante-sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 1.5rem 0.85rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(243, 235, 221, 0.2) transparent;
+}
+
+.estudiante-nav-group {
+    margin-bottom: 1.65rem;
+}
+
+.estudiante-nav-group:last-child {
+    margin-bottom: 0;
+}
+
+.estudiante-nav-heading {
+    margin: 0 0 0.7rem;
+    padding: 0 0.8rem;
+    color: var(--est-border);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.estudiante-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.estudiante-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.75rem 0.85rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: rgba(243, 235, 221, 0.85);
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+    transition:
+        background-color var(--est-transition),
+        color var(--est-transition);
+}
+
+.estudiante-nav-link > i {
+    flex-shrink: 0;
+    width: 23px;
+    color: var(--est-border);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.estudiante-nav-link:hover {
+    background-color: rgba(243, 235, 221, 0.08);
+    color: var(--est-surface);
+}
+
+.estudiante-nav-link.active {
+    background-color: rgba(243, 235, 221, 0.13);
+    color: var(--est-surface);
+    font-weight: 600;
+}
+
+.estudiante-nav-link.active::before {
+    position: absolute;
+    top: 9px;
+    bottom: 9px;
+    left: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background-color: var(--est-border);
+    content: '';
+}
+
+.estudiante-nav-link.active > i {
+    color: var(--est-surface);
+}
+
+.estudiante-nav-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.estudiante-nav-link.disabled,
+.estudiante-nav-link[aria-disabled="true"],
+.estudiante-nav-link:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.estudiante-nav-link.disabled:hover,
+.estudiante-nav-link[aria-disabled="true"]:hover {
+    background-color: transparent;
+    color: rgba(243, 235, 221, 0.85);
+}
+
+.estudiante-nav-indicator {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--est-border);
+}
+
+
+/* ==========================================================
+   05. PIE DEL SIDEBAR
+   ========================================================== */
+
+.estudiante-sidebar-footer {
+    flex-shrink: 0;
+    padding: 1rem 0.85rem;
+    border-top: 1px solid rgba(243, 235, 221, 0.12);
+}
+
+.estudiante-sidebar-footer form {
+    margin: 0;
+}
+
+.estudiante-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 46px;
+    padding: 0.75rem 0.85rem;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: rgba(243, 235, 221, 0.85);
+    font-family: inherit;
+    font-size: 0.875rem;
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color var(--est-transition);
+}
+
+.estudiante-logout-button > i {
+    flex-shrink: 0;
+    width: 23px;
+    color: var(--est-border);
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+.estudiante-logout-button:hover {
+    background-color: rgba(243, 235, 221, 0.08);
+    color: var(--est-surface);
+}
+
+
+/* ==========================================================
+   06. TOPBAR
+   ========================================================== */
+
+.estudiante-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--est-topbar-height);
+    padding: 0.75rem 2.25rem;
+    border-bottom: 1px solid rgba(112, 71, 53, 0.12);
+    background-color: var(--est-surface);
+}
+
+.estudiante-topbar-left,
+.estudiante-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+}
+
+.estudiante-topbar-right {
+    flex-shrink: 0;
+}
+
+.estudiante-topbar-title {
+    margin: 0;
+    overflow: hidden;
+    color: var(--est-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.estudiante-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background-color: transparent;
+    color: var(--est-primary);
+    font-size: 1.25rem;
+    transition:
+        background-color var(--est-transition),
+        border-color var(--est-transition);
+}
+
+.estudiante-icon-button:hover {
+    border-color: var(--est-border);
+    background-color: var(--est-background);
+}
+
+.estudiante-topbar-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 30px;
+    background-color: var(--est-border);
+    opacity: 0.6;
+}
+
+
+/* ==========================================================
+   07. SELECTOR DE IDIOMA
+   ========================================================== */
+
+.estudiante-language {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.estudiante-language-link {
+    color: var(--est-muted);
+    transition: color var(--est-transition);
+}
+
+.estudiante-language-link:hover {
+    color: var(--est-secondary);
+}
+
+.estudiante-language-link.active {
+    color: var(--est-primary);
+    font-weight: 700;
+}
+
+.estudiante-language-separator {
+    color: var(--est-border);
+}
+
+
+/* ==========================================================
+   08. MENÚ DEL USUARIO
+   ========================================================== */
+
+.estudiante-user-button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--est-primary);
+    text-align: left;
+}
+
+.estudiante-user-button::after {
+    display: none;
+}
+
+.estudiante-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: var(--est-primary);
+    color: var(--est-background);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.estudiante-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.estudiante-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    max-width: 170px;
+}
+
+.estudiante-user-name {
+    overflow: hidden;
+    font-size: 0.825rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.estudiante-user-role {
+    color: var(--est-muted);
+    font-size: 0.7rem;
+    line-height: 1.2;
+}
+
+.estudiante-user-chevron {
+    color: var(--est-muted);
+    font-size: 0.75rem;
+}
+
+.estudiante-user-dropdown {
+    min-width: 230px;
+    padding: 0.5rem;
+    border: 1px solid var(--est-border);
+    border-radius: 10px;
+    background-color: var(--est-surface);
+    box-shadow: 0 10px 30px rgba(52, 61, 50, 0.1);
+}
+
+.estudiante-user-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 5px;
+    color: var(--est-primary);
+    font-size: 0.85rem;
+}
+
+.estudiante-user-dropdown .dropdown-item:hover,
+.estudiante-user-dropdown .dropdown-item:focus {
+    background-color: var(--est-background);
+    color: var(--est-primary);
+}
+
+.estudiante-user-dropdown .dropdown-item.disabled,
+.estudiante-user-dropdown .dropdown-item:disabled {
+    opacity: 0.5;
+}
+
+.estudiante-user-dropdown .dropdown-divider {
+    border-color: var(--est-border);
+}
+
+
+/* ==========================================================
+   09. ENCABEZADOS DE PÁGINA
+   ========================================================== */
+
+.estudiante-page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.estudiante-page-eyebrow {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--est-secondary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.estudiante-page-title {
+    margin: 0 0 0.5rem;
+    color: var(--est-primary);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+}
+
+.estudiante-page-description {
+    max-width: 680px;
+    margin: 0;
+    color: var(--est-muted);
+    font-size: 0.925rem;
+    line-height: 1.75;
+}
+
+.estudiante-page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.estudiante-section-title {
+    margin: 0 0 0.35rem;
+    color: var(--est-primary);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.9rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.estudiante-section-description {
+    margin: 0;
+    color: var(--est-muted);
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+
+/* ==========================================================
+   10. VERIFICACIÓN DE CORREO ELECTRÓNICO
+   ========================================================== */
+
+.estudiante-verification-banner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+    padding: 1.15rem 1.35rem;
+    border: 1px solid #DFC59C;
+    border-left: 4px solid #A77832;
+    border-radius: 8px;
+    background-color: #FBF2E2;
+    color: #77531F;
+}
+
+.estudiante-verification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: rgba(167, 120, 50, 0.1);
+    font-size: 1.3rem;
+}
+
+.estudiante-verification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.estudiante-verification-title {
+    margin: 0 0 0.25rem;
+    color: #77531F;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.estudiante-verification-description {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+.estudiante-verification-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   11. INDICADORES DEL DASHBOARD
+   ========================================================== */
+
+.estudiante-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-bottom: 1.75rem;
+}
+
+.estudiante-stat-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 170px;
+    padding: 1.35rem;
+    border: 1px solid rgba(112, 71, 53, 0.12);
+    border-radius: 12px;
+    background-color: var(--est-surface);
+}
+
+.estudiante-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 1rem;
+    border-radius: 10px;
+    background-color: rgba(166, 111, 80, 0.1);
+    color: var(--est-secondary);
+    font-size: 1.2rem;
+}
+
+.estudiante-stat-icon--oliva {
+    background-color: rgba(52, 61, 50, 0.09);
+    color: var(--est-primary);
+}
+
+.estudiante-stat-icon--arena {
+    background-color: rgba(213, 191, 165, 0.3);
+    color: var(--est-secondary);
+}
+
+.estudiante-stat-value {
+    margin-bottom: 0.2rem;
+    color: var(--est-primary);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 2.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.estudiante-stat-label {
+    color: var(--est-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.estudiante-stat-detail {
+    margin-top: 0.4rem;
+    color: var(--est-muted);
+    font-size: 0.725rem;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   12. DISTRIBUCIÓN DEL DASHBOARD
+   ========================================================== */
+
+.estudiante-dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+}
+
+.estudiante-dashboard-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+
+/* ==========================================================
+   13. TARJETAS GENERALES
+   ========================================================== */
+
+.estudiante-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(112, 71, 53, 0.12);
+    border-radius: 12px;
+    background-color: var(--est-surface);
+}
+
+.estudiante-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    border-bottom: 1px solid rgba(112, 71, 53, 0.1);
+}
+
+.estudiante-card-title {
+    margin: 0;
+    color: var(--est-primary);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.estudiante-card-subtitle {
+    margin: 0.35rem 0 0;
+    color: var(--est-muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.estudiante-card-body {
+    padding: 1.5rem;
+}
+
+.estudiante-card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(112, 71, 53, 0.1);
+}
+
+
+/* ==========================================================
+   14. ESTADOS VACÍOS
+   ========================================================== */
+
+.estudiante-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 2rem 1rem;
+    text-align: center;
+}
+
+.estudiante-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1.15rem;
+    border-radius: 50%;
+    background-color: rgba(213, 191, 165, 0.22);
+    color: var(--est-secondary);
+    font-size: 1.65rem;
+}
+
+.estudiante-empty-title {
+    margin: 0 0 0.5rem;
+    color: var(--est-primary);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.estudiante-empty-description {
+    max-width: 350px;
+    margin: 0 0 1.15rem;
+    color: var(--est-muted);
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.estudiante-empty-description:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   15. TARJETA DE CONTRATACIÓN DE CLASES
+   ========================================================== */
+
+.estudiante-purchase-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 2rem;
+    border-radius: 12px;
+    background-color: var(--est-primary);
+    color: var(--est-background);
+}
+
+.estudiante-purchase-card::before {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    z-index: -1;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(213, 191, 165, 0.15);
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
+}
+
+.estudiante-purchase-card::after {
+    position: absolute;
+    top: -65px;
+    right: -65px;
+    z-index: -1;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(213, 191, 165, 0.1);
+    border-radius: 50%;
+    content: '';
+    pointer-events: none;
+}
+
+.estudiante-purchase-eyebrow {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--est-border);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.estudiante-purchase-title {
+    margin: 0 0 0.85rem;
+    color: var(--est-background);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: clamp(2rem, 3vw, 2.65rem);
+    font-weight: 500;
+    line-height: 1.05;
+}
+
+.estudiante-purchase-description {
+    margin: 0 0 1.5rem;
+    color: var(--est-border);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.estudiante-purchase-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 46px;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--est-background);
+    border-radius: 6px;
+    background-color: var(--est-background);
+    color: var(--est-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition:
+        background-color var(--est-transition),
+        border-color var(--est-transition);
+}
+
+.estudiante-purchase-button:hover {
+    border-color: var(--est-border);
+    background-color: var(--est-border);
+    color: var(--est-primary);
+}
+
+.estudiante-purchase-button:disabled,
+.estudiante-purchase-button.disabled,
+.estudiante-purchase-button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.estudiante-purchase-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    color: var(--est-border);
+    font-size: 0.725rem;
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   16. ACCIONES RÁPIDAS
+   ========================================================== */
+
+.estudiante-quick-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.estudiante-quick-action {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid rgba(112, 71, 53, 0.12);
+    border-radius: 8px;
+    background-color: transparent;
+    color: var(--est-primary);
+    text-align: left;
+    transition:
+        background-color var(--est-transition),
+        border-color var(--est-transition);
+}
+
+.estudiante-quick-action:hover {
+    border-color: var(--est-border);
+    background-color: var(--est-background);
+    color: var(--est-primary);
+}
+
+.estudiante-quick-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background-color: rgba(213, 191, 165, 0.25);
+    color: var(--est-secondary);
+    font-size: 1rem;
+}
+
+.estudiante-quick-action-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.estudiante-quick-action-title {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.estudiante-quick-action-description {
+    display: block;
+    margin-top: 0.15rem;
+    color: var(--est-muted);
+    font-size: 0.725rem;
+    line-height: 1.5;
+}
+
+.estudiante-quick-action-arrow {
+    flex-shrink: 0;
+    color: var(--est-muted);
+    font-size: 0.85rem;
+}
+
+.estudiante-quick-action.disabled,
+.estudiante-quick-action:disabled,
+.estudiante-quick-action[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   17. ESTADOS Y ETIQUETAS
+   ========================================================== */
+
+.estudiante-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 5px;
+    background-color: #EEEAE4;
+    color: #625B51;
+    font-size: 0.725rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estudiante-status--confirmed,
+.estudiante-status--completed,
+.estudiante-status--active,
+.estudiante-status--paid {
+    background-color: #E7EDE3;
+    color: #3F6240;
+}
+
+.estudiante-status--pending {
+    background-color: #F7EBD6;
+    color: #8A6225;
+}
+
+.estudiante-status--cancelled,
+.estudiante-status--failed {
+    background-color: #F5E3DF;
+    color: #93483D;
+}
+
+
+/* ==========================================================
+   18. TABLAS
+   ========================================================== */
+
+.estudiante-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--est-border) transparent;
+}
+
+.estudiante-table {
+    width: 100%;
+    margin: 0;
+    color: var(--est-primary);
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+.estudiante-table thead th {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--est-border);
+    background-color: rgba(213, 191, 165, 0.13);
+    color: var(--est-secondary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.estudiante-table tbody td {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid rgba(112, 71, 53, 0.09);
+}
+
+.estudiante-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.estudiante-table tbody tr:hover {
+    background-color: rgba(213, 191, 165, 0.08);
+}
+
+.estudiante-table-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   19. FORMULARIOS
+   ========================================================== */
+
+.estudiante-form-section {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(112, 71, 53, 0.12);
+}
+
+.estudiante-form-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.estudiante-form-section-title {
+    margin: 0 0 1rem;
+    color: var(--est-primary);
+    font-family: var(--fc-font-titulos, 'Cormorant Garamond', Georgia, serif);
+    font-size: 1.65rem;
+    font-weight: 600;
+}
+
+.estudiante-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.estudiante-filters {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+
+/* ==========================================================
+   20. FOOTER
+   ========================================================== */
+
+.estudiante-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1.25rem 2.25rem;
+    border-top: 1px solid rgba(112, 71, 53, 0.12);
+    color: var(--est-muted);
+    font-size: 0.75rem;
+}
+
+.estudiante-footer a {
+    color: var(--est-secondary);
+}
+
+.estudiante-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================
+   21. OVERLAY PARA DISPOSITIVOS MÓVILES
+   ========================================================== */
+
+.estudiante-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+    display: none;
+    background-color: rgba(25, 30, 24, 0.55);
+    opacity: 0;
+    transition: opacity var(--est-transition);
+}
+
+
+/* ==========================================================
+   22. SIDEBAR COLAPSADO - ESCRITORIO
+   ========================================================== */
+
+@media (min-width: 992px) {
+
+    .estudiante-body.sidebar-collapsed .estudiante-sidebar {
+        width: var(--est-sidebar-collapsed-width);
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-main {
+        margin-left: var(--est-sidebar-collapsed-width);
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-sidebar-header {
+        justify-content: center;
+        min-height: 120px;
+        padding: 1rem 0.5rem;
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-brand-name,
+    .estudiante-body.sidebar-collapsed .estudiante-brand-subtitle,
+    .estudiante-body.sidebar-collapsed .estudiante-nav-heading,
+    .estudiante-body.sidebar-collapsed .estudiante-nav-label,
+    .estudiante-body.sidebar-collapsed .estudiante-nav-indicator {
+        display: none;
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-brand-short {
+        display: block;
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-sidebar-nav {
+        padding: 1.25rem 0.75rem;
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-nav-link,
+    .estudiante-body.sidebar-collapsed .estudiante-logout-button {
+        justify-content: center;
+        gap: 0;
+        padding: 0.85rem 0;
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-nav-link > i,
+    .estudiante-body.sidebar-collapsed .estudiante-logout-button > i {
+        width: auto;
+        font-size: 1.2rem;
+    }
+
+    .estudiante-body.sidebar-collapsed .estudiante-nav-group {
+        margin-bottom: 1.5rem;
+    }
+
+}
+
+
+/* ==========================================================
+   23. RESPONSIVE
+   ========================================================== */
+
+@media (min-width: 1600px) {
+
+    .estudiante-content {
+        padding: 2.75rem;
+    }
+
+    .estudiante-topbar {
+        padding-right: 2.75rem;
+        padding-left: 2.75rem;
+    }
+
+    .estudiante-stat-card {
+        padding: 1.65rem;
+    }
+
+}
+
+@media (max-width: 1399.98px) {
+
+    .estudiante-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estudiante-stat-card {
+        min-height: 155px;
+    }
+
+}
+
+@media (max-width: 1199.98px) {
+
+    .estudiante-content {
+        padding: 1.75rem;
+    }
+
+    .estudiante-topbar {
+        padding-right: 1.75rem;
+        padding-left: 1.75rem;
+    }
+
+    .estudiante-dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .estudiante-verification-banner {
+        flex-wrap: wrap;
+    }
+
+    .estudiante-verification-actions {
+        flex-basis: 100%;
+        padding-left: 60px;
+    }
+
+}
+
+@media (max-width: 991.98px) {
+
+    .estudiante-sidebar {
+        width: min(290px, 85vw);
+        transform: translateX(-100%);
+    }
+
+    .estudiante-main {
+        margin-left: 0;
+    }
+
+    .estudiante-sidebar-close {
+        display: inline-flex;
+    }
+
+    .estudiante-body.sidebar-open {
+        overflow: hidden;
+    }
+
+    .estudiante-body.sidebar-open .estudiante-sidebar {
+        transform: translateX(0);
+    }
+
+    .estudiante-body.sidebar-open .estudiante-sidebar-overlay {
+        display: block;
+        opacity: 1;
+    }
+
+    .estudiante-content {
+        padding: 1.5rem;
+    }
+
+    .estudiante-topbar {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+    .estudiante-footer {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .estudiante-body {
+        --est-topbar-height: 66px;
+    }
+
+    .estudiante-content {
+        padding: 1.25rem;
+    }
+
+    .estudiante-page-header {
+        align-items: flex-start;
+        margin-bottom: 1.5rem;
+    }
+
+    .estudiante-page-title {
+        font-size: 2.65rem;
+    }
+
+    .estudiante-page-description {
+        font-size: 0.85rem;
+    }
+
+    .estudiante-stats-grid {
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .estudiante-stat-card {
+        min-height: 145px;
+        padding: 1.15rem;
+    }
+
+    .estudiante-stat-value {
+        font-size: 2.4rem;
+    }
+
+    .estudiante-dashboard-grid,
+    .estudiante-dashboard-column {
+        gap: 1.25rem;
+    }
+
+    .estudiante-card-header,
+    .estudiante-card-body,
+    .estudiante-card-footer {
+        padding: 1.15rem;
+    }
+
+    .estudiante-purchase-card {
+        padding: 1.5rem;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .estudiante-content {
+        padding: 1rem;
+    }
+
+    .estudiante-topbar {
+        gap: 0.5rem;
+        padding-right: 0.85rem;
+        padding-left: 0.85rem;
+    }
+
+    .estudiante-topbar-left,
+    .estudiante-topbar-right {
+        gap: 0.65rem;
+    }
+
+    .estudiante-user-info,
+    .estudiante-user-chevron,
+    .estudiante-topbar-divider {
+        display: none;
+    }
+
+    .estudiante-topbar-title {
+        font-size: 0.85rem;
+    }
+
+    .estudiante-user-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .estudiante-page-title {
+        font-size: 2.35rem;
+    }
+
+    .estudiante-stat-card {
+        min-height: 140px;
+        padding: 1rem;
+    }
+
+    .estudiante-stat-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .estudiante-stat-value {
+        font-size: 2.2rem;
+    }
+
+    .estudiante-stat-label {
+        font-size: 0.775rem;
+    }
+
+    .estudiante-stat-detail {
+        font-size: 0.675rem;
+    }
+
+    .estudiante-verification-banner {
+        align-items: flex-start;
+        gap: 0.75rem;
+        padding: 1rem;
+    }
+
+    .estudiante-verification-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+
+    .estudiante-verification-actions {
+        padding-left: 0;
+    }
+
+    .estudiante-verification-actions .btn {
+        width: 100%;
+    }
+
+    .estudiante-purchase-button {
+        width: 100%;
+    }
+
+    .estudiante-form-actions .btn {
+        width: 100%;
+    }
+
+    .estudiante-footer {
+        justify-content: center;
+        padding: 1.15rem;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 359.98px) {
+
+    .estudiante-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .estudiante-topbar-title {
+        display: none;
+    }
+
+}
+
+
+/* ==========================================================
+   24. ACCESIBILIDAD Y MOVIMIENTO REDUCIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .estudiante-body *,
+    .estudiante-body *::before,
+    .estudiante-body *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     inicializarNavegacion();
     inicializarMenuMovil();
     inicializarCambioIdioma();
+    inicializarEnlacesInternos();
 
 });
 
@@ -284,57 +285,6 @@ function inicializarMenuMovil() {
 
 
     /* ----------------------------------------------------------------------
-       Cerrar menú al seleccionar una sección
-       ---------------------------------------------------------------------- */
-
-    menu.querySelectorAll('[data-website-section]')
-        .forEach(function (enlace) {
-
-            enlace.addEventListener('click', function (event) {
-
-                if (breakpointDesktop.matches) {
-                    return;
-                }
-
-                if (!menu.classList.contains('show')) {
-                    return;
-                }
-
-                const id = enlace.dataset.websiteSection;
-
-                const destino = document.getElementById(id);
-
-                if (!destino) {
-                    return;
-                }
-
-                event.preventDefault();
-
-
-                // Esperar a que termine de cerrarse el menú.
-
-                menu.addEventListener(
-                    'hidden.bs.collapse',
-                    function () {
-
-                        window.location.hash = id;
-
-                        destino.scrollIntoView({
-                            block: 'start'
-                        });
-
-                    },
-                    { once: true }
-                );
-
-                collapse.hide();
-
-            });
-
-        });
-
-
-    /* ----------------------------------------------------------------------
        Cerrar menú mediante la tecla Escape
        ---------------------------------------------------------------------- */
 
@@ -428,7 +378,7 @@ function inicializarCambioIdioma() {
             const datos = JSON.parse(valorGuardado);
 
             const idiomaActual = enlaceActivo
-                ? enlaceActivo.getAttribute('hreflang')
+                ? (enlaceActivo.getAttribute('hreflang') || document.documentElement.lang)
                 : null;
 
             const registroVigente =
@@ -454,10 +404,7 @@ function inicializarCambioIdioma() {
 
                     window.requestAnimationFrame(function () {
 
-                        destino.scrollIntoView({
-                            behavior: 'instant',
-                            block: 'start'
-                        });
+                        desplazarASeccion(destino, false);
 
                     });
 
@@ -508,7 +455,7 @@ function inicializarCambioIdioma() {
                 ? enlaceSeccion.dataset.websiteSection
                 : 'inicio';
 
-            const idioma = enlace.getAttribute('hreflang');
+            const idioma = enlace.getAttribute('hreflang') || enlace.textContent.trim().toLowerCase();
 
             try {
 
@@ -532,4 +479,77 @@ function inicializarCambioIdioma() {
 
     });
 
+}
+
+/* ==========================================================================
+   04. DESPLAZAMIENTO UNIFICADO
+   ========================================================================== */
+
+function desplazarASeccion(destino, animar = true) {
+    const navbar = document.getElementById('websiteNavbar');
+    const altura = navbar ? navbar.getBoundingClientRect().height : 0;
+    const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const posicion = destino.id === 'inicio'
+        ? 0
+        : Math.max(0, window.scrollY + destino.getBoundingClientRect().top - altura);
+
+    // Una sola compensación, independiente de scroll-margin y scroll-padding.
+    window.scrollTo({
+        top: posicion,
+        behavior: animar && !reducirMovimiento ? 'smooth' : 'instant'
+    });
+}
+
+function inicializarEnlacesInternos() {
+    const menu = document.getElementById('websiteNavbarCollapse');
+    const desktop = window.matchMedia('(min-width: 1200px)');
+    const permitidas = ['inicio', 'propuesta', 'encuentros', 'quien-soy', 'membresia', 'contacto'];
+
+    function obtenerDestino(hash) {
+        const id = hash.slice(1);
+        return permitidas.includes(id) ? document.getElementById(id) : null;
+    }
+
+    document.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+            event.metaKey || event.shiftKey || event.altKey) return;
+        const enlace = event.target.closest('a[href]');
+        if (!enlace || enlace.hasAttribute('download') ||
+            (enlace.target && enlace.target !== '_self')) return;
+        const url = new URL(enlace.href, window.location.href);
+        if (url.origin !== location.origin || url.pathname !== location.pathname ||
+            url.search !== location.search) return;
+        const destino = obtenerDestino(url.hash);
+        if (!destino) return;
+        event.preventDefault();
+
+        function navegar() {
+            if (location.hash !== url.hash) {
+                history.pushState(history.state, '', url.hash);
+            }
+            desplazarASeccion(destino);
+        }
+
+        if (menu && !desktop.matches && window.bootstrap?.Collapse &&
+            (menu.classList.contains('show') || menu.classList.contains('collapsing'))) {
+            const collapse = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
+            menu.addEventListener('hidden.bs.collapse', navegar, { once: true });
+            if (menu.classList.contains('collapsing')) {
+                menu.addEventListener('shown.bs.collapse', () => collapse.hide(), { once: true });
+            } else {
+                collapse.hide();
+            }
+        } else {
+            navegar();
+        }
+    });
+
+    // Los enlaces directos y el historial mantienen la misma alineación.
+    function alinearHash() {
+        const destino = obtenerDestino(location.hash);
+        if (destino) desplazarASeccion(destino, false);
+    }
+    window.addEventListener('hashchange', alinearHash);
+    if (document.readyState === 'complete') alinearHash();
+    else window.addEventListener('load', alinearHash, { once: true });
 }

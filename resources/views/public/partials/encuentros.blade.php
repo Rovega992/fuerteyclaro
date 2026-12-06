@@ -1,114 +1,139 @@
 @php
+    $imagenEncuentros = 'images/encuentros.png';
+
+    $tieneImagenEncuentros = file_exists(
+        public_path($imagenEncuentros)
+    );
 
     $modalidades = [
-        [
-            'key' => 'individual',
-            'icon' => 'bi-person',
-        ],
         [
             'key' => 'group',
             'icon' => 'bi-people',
         ],
+        [
+            'key' => 'individual',
+            'icon' => 'bi-person',
+        ],
     ];
 
-    $tematicas = __('website.meetings.topics.items');
-
+    $temas = __('website.meetings.topics.items');
 @endphp
 
-<section id="encuentros"
-         class="website-section website-meetings"
-         aria-labelledby="websiteMeetingsTitle">
-
+<section
+    id="encuentros"
+    class="website-section website-meetings"
+    aria-labelledby="encuentros-title"
+>
     <div class="website-container">
 
-        {{-- ==============================================================
-             ENCABEZADO DE LA SECCIÓN
-             ============================================================== --}}
+        {{-- ENCABEZADO Y FOTOGRAFÍA --}}
 
-        <div class="website-section-header website-section-header-centered">
+        <div class="website-proposal-grid mb-5">
 
-            <span class="website-eyebrow">
+            <div class="website-proposal-content">
 
-                {{ __('website.meetings.eyebrow') }}
+                <span class="website-eyebrow">
+                    {{ __('website.meetings.eyebrow') }}
+                </span>
 
-            </span>
+                <h2
+                    id="encuentros-title"
+                    class="website-section-title"
+                >
+                    {{ __('website.meetings.title') }}
+                </h2>
 
+                <div class="website-divider"></div>
 
-            <h2 id="websiteMeetingsTitle"
-                class="website-section-title">
+                <p class="website-section-description">
+                    {{ __('website.meetings.description') }}
+                </p>
 
-                {{ __('website.meetings.title') }}
+                <div class="website-section-cta">
 
-            </h2>
+                    <a href="#membresia"
+                       class="website-btn website-cta">
 
+                        {{ __('website.meetings.action') }}
 
-            <p class="website-section-description">
+                        <i class="bi bi-arrow-right"
+                           aria-hidden="true"></i>
 
-                {{ __('website.meetings.description') }}
+                    </a>
 
-            </p>
+                </div>
+
+            </div>
+
+            {{-- FOTOGRAFÍA --}}
+
+            <div class="website-proposal-media">
+
+                @if ($tieneImagenEncuentros)
+
+                    <img
+                        src="{{ asset($imagenEncuentros) }}"
+                        alt="{{ __('website.meetings.image_alt') }}"
+                        class="website-proposal-image"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                @else
+
+                    <div
+                        class="website-image-placeholder website-proposal-image"
+                        role="img"
+                        aria-label="{{ __('website.meetings.image_alt') }}"
+                    >
+                        <i class="bi bi-image"
+                           aria-hidden="true"></i>
+                    </div>
+
+                @endif
+
+            </div>
 
         </div>
 
-
-        {{-- ==============================================================
-             MODALIDADES DE ENCUENTROS
-             ============================================================== --}}
+        {{-- MODALIDADES DE ENCUENTROS --}}
 
         <div class="website-meetings-grid">
 
             @foreach ($modalidades as $modalidad)
 
                 @php
+                    $clave = 'website.meetings.' . $modalidad['key'];
 
-                    $translationKey = 'website.meetings.' . $modalidad['key'];
-
-                    $caracteristicas = __($translationKey . '.features');
-
+                    $caracteristicas = __(
+                        $clave . '.features'
+                    );
                 @endphp
 
-                <article class="website-meeting-card"
-                         aria-labelledby="meeting-{{ $modalidad['key'] }}-title">
+                <article
+                    class="website-meeting-card website-meeting-card-{{ $modalidad['key'] }}"
+                >
 
-                    {{-- Icono de la modalidad --}}
+                    <div class="website-meeting-icon">
 
-                    <div class="website-meeting-icon"
-                         aria-hidden="true">
-
-                        <i class="bi {{ $modalidad['icon'] }}"></i>
+                        <i class="bi {{ $modalidad['icon'] }}"
+                           aria-hidden="true"></i>
 
                     </div>
 
-
-                    {{-- Identificación de la modalidad --}}
-
                     <span class="website-meeting-label">
-
-                        {{ __($translationKey . '.label') }}
-
+                        {{ __($clave . '.label') }}
                     </span>
 
-
-                    {{-- Título --}}
-
-                    <h3 id="meeting-{{ $modalidad['key'] }}-title"
-                        class="website-meeting-title">
-
-                        {{ __($translationKey . '.title') }}
-
+                    <h3 class="website-meeting-title">
+                        {{ __($clave . '.title') }}
                     </h3>
 
-
-                    {{-- Descripción --}}
-
                     <p class="website-meeting-description">
-
-                        {{ __($translationKey . '.description') }}
-
+                        {{ __($clave . '.description') }}
                     </p>
 
-
-                    {{-- Características --}}
+                    {{-- CARACTERÍSTICAS --}}
 
                     @if (is_array($caracteristicas))
 
@@ -133,14 +158,12 @@
 
                     @endif
 
-
-                    {{-- Llamado a la acción --}}
+                    {{-- BOTÓN COMERCIAL --}}
 
                     <a href="#membresia"
-                       class="website-btn website-btn-outline"
-                       aria-label="{{ __($translationKey . '.action') }}: {{ __($translationKey . '.label') }}">
+                       class="website-btn website-cta">
 
-                        {{ __($translationKey . '.action') }}
+                        {{ __($clave . '.action') }}
 
                         <i class="bi bi-arrow-right"
                            aria-hidden="true"></i>
@@ -153,35 +176,27 @@
 
         </div>
 
+        {{-- TEMAS DE CONVERSACIÓN --}}
 
-        {{-- ==============================================================
-             TEMÁTICAS DE CONVERSACIÓN
-             ============================================================== --}}
+        @if (is_array($temas) && count($temas) > 0)
 
-        @if (is_array($tematicas) && count($tematicas) > 0)
+            <div class="website-meeting-topics">
 
-            <div class="website-topics">
-
-                <h3 class="website-topics-title">
-
+                <h3 class="website-meeting-topics-title">
                     {{ __('website.meetings.topics.title') }}
-
                 </h3>
 
+                <div class="website-meeting-topics-list">
 
-                <ul class="website-topics-list">
+                    @foreach ($temas as $tema)
 
-                    @foreach ($tematicas as $tematica)
-
-                        <li class="website-topic">
-
-                            {{ $tematica }}
-
-                        </li>
+                        <span class="website-meeting-topic">
+                            {{ $tema }}
+                        </span>
 
                     @endforeach
 
-                </ul>
+                </div>
 
             </div>
 

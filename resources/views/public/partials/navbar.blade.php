@@ -167,12 +167,12 @@
 
                         </a>
 
-                        <a href="{{ route('register') }}"
-                           class="website-btn website-btn-primary">
+                        <a href="{{ route('home') }}#membresia"
+                           class="website-btn website-cta">
 
-                            {{ __('website.nav.register') }}
+                            {{ __('website.nav.join') }}
 
-                            <i class="bi bi-arrow-up-right"
+                            <i class="bi bi-arrow-right"
                                aria-hidden="true"></i>
 
                         </a>

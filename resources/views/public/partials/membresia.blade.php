@@ -1,102 +1,170 @@
 @php
-
     $servicios = [
-        [
-            'key' => 'individual',
-            'icon' => 'bi-person',
-        ],
         [
             'key' => 'group',
             'icon' => 'bi-people',
+            'featured' => true,
+        ],
+        [
+            'key' => 'individual',
+            'icon' => 'bi-person',
+            'featured' => false,
         ],
         [
             'key' => 'packages',
-            'icon' => 'bi-calendar2-week',
+            'icon' => 'bi-journal-bookmark',
+            'featured' => false,
         ],
     ];
 
+    $pasos = [
+        ['key' => 'choose', 'icon' => 'bi-list-check'],
+        ['key' => 'payment', 'icon' => 'bi-credit-card'],
+        ['key' => 'activate', 'icon' => 'bi-person-check'],
+        ['key' => 'booking', 'icon' => 'bi-calendar-check'],
+    ];
 @endphp
 
-<section id="membresia"
-         class="website-section website-membership"
-         aria-labelledby="websiteMembershipTitle">
-
+<section
+    id="membresia"
+    class="website-section website-membership"
+    aria-labelledby="membresia-title"
+>
     <div class="website-container">
 
-        {{-- ==============================================================
-             ENCABEZADO DE LA SECCIÓN
-             ============================================================== --}}
-
+        {{-- Encabezado --}}
         <div class="website-section-header website-section-header-centered">
-
             <span class="website-eyebrow">
-
                 {{ __('website.membership.eyebrow') }}
-
             </span>
-
-
-            <h2 id="websiteMembershipTitle"
-                class="website-section-title">
-
+            <h2 id="membresia-title" class="website-section-title">
                 {{ __('website.membership.title') }}
-
             </h2>
-
-
             <p class="website-section-description">
-
                 {{ __('website.membership.description') }}
-
             </p>
-
         </div>
 
-
-        {{-- ==============================================================
-             MODALIDADES DE CONTRATACIÓN
-             ============================================================== --}}
-
+        {{-- Opciones comerciales --}}
         <div class="website-membership-grid">
 
             @foreach ($servicios as $servicio)
 
                 @php
+                    $clave = 'website.membership.' . $servicio['key'];
 
-                    $translationKey = 'website.membership.' . $servicio['key'];
-
+                    $caracteristicas = __(
+                        $clave . '.features'
+                    );
                 @endphp
 
-                <article class="website-membership-card"
-                         aria-labelledby="membership-{{ $servicio['key'] }}-title">
+                <article
+                    @class([
+                        'website-membership-card',
+                        'website-membership-card-' . $servicio['key'],
+                        'website-membership-card-featured' => $servicio['featured'],
+                    ])
+                >
 
-                    {{-- Icono --}}
+                    {{-- Encabezado de la tarjeta --}}
+                    <div class="website-membership-card-header">
 
-                    <div class="website-membership-icon"
-                         aria-hidden="true">
+                        <div class="website-membership-icon">
 
-                        <i class="bi {{ $servicio['icon'] }}"></i>
+                            <i
+                                class="bi {{ $servicio['icon'] }}"
+                                aria-hidden="true"
+                            ></i>
+
+                        </div>
+
+                        <span class="website-membership-label">
+                            {{ __($clave . '.label') }}
+                        </span>
+
+                        <h3 class="website-membership-title">
+                            {{ __($clave . '.title') }}
+                        </h3>
 
                     </div>
 
 
-                    {{-- Nombre del servicio --}}
+                    {{-- Precio --}}
+                    <div class="website-membership-price">
 
-                    <h3 id="membership-{{ $servicio['key'] }}-title"
-                        class="website-membership-title">
+                        <span class="website-membership-currency">
+                            {{ __($clave . '.currency') }}
+                        </span>
 
-                        {{ __($translationKey . '.title') }}
+                        <span class="website-membership-amount">
+                            {{ __($clave . '.price') }}
+                        </span>
 
-                    </h3>
+                        <span class="website-membership-period">
+                            {{ __($clave . '.period') }}
+                        </span>
+
+                    </div>
 
 
-                    {{-- Descripción del servicio --}}
-
+                    {{-- Descripción --}}
                     <p class="website-membership-description">
-
-                        {{ __($translationKey . '.description') }}
-
+                        {{ __($clave . '.description') }}
                     </p>
+
+
+                    <div class="website-membership-divider"></div>
+
+
+                    {{-- Características del servicio --}}
+                    @if (is_array($caracteristicas))
+
+                        <ul class="website-membership-features">
+
+                            @foreach ($caracteristicas as $caracteristica)
+
+                                <li>
+
+                                    <i
+                                        class="bi bi-check2"
+                                        aria-hidden="true"
+                                    ></i>
+
+                                    <span>
+                                        {{ $caracteristica }}
+                                    </span>
+
+                                </li>
+
+                            @endforeach
+
+                        </ul>
+
+                    @endif
+
+
+                    {{-- Contratación --}}
+                    <div class="website-membership-card-footer">
+
+                        <button type="button"
+                                @class([
+                                    'website-btn',
+                                    'website-btn-light' => $servicio['featured'],
+                                    'website-cta' => !$servicio['featured'],
+                                    'website-membership-action',
+                                    'opacity-50',
+                                ])
+                                disabled
+                                aria-describedby="checkout-pending">
+                            {{ __($clave . '.action') }}
+                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </button>
+
+                        <p class="website-membership-card-note">
+                            {{ __($clave . '.note') }}
+                        </p>
+
+                    </div>
 
                 </article>
 
@@ -105,54 +173,120 @@
         </div>
 
 
-        {{-- ==============================================================
-             LLAMADO A LA ACCIÓN
-             ============================================================== --}}
+        <p id="checkout-pending" class="text-center mt-3 mb-4">
+            {{ __('website.membership.checkout_pending') }}
+        </p>
 
-        <div class="website-membership-action">
+        {{-- Cómo funciona --}}
+        <div class="website-membership-process">
 
-            {{-- Visitantes sin sesión iniciada --}}
+            <h3 class="website-membership-process-title">
+                {{ __('website.membership.how_it_works.title') }}
+            </h3>
 
-            @guest
+            <div class="website-membership-process-grid">
 
-                <a href="{{ route('register') }}"
-                   class="website-btn website-btn-light">
+                @foreach ($pasos as $paso)
 
-                    {{ __('website.membership.action') }}
+                    @php
+                        $clavePaso = 'website.membership.how_it_works.steps.'
+                            . $paso['key'];
+                    @endphp
 
-                    <i class="bi bi-arrow-up-right"
-                       aria-hidden="true"></i>
+                    <article class="website-membership-step">
 
-                </a>
+                        <div class="website-membership-step-icon">
+
+                            <i
+                                class="bi {{ $paso['icon'] }}"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span class="website-membership-step-number">
+                                {{ $loop->iteration }}
+                            </span>
+
+                        </div>
+
+                        <h4 class="website-membership-step-title">
+                            {{ __($clavePaso . '.title') }}
+                        </h4>
+
+                        <p class="website-membership-step-description">
+                            {{ __($clavePaso . '.description') }}
+                        </p>
+
+                    </article>
+
+                @endforeach
+
+            </div>
+
+        </div>
 
 
-                <p class="website-membership-note">
+        {{-- Plazo para realizar las reservas --}}
+        <div class="website-membership-deadline">
 
+            <div class="website-membership-deadline-icon">
+
+                <i
+                    class="bi bi-calendar2-week"
+                    aria-hidden="true"
+                ></i>
+
+            </div>
+
+            <p>
+                {{ __('website.membership.booking_deadline') }}
+            </p>
+
+        </div>
+
+
+        {{-- Información complementaria --}}
+        <div class="website-membership-information">
+
+            <div class="website-membership-information-item">
+
+                <i
+                    class="bi bi-person-check"
+                    aria-hidden="true"
+                ></i>
+
+                <span>
+                    {{ __('website.membership.account_included') }}
+                </span>
+
+            </div>
+
+            <div class="website-membership-information-item">
+
+                <i
+                    class="bi bi-paypal"
+                    aria-hidden="true"
+                ></i>
+
+                <span>
+                    {{ __('website.membership.secure_payment') }}
+                </span>
+
+            </div>
+
+            <div class="website-membership-information-item">
+
+                <i
+                    class="bi bi-calendar-event"
+                    aria-hidden="true"
+                ></i>
+
+                <span>
                     {{ __('website.membership.note') }}
+                </span>
 
-                </p>
-
-            @endguest
-
-
-            {{-- Usuarios autenticados --}}
-
-            @auth
-
-                <a href="{{ route('dashboard') }}"
-                   class="website-btn website-btn-light">
-
-                    {{ __('website.nav.dashboard') }}
-
-                    <i class="bi bi-arrow-up-right"
-                       aria-hidden="true"></i>
-
-                </a>
-
-            @endauth
+            </div>
 
         </div>
 
     </div>
-
 </section>
