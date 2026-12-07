@@ -1,0 +1,1292 @@
+/* ==========================================================
+   FUERTE Y CLARO
+   Sistema de contratación
+   ========================================================== */
+
+
+/* ==========================================================
+   1. CONTENEDOR PRINCIPAL
+   ========================================================== */
+
+.fc-checkout {
+    --checkout-background: var(--fc-marfil, #F3EBDD);
+    --checkout-surface: var(--fc-blanco, #FFFCF7);
+    --checkout-primary: var(--fc-terracota-oscuro, #8B5539);
+    --checkout-secondary: var(--fc-cafe, #704735);
+    --checkout-dark: var(--fc-oliva, #343D32);
+    --checkout-border: var(--fc-arena, #D5BFA5);
+    --checkout-muted: var(--fc-texto-secundario, #70665C);
+
+    background-color: var(--checkout-background);
+    color: var(--checkout-dark);
+    padding: 42px 0 72px;
+    min-height: 70vh;
+}
+
+.fc-checkout-container {
+    max-width: 1120px;
+}
+
+
+/* ==========================================================
+   2. ENLACE PARA VOLVER
+   ========================================================== */
+
+.fc-checkout-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--checkout-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    margin-bottom: 24px;
+    transition: color 180ms ease;
+}
+
+.fc-checkout-back:hover {
+    color: var(--checkout-primary);
+    text-decoration: underline;
+}
+
+.fc-checkout-back i {
+    font-size: 1rem;
+}
+
+
+/* ==========================================================
+   3. ENCABEZADO
+   ========================================================== */
+
+.fc-checkout-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 32px;
+}
+
+.fc-checkout-header .fc-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--checkout-secondary);
+}
+
+.fc-checkout-header h1 {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--checkout-dark);
+    margin: 0 0 12px;
+}
+
+.fc-checkout-header p {
+    color: var(--checkout-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   4. INDICADOR DE PASOS
+   ========================================================== */
+
+.fc-checkout-steps {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 780px;
+    margin: 0 auto 40px;
+}
+
+.fc-checkout-step {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-align: center;
+}
+
+.fc-checkout-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--checkout-border);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--checkout-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.fc-checkout-step-label {
+    color: var(--checkout-muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.fc-checkout-step-line {
+    flex: 0 1 70px;
+    height: 1px;
+    background-color: var(--checkout-border);
+    margin-top: 19px;
+}
+
+.fc-checkout-step.is-completed .fc-checkout-step-number {
+    background-color: var(--checkout-dark);
+    border-color: var(--checkout-dark);
+    color: var(--checkout-surface);
+}
+
+.fc-checkout-step.is-completed .fc-checkout-step-label {
+    color: var(--checkout-dark);
+}
+
+.fc-checkout-step.is-active .fc-checkout-step-number {
+    background-color: var(--checkout-primary);
+    border-color: var(--checkout-primary);
+    color: #FFFFFF;
+    box-shadow: 0 0 0 4px rgba(166, 111, 80, 0.12);
+}
+
+.fc-checkout-step.is-active .fc-checkout-step-label {
+    color: var(--checkout-primary);
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   5. TARJETAS GENERALES
+   ========================================================== */
+
+.fc-checkout-card {
+    background-color: var(--checkout-surface);
+    border: 1px solid var(--checkout-border);
+    border-radius: 10px;
+    padding: 32px;
+    box-shadow: 0 6px 24px rgba(52, 61, 50, 0.035);
+}
+
+.fc-checkout-card-header {
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--checkout-border);
+}
+
+.fc-checkout-card-header h2 {
+    font-family: var(--fc-font-titulos);
+    font-size: 2.15rem;
+    font-weight: 600;
+    color: var(--checkout-dark);
+    line-height: 1.15;
+    margin: 0 0 8px;
+}
+
+.fc-checkout-card-header p {
+    font-size: 0.9rem;
+    color: var(--checkout-muted);
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ==========================================================
+   6. AVISOS Y MENSAJES
+   ========================================================== */
+
+.fc-checkout-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 15px 18px;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    border-radius: 6px;
+}
+
+.fc-checkout-alert > i {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.fc-checkout .alert-danger {
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+.fc-checkout .alert-danger li + li {
+    margin-top: 4px;
+}
+
+
+/* ==========================================================
+   7. INFORMACIÓN DE LA CUENTA
+   ========================================================== */
+
+.fc-checkout-account {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: rgba(52, 61, 50, 0.055);
+    border: 1px solid rgba(52, 61, 50, 0.15);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 28px;
+}
+
+.fc-checkout-account-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--checkout-dark);
+    color: var(--checkout-surface);
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.fc-checkout-account > div:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fc-checkout-account strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--checkout-dark);
+    margin-bottom: 3px;
+}
+
+.fc-checkout-account p {
+    font-size: 0.85rem;
+    color: var(--checkout-secondary);
+}
+
+.fc-checkout-account small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--checkout-muted);
+    line-height: 1.5;
+}
+
+.fc-checkout-login {
+    font-size: 0.875rem;
+    color: var(--checkout-muted);
+    background-color: var(--checkout-background);
+    border-radius: 6px;
+    padding: 13px 16px;
+    margin-bottom: 28px;
+}
+
+.fc-checkout-login a {
+    color: var(--checkout-primary);
+    font-weight: 600;
+    margin-left: 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.fc-checkout-login a:hover {
+    color: var(--checkout-dark);
+}
+
+
+/* ==========================================================
+   8. SECCIONES DEL FORMULARIO
+   ========================================================== */
+
+.fc-checkout-form-section {
+    margin-bottom: 26px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--checkout-border);
+}
+
+.fc-checkout-form-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--fc-font-textos);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--checkout-dark);
+    margin: 0 0 20px;
+}
+
+.fc-checkout-form-section h3 i {
+    color: var(--checkout-secondary);
+    font-size: 1.05rem;
+}
+
+.fc-checkout fieldset {
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+
+/* ==========================================================
+   9. CAMPOS DEL FORMULARIO
+   ========================================================== */
+
+.fc-checkout .form-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--checkout-dark);
+    margin-bottom: 7px;
+}
+
+.fc-checkout .form-control,
+.fc-checkout .form-select {
+    min-height: 46px;
+    padding: 10px 13px;
+    background-color: var(--checkout-surface);
+    border: 1px solid var(--fc-borde-control, #99836E);
+    border-radius: 5px;
+    color: var(--checkout-dark);
+    font-family: var(--fc-font-textos);
+    font-size: 0.9rem;
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
+}
+
+.fc-checkout .form-select {
+    padding-right: 36px;
+}
+
+.fc-checkout .form-control::placeholder {
+    color: var(--checkout-muted);
+    opacity: 0.85;
+}
+
+.fc-checkout .form-control:focus,
+.fc-checkout .form-select:focus {
+    background-color: var(--checkout-surface);
+    border-color: var(--checkout-primary);
+    box-shadow: 0 0 0 3px rgba(166, 111, 80, 0.15);
+    outline: none;
+}
+
+.fc-checkout .form-control[readonly] {
+    background-color: #F0E9DE;
+    color: var(--checkout-muted);
+    cursor: default;
+}
+
+.fc-checkout .form-control:disabled,
+.fc-checkout .form-select:disabled {
+    background-color: #EEE7DC;
+    color: var(--checkout-muted);
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.fc-checkout .form-text {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--checkout-muted);
+    margin-top: 7px;
+}
+
+.fc-checkout .fc-required {
+    color: var(--checkout-primary);
+    font-weight: 700;
+}
+
+.fc-checkout-optional {
+    font-size: 0.72rem;
+    color: var(--checkout-muted);
+    font-weight: 400;
+}
+
+
+/* ==========================================================
+   10. VALIDACIONES
+   ========================================================== */
+
+.fc-checkout .form-control.is-invalid,
+.fc-checkout .form-select.is-invalid {
+    border-color: #A63D40;
+}
+
+.fc-checkout .form-control.is-invalid:focus,
+.fc-checkout .form-select.is-invalid:focus {
+    border-color: #A63D40;
+    box-shadow: 0 0 0 3px rgba(166, 61, 64, 0.12);
+}
+
+.fc-checkout .invalid-feedback {
+    font-size: 0.78rem;
+    color: #A63D40;
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   11. TÉRMINOS Y CONDICIONES
+   ========================================================== */
+
+.fc-checkout-legal {
+    background-color: rgba(213, 191, 165, 0.14);
+    border: 1px solid var(--checkout-border);
+    border-radius: 6px;
+    padding: 18px;
+}
+
+.fc-checkout .form-check {
+    padding-left: 1.65rem;
+}
+
+.fc-checkout .form-check-input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.15rem;
+    margin-left: -1.65rem;
+    border-color: var(--fc-borde-control, #99836E);
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.fc-checkout .form-check-input:checked {
+    background-color: var(--checkout-dark);
+    border-color: var(--checkout-dark);
+}
+
+.fc-checkout .form-check-input:focus {
+    border-color: var(--checkout-primary);
+    box-shadow: 0 0 0 3px rgba(166, 111, 80, 0.15);
+}
+
+.fc-checkout .form-check-input.is-invalid {
+    border-color: #A63D40;
+}
+
+.fc-checkout .form-check-label {
+    color: var(--checkout-dark);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.fc-checkout-legal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--checkout-primary);
+    font-size: 0.78rem;
+    font-weight: 500;
+    margin-top: 4px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.fc-checkout-legal-link:hover {
+    color: var(--checkout-dark);
+}
+
+.fc-checkout-legal-link i {
+    font-size: 0.7rem;
+}
+
+
+/* ==========================================================
+   12. AVISO SOBRE EL TIPO DE PAGO
+   ========================================================== */
+
+.fc-checkout-payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px;
+    margin-top: 16px;
+    border-radius: 5px;
+    background-color: var(--checkout-background);
+    color: var(--checkout-secondary);
+}
+
+.fc-checkout-payment-notice > i {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.fc-checkout-payment-notice p {
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+
+/* ==========================================================
+   13. BOTONES
+   ========================================================== */
+
+.fc-checkout-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+    padding: 13px 20px;
+    border: 1px solid var(--checkout-primary);
+    border-radius: 5px;
+    background-color: var(--checkout-primary);
+    color: #FFFFFF;
+    font-family: var(--fc-font-textos);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.fc-checkout-submit:hover:not(:disabled) {
+    background-color: var(--checkout-secondary);
+    border-color: var(--checkout-secondary);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.fc-checkout-submit:focus-visible {
+    outline: 3px solid var(--checkout-primary);
+    outline-offset: 3px;
+}
+
+.fc-checkout-submit:disabled,
+.fc-checkout-submit.disabled {
+    background-color: #A69A8E;
+    border-color: #A69A8E;
+    color: #FFFFFF;
+    opacity: 1;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.fc-checkout-submit[aria-busy="true"] {
+    cursor: wait;
+}
+
+.fc-checkout-required-note {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 0.73rem;
+    color: var(--checkout-muted);
+    line-height: 1.5;
+}
+
+
+/* ==========================================================
+   14. RESUMEN DEL PRODUCTO
+   ========================================================== */
+
+.fc-checkout-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+.fc-checkout-summary-card {
+    background-color: var(--checkout-dark);
+    color: var(--checkout-background);
+    border: 1px solid var(--checkout-dark);
+    border-radius: 10px;
+    padding: 30px;
+    overflow-wrap: anywhere;
+}
+
+.fc-checkout-summary-eyebrow {
+    display: block;
+    color: var(--checkout-border);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.fc-checkout-product-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(213, 191, 165, 0.4);
+    border-radius: 50%;
+    color: var(--checkout-border);
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+}
+
+.fc-checkout-product-title {
+    font-family: var(--fc-font-titulos);
+    color: var(--checkout-background);
+    font-size: 2.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0 0 16px;
+}
+
+.fc-checkout-product-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.fc-checkout-product-price > span {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--checkout-surface);
+    font-variant-numeric: lining-nums;
+}
+
+.fc-checkout-product-price small {
+    font-size: 0.8rem;
+    color: var(--checkout-border);
+}
+
+.fc-checkout-product-description {
+    font-size: 0.875rem;
+    line-height: 1.75;
+    color: var(--checkout-background);
+    margin: 0;
+}
+
+.fc-checkout-summary-divider {
+    height: 1px;
+    background-color: rgba(213, 191, 165, 0.28);
+    margin: 24px 0;
+}
+
+
+/* ==========================================================
+   15. CARACTERÍSTICAS DEL PRODUCTO
+   ========================================================== */
+
+.fc-checkout-product-features {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.fc-checkout-product-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--checkout-background);
+}
+
+.fc-checkout-product-features li i {
+    color: var(--checkout-border);
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================================
+   16. TOTAL DE LA CONTRATACIÓN
+   ========================================================== */
+
+.fc-checkout-total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fc-checkout-total > span {
+    font-size: 0.85rem;
+    color: var(--checkout-border);
+}
+
+.fc-checkout-total strong {
+    font-family: var(--fc-font-titulos);
+    font-size: 1.95rem;
+    font-weight: 600;
+    color: var(--checkout-surface);
+    font-variant-numeric: lining-nums;
+    line-height: 1.1;
+}
+
+.fc-checkout-currency-note {
+    color: var(--checkout-border);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    margin: 12px 0 0;
+}
+
+
+/* ==========================================================
+   17. TARJETAS INFORMATIVAS
+   ========================================================== */
+
+.fc-checkout-information {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    background-color: var(--checkout-surface);
+    border: 1px solid var(--checkout-border);
+    border-radius: 7px;
+    padding: 19px;
+}
+
+.fc-checkout-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--checkout-background);
+    color: var(--checkout-secondary);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.fc-checkout-information h3 {
+    font-family: var(--fc-font-textos);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--checkout-dark);
+    margin: 2px 0 7px;
+}
+
+.fc-checkout-information p {
+    font-size: 0.8rem;
+    color: var(--checkout-muted);
+    line-height: 1.7;
+    margin: 0 0 8px;
+}
+
+
+/* ==========================================================
+   18. INFORMACIÓN DE PAGO SEGURO
+   ========================================================== */
+
+.fc-checkout-secure {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 6px;
+    color: var(--checkout-secondary);
+}
+
+.fc-checkout-secure > i {
+    font-size: 1.55rem;
+    flex-shrink: 0;
+}
+
+.fc-checkout-secure strong {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.fc-checkout-secure p {
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--checkout-muted);
+}
+
+
+/* ==========================================================
+   19. RESUMEN DE LA ORDEN
+   ========================================================== */
+
+.fc-checkout-order-number {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: var(--checkout-muted);
+    overflow-wrap: anywhere;
+    margin-bottom: 14px;
+}
+
+.fc-checkout-order-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+}
+
+.fc-checkout-order-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--checkout-border);
+}
+
+.fc-checkout-order-row:last-child {
+    border-bottom: 0;
+}
+
+.fc-checkout-order-row dt {
+    font-size: 0.82rem;
+    color: var(--checkout-muted);
+    font-weight: 400;
+    flex: 1;
+}
+
+.fc-checkout-order-row dd {
+    font-size: 0.875rem;
+    color: var(--checkout-dark);
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+    margin: 0;
+    min-width: 0;
+    max-width: 65%;
+}
+
+.fc-checkout-order-item {
+    border: 1px solid var(--checkout-border);
+    border-radius: 7px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.fc-checkout-order-item h3 {
+    font-family: var(--fc-font-titulos);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--checkout-dark);
+    margin-bottom: 8px;
+}
+
+.fc-checkout-order-item p {
+    font-size: 0.85rem;
+    color: var(--checkout-muted);
+    line-height: 1.65;
+}
+
+
+/* ==========================================================
+   20. ESTADOS DE LAS ÓRDENES
+   ========================================================== */
+
+.fc-checkout-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    padding: 7px 11px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.fc-checkout-status-pendiente {
+    background-color: #F4E8D2;
+    border-color: #D8BC8B;
+    color: #785522;
+}
+
+.fc-checkout-status-procesando {
+    background-color: #E5EBEF;
+    border-color: #B9CBD7;
+    color: #3D596B;
+}
+
+.fc-checkout-status-pagada {
+    background-color: #E1E9DF;
+    border-color: #B8CAB4;
+    color: #3D5A37;
+}
+
+.fc-checkout-status-cancelada,
+.fc-checkout-status-vencida {
+    background-color: #ECE7E0;
+    border-color: #D5CCC0;
+    color: #665E55;
+}
+
+.fc-checkout-status-fallida {
+    background-color: #F3E0DF;
+    border-color: #DEB9B6;
+    color: #913F3C;
+}
+
+.fc-checkout-status-reembolsada,
+.fc-checkout-status-reembolsada_parcialmente {
+    background-color: #EAE4EF;
+    border-color: #D0C3DD;
+    color: #69517E;
+}
+
+
+/* ==========================================================
+   21. ACCIONES DE LA ORDEN
+   ========================================================== */
+
+.fc-checkout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.fc-checkout-actions .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.85rem;
+}
+
+.fc-checkout-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #913F3C;
+    border: 1px solid #CDA8A5;
+    background-color: transparent;
+    border-radius: 5px;
+    padding: 11px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+.fc-checkout-cancel:hover {
+    background-color: #913F3C;
+    border-color: #913F3C;
+    color: #FFFFFF;
+}
+
+
+/* ==========================================================
+   22. PANTALLAS DE RESULTADO
+   ========================================================== */
+
+.fc-checkout-result {
+    max-width: 680px;
+    margin: 24px auto;
+    padding: 42px 32px;
+    text-align: center;
+    background-color: var(--checkout-surface);
+    border: 1px solid var(--checkout-border);
+    border-radius: 10px;
+}
+
+.fc-checkout-result-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: var(--checkout-background);
+    color: var(--checkout-secondary);
+    font-size: 2rem;
+    margin: 0 auto 24px;
+}
+
+.fc-checkout-result-icon.is-success {
+    background-color: #E1E9DF;
+    color: #3D5A37;
+}
+
+.fc-checkout-result-icon.is-warning {
+    background-color: #F4E8D2;
+    color: #785522;
+}
+
+.fc-checkout-result-icon.is-error {
+    background-color: #F3E0DF;
+    color: #913F3C;
+}
+
+.fc-checkout-result h1,
+.fc-checkout-result h2 {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--checkout-dark);
+    margin: 0 0 16px;
+}
+
+.fc-checkout-result p {
+    color: var(--checkout-muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+
+.fc-checkout-result .fc-checkout-actions {
+    justify-content: center;
+}
+
+
+/* ==========================================================
+   23. ACCESIBILIDAD
+   ========================================================== */
+
+.fc-checkout a:focus-visible,
+.fc-checkout button:focus-visible {
+    outline: 2px solid var(--checkout-primary);
+    outline-offset: 4px;
+}
+
+.fc-checkout .form-check-input:disabled,
+.fc-checkout fieldset:disabled .form-check-label {
+    cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   24. TABLETS
+   ========================================================== */
+
+@media (max-width: 991.98px) {
+
+    .fc-checkout {
+        padding: 32px 0 52px;
+    }
+
+    .fc-checkout-container {
+        max-width: 760px;
+    }
+
+    .fc-checkout-card {
+        padding: 28px;
+    }
+
+    .fc-checkout-summary-card {
+        padding: 28px;
+    }
+
+    .fc-checkout-steps {
+        margin-bottom: 32px;
+    }
+
+    .fc-checkout-step-line {
+        flex-basis: 35px;
+    }
+
+}
+
+
+/* ==========================================================
+   25. DISPOSITIVOS MÓVILES
+   ========================================================== */
+
+@media (max-width: 575.98px) {
+
+    .fc-checkout {
+        padding: 24px 0 40px;
+    }
+
+    .fc-checkout-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .fc-checkout-back {
+        font-size: 0.8rem;
+        margin-bottom: 22px;
+    }
+
+    .fc-checkout-header {
+        margin-bottom: 26px;
+    }
+
+    .fc-checkout-header h1 {
+        font-size: 2.6rem;
+    }
+
+    .fc-checkout-header p {
+        font-size: 0.9rem;
+    }
+
+    .fc-checkout-steps {
+        margin-bottom: 28px;
+        gap: 3px;
+    }
+
+    .fc-checkout-step {
+        gap: 7px;
+    }
+
+    .fc-checkout-step-number {
+        width: 30px;
+        height: 30px;
+        font-size: 0.75rem;
+    }
+
+    .fc-checkout-step-label {
+        font-size: 0.65rem;
+        line-height: 1.35;
+    }
+
+    .fc-checkout-step-line {
+        flex-basis: 12px;
+        margin-top: 15px;
+    }
+
+    .fc-checkout-card {
+        padding: 20px;
+        border-radius: 8px;
+    }
+
+    .fc-checkout-card-header {
+        padding-bottom: 18px;
+        margin-bottom: 20px;
+    }
+
+    .fc-checkout-card-header h2 {
+        font-size: 1.85rem;
+    }
+
+    .fc-checkout-card-header p {
+        font-size: 0.85rem;
+    }
+
+    .fc-checkout-form-section {
+        margin-bottom: 22px;
+        padding-bottom: 22px;
+    }
+
+    .fc-checkout .form-control,
+    .fc-checkout .form-select {
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    .fc-checkout-legal {
+        padding: 14px;
+    }
+
+    .fc-checkout-summary-card {
+        padding: 24px;
+        border-radius: 8px;
+    }
+
+    .fc-checkout-product-title {
+        font-size: 2rem;
+    }
+
+    .fc-checkout-product-price > span {
+        font-size: 2.65rem;
+    }
+
+    .fc-checkout-information {
+        padding: 16px;
+    }
+
+    .fc-checkout-total strong {
+        font-size: 1.75rem;
+    }
+
+    .fc-checkout-order-row {
+        gap: 12px;
+    }
+
+    .fc-checkout-order-row dd {
+        max-width: 60%;
+    }
+
+    .fc-checkout-actions {
+        flex-direction: column;
+    }
+
+    .fc-checkout-actions .btn,
+    .fc-checkout-actions .fc-checkout-cancel,
+    .fc-checkout-actions form {
+        width: 100%;
+    }
+
+    .fc-checkout-actions form button {
+        width: 100%;
+    }
+
+    .fc-checkout-result {
+        padding: 30px 20px;
+        margin: 12px auto;
+    }
+
+    .fc-checkout-result-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 1.75rem;
+    }
+
+}
+
+
+/* ==========================================================
+   26. PANTALLAS MUY PEQUEÑAS
+   ========================================================== */
+
+@media (max-width: 359.98px) {
+
+    .fc-checkout-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .fc-checkout-card,
+    .fc-checkout-summary-card {
+        padding: 16px;
+    }
+
+    .fc-checkout-step-line {
+        display: none;
+    }
+
+    .fc-checkout-step-label {
+        font-size: 0.6rem;
+    }
+
+}
+
+
+/* ==========================================================
+   27. MOVIMIENTO REDUCIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fc-checkout *,
+    .fc-checkout *::before,
+    .fc-checkout *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .fc-checkout-submit:hover {
+        transform: none;
+    }
+
+}

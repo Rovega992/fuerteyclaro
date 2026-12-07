@@ -2,9 +2,9 @@
 
     $secciones = [
         'inicio' => 'home',
-        'propuesta' => 'proposal',
-        'encuentros' => 'meetings',
+        'propuesta' => 'proposal',        
         'quien-soy' => 'about',
+        'encuentros' => 'meetings',
         'membresia' => 'membership',
         'contacto' => 'contact',
     ];

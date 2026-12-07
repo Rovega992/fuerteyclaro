@@ -60,10 +60,10 @@
                 'active' => 'admin.payments.*',
             ],
             [
-                'label' => 'plans',
+                'label' => 'products',
                 'icon' => 'bi-box-seam',
-                'route' => 'admin.plans.index',
-                'active' => 'admin.plans.*',
+                'route' => 'admin.productos.index',
+                'active' => 'admin.productos.*',
             ],
         ],
 

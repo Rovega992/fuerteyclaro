@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
+use App\Models\Producto;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -21,6 +22,32 @@ class HomeController extends Controller
 
     public function index(): View
     {
-        return view('public.home');
+        /*
+        |--------------------------------------------------------------------------
+        | CATÁLOGO PÚBLICO DE PRODUCTOS
+        |--------------------------------------------------------------------------
+        |
+        | Se recuperan todos los productos visibles en la web,
+        | independientemente de su estado comercial.
+        |
+        | Los productos inactivos podrán mostrarse, pero no
+        | estarán habilitados para nuevas contrataciones.
+        |
+        */
+
+        $productos = Producto::query()
+            ->visiblesWeb()
+            ->ordenados()
+            ->get();
+
+        /*
+        |--------------------------------------------------------------------------
+        | RENDERIZAR PÁGINA PRINCIPAL
+        |--------------------------------------------------------------------------
+        */
+
+        return view('public.home', compact(
+            'productos'
+        ));
     }
 }

@@ -47,6 +47,7 @@ return [
         'settings' => 'Settings',
         'website' => 'Website',
         'logout' => 'Log out',
+        'products' => 'Products',
     ],
 
     /*

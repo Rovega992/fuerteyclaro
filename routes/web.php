@@ -1,15 +1,17 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
+use Illuminate\Http\Request;    
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\ContratacionController;
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ProductoController;
 use App\Http\Controllers\Estudiante\DashboardController as EstudianteDashboardController;
 
 
@@ -21,6 +23,35 @@ use App\Http\Controllers\Estudiante\DashboardController as EstudianteDashboardCo
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
+
+/*
+|--------------------------------------------------------------------------
+| CONTRATACIÓN PÚBLICA
+|--------------------------------------------------------------------------
+*/
+
+Route::name('contratacion.')
+    ->controller(ContratacionController::class)
+    ->group(function () {
+
+        Route::get('/contratar/{producto:slug}', 'create')
+            ->name('create');
+
+        Route::post('/contratar/{producto:slug}', 'store')
+            ->middleware('throttle:10,1')
+            ->block(10, 10)
+            ->name('store');
+
+        Route::get('/contratacion/{orden:uuid}', 'show')
+            ->name('show');
+
+        Route::patch('/contratacion/{orden:uuid}/cancelar', 'cancelar')
+            ->middleware('throttle:10,1')
+            ->block(10, 10)
+            ->name('cancelar');
+
+    });
 
 
 /*
@@ -266,11 +297,40 @@ Route::middleware(['auth', 'active'])->group(function () {
 
             /*
             |--------------------------------------------------------------------------
+            | CATÁLOGO DE PRODUCTOS
+            |--------------------------------------------------------------------------
+            */
+
+            Route::prefix('productos')
+                ->name('productos.')
+                ->controller(ProductoController::class)
+                ->group(function () {
+
+                    Route::get('/', 'index')->name('index');
+
+                    Route::get('/create', 'create')->name('create');
+
+                    Route::post('/', 'store')->name('store');
+
+                    Route::get('/{producto}/edit', 'edit')->name('edit');
+
+                    Route::put('/{producto}', 'update')->name('update');
+
+                    Route::patch('/{producto}/estado', 'cambiarEstado')
+                        ->name('estado');
+
+                    Route::patch('/{producto}/visibilidad', 'cambiarVisibilidad')
+                        ->name('visibilidad');
+
+                });
+
+
+            /*
+            |--------------------------------------------------------------------------
             | Futuros módulos administrativos
             |--------------------------------------------------------------------------
             |
             | Estudiantes
-            | Catálogo de servicios
             | Agenda
             | Clases
             | Reservas

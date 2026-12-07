@@ -1,22 +1,5 @@
 @php
-    $servicios = [
-        [
-            'key' => 'group',
-            'icon' => 'bi-people',
-            'featured' => true,
-        ],
-        [
-            'key' => 'individual',
-            'icon' => 'bi-person',
-            'featured' => false,
-        ],
-        [
-            'key' => 'packages',
-            'icon' => 'bi-journal-bookmark',
-            'featured' => false,
-        ],
-    ];
-
+    $esIngles = app()->getLocale() === 'en';
     $pasos = [
         ['key' => 'choose', 'icon' => 'bi-list-check'],
         ['key' => 'payment', 'icon' => 'bi-credit-card'],
@@ -48,21 +31,43 @@
         {{-- Opciones comerciales --}}
         <div class="website-membership-grid">
 
-            @foreach ($servicios as $servicio)
+            @forelse ($productos as $producto)
 
                 @php
-                    $clave = 'website.membership.' . $servicio['key'];
-
-                    $caracteristicas = __(
-                        $clave . '.features'
-                    );
+                    $tipo = $producto->isGrupal() ? 'group'
+                        : ($producto->cantidad_encuentros === 1 ? 'individual' : 'packages');
+                    $clave = 'website.membership.' . $tipo;
+                    $icono = match ($tipo) {
+                        'group' => 'bi-people',
+                        'individual' => 'bi-person',
+                        default => 'bi-journal-bookmark',
+                    };
+                    $cantidad = $producto->cantidad_encuentros;
+                    $plazo = $producto->plazo_reserva_dias;
+                    $precio = rtrim(rtrim(number_format((float) $producto->precio, 2, '.', ''), '0'), '.');
+                    $precio = $esIngles ? $precio : str_replace('.', ',', $precio);
+                    $caracteristicas = $producto->isGrupal()
+                        ? [
+                            $esIngles ? "$cantidad group sessions per month." : "$cantidad encuentros grupales por mes.",
+                            $esIngles ? 'Choose your group based on availability.' : 'Elección del grupo según disponibilidad.',
+                            $esIngles ? 'Automatic monthly renewal.' : 'Renovación automática mensual.',
+                        ]
+                        : [
+                             $esIngles ? ($cantidad === 1 ? '1 individual lesson.' : "$cantidad individual lessons.") : ($cantidad === 1 ? '1 clase individual.' : "$cantidad clases individuales."),
+                            $esIngles ? 'Personalized guidance.' : 'Acompañamiento personalizado.',
+                            $esIngles ? 'Choose from available time slots.' : 'Elección de horarios según disponibilidad.',
+                            $esIngles ? 'One-time payment, no automatic renewal.' : 'Pago único, sin renovación automática.',
+                        ];
+                    $nota = $producto->isGrupal()
+                        ? ($esIngles ? "Join a group within $plazo days of payment confirmation." : "Incorporate a un grupo dentro de los $plazo días desde la confirmación del pago.")
+                        : ($esIngles ? "Book your lessons within $plazo days of payment confirmation." : "Reservá tus clases dentro de los $plazo días desde la confirmación del pago.");
                 @endphp
 
                 <article
                     @class([
                         'website-membership-card',
-                        'website-membership-card-' . $servicio['key'],
-                        'website-membership-card-featured' => $servicio['featured'],
+                        'website-membership-card-' . $tipo,
+                        'website-membership-card-featured' => $producto->destacado,
                     ])
                 >
 
@@ -72,7 +77,7 @@
                         <div class="website-membership-icon">
 
                             <i
-                                class="bi {{ $servicio['icon'] }}"
+                                class="bi {{ $icono }}"
                                 aria-hidden="true"
                             ></i>
 
@@ -83,7 +88,7 @@
                         </span>
 
                         <h3 class="website-membership-title">
-                            {{ __($clave . '.title') }}
+                            {{ $producto->getNombre() }}
                         </h3>
 
                     </div>
@@ -93,11 +98,11 @@
                     <div class="website-membership-price">
 
                         <span class="website-membership-currency">
-                            {{ __($clave . '.currency') }}
+                            {{ $producto->moneda }}
                         </span>
 
                         <span class="website-membership-amount">
-                            {{ __($clave . '.price') }}
+                            {{ $precio }}
                         </span>
 
                         <span class="website-membership-period">
@@ -109,7 +114,7 @@
 
                     {{-- Descripción --}}
                     <p class="website-membership-description">
-                        {{ __($clave . '.description') }}
+                        {{ $producto->getDescripcion() }}
                     </p>
 
 
@@ -146,36 +151,58 @@
                     {{-- Contratación --}}
                     <div class="website-membership-card-footer">
 
-                        <button type="button"
-                                @class([
-                                    'website-btn',
-                                    'website-btn-light' => $servicio['featured'],
-                                    'website-cta' => !$servicio['featured'],
-                                    'website-membership-action',
-                                    'opacity-50',
-                                ])
-                                disabled
-                                aria-describedby="checkout-pending">
-                            {{ __($clave . '.action') }}
-                            <i class="bi bi-arrow-right" aria-hidden="true"></i>
-                        </button>
+                        @if ($producto->puedeContratarse() && Route::has('contratacion.create'))
+                            <a href="{{ route('contratacion.create', $producto) }}"
+                               @class([
+                                   'website-btn',
+                                   'website-btn-light' => $producto->destacado,
+                                   'website-cta' => !$producto->destacado,
+                                   'website-membership-action',
+                               ])>
+                                {{ __($clave . '.action') }}
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </a>
+                        @else
+                            <button type="button"
+                                    @class([
+                                        'website-btn',
+                                        'website-btn-light' => $producto->destacado,
+                                        'website-cta' => !$producto->destacado,
+                                        'website-membership-action',
+                                        'opacity-50',
+                                    ])
+                                    disabled>
+                                {{ $esIngles ? 'Currently unavailable' : 'No disponible por el momento' }}
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                            </button>
+                        @endif
 
                         <p class="website-membership-card-note">
-                            {{ __($clave . '.note') }}
+                            {{ $nota }}
                         </p>
 
                     </div>
 
                 </article>
 
-            @endforeach
+            @empty
+                <p class="text-center" style="grid-column: 1 / -1;">
+                    {{ $esIngles ? 'No services are currently listed.' : 'Por el momento no hay servicios publicados.' }}
+                </p>
+            @endforelse
 
         </div>
 
 
-        <p id="checkout-pending" class="text-center mt-3 mb-4">
-            {{ __('website.membership.checkout_pending') }}
-        </p>
+        @if (!config('contratacion.habilitado', false)
+            || !config('contratacion.legal.publicados', false)
+            || !filled(config('contratacion.legal.terminos_version'))
+            || !filled(config('contratacion.legal.privacidad_version'))
+            || !config('contratacion.pagos.habilitados', false))
+            <p id="checkout-pending" class="text-center mt-3 mb-4">
+                {{ __('website.membership.checkout_pending') }}
+            </p>
+        @endif
 
         {{-- Cómo funciona --}}
         <div class="website-membership-process">
@@ -213,7 +240,7 @@
                         </h4>
 
                         <p class="website-membership-step-description">
-                            {{ __($clavePaso . '.description') }}
+                            {{ $paso['key'] === 'choose' ? ($esIngles ? 'Select your preferred service from the available options.' : 'Seleccioná el servicio que prefieras entre las opciones disponibles.') : __($clavePaso . '.description') }}
                         </p>
 
                     </article>
@@ -238,7 +265,7 @@
             </div>
 
             <p>
-                {{ __('website.membership.booking_deadline') }}
+                {{ $esIngles ? 'The booking deadline is indicated on each product. Sessions may take place later, on their scheduled dates.' : 'El plazo para reservar se indica en cada producto. Los encuentros podrán realizarse posteriormente, en las fechas programadas.' }}
             </p>
 
         </div>

@@ -47,6 +47,7 @@ return [
         'settings' => 'Configuración',
         'website' => 'Sitio web',
         'logout' => 'Cerrar sesión',
+        'products' => 'Productos',
     ],
 
     /*

@@ -6,13 +6,26 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Cargar los datos iniciales del sistema.
-     */
     public function run(): void
     {
+        /*
+        |--------------------------------------------------------------------------
+        | ROLES DEL SISTEMA
+        |--------------------------------------------------------------------------
+        */
+
         $this->call([
             RoleSeeder::class,
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
+        | CATÁLOGO DE PRODUCTOS
+        |--------------------------------------------------------------------------
+        */
+
+        $this->call([
+            ProductoSeeder::class,
         ]);
     }
 }
