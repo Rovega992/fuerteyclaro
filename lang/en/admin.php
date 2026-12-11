@@ -39,6 +39,7 @@ return [
         'dashboard' => 'Home',
         'students' => 'Students',
         'teachers' => 'Teachers',
+        'academic_management' => 'Academic management',
         'schedule' => 'Schedule',
         'classes' => 'Classes',
         'bookings' => 'Bookings',

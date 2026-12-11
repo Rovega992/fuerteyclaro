@@ -1,0 +1,311 @@
+/*
+|--------------------------------------------------------------------------
+| FUERTE Y CLARO - NOTIFICACIONES
+|--------------------------------------------------------------------------
+| Personalización de SweetAlert2.
+| Aplicable al panel administrativo, estudiantes y sitio público.
+|--------------------------------------------------------------------------
+*/
+
+
+/* ==================================================
+   VARIABLES GENERALES
+   ================================================== */
+
+:root {
+    --fc-notification-background: #FFFFFF;
+    --fc-notification-text: #343D32;
+    --fc-notification-border: #E5D9CA;
+
+    --fc-notification-success: #65866B;
+    --fc-notification-error: #B85C50;
+    --fc-notification-warning: #C69B52;
+    --fc-notification-info: #64849A;
+
+    --fc-notification-primary: #A66F50;
+    --fc-notification-primary-hover: #8D5C41;
+
+    --fc-notification-radius: 12px;
+
+    --fc-notification-shadow:
+        0 8px 30px rgba(52, 61, 50, 0.12);
+}
+
+
+/* ==================================================
+   CONTENEDOR GENERAL
+   ================================================== */
+
+.swal2-container {
+    z-index: 20000 !important;
+
+    font-family: 'DM Sans', sans-serif;
+}
+
+.swal2-popup {
+    background: var(--fc-notification-background);
+    color: var(--fc-notification-text);
+
+    border: 1px solid var(--fc-notification-border);
+    border-radius: var(--fc-notification-radius);
+
+    box-shadow: var(--fc-notification-shadow);
+
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* ==================================================
+   NOTIFICACIONES TOAST
+   ================================================== */
+
+.swal2-popup.swal2-toast {
+    width: 380px;
+    max-width: 100%;
+
+    padding: 16px;
+
+    border-radius: var(--fc-notification-radius);
+
+    box-shadow: var(--fc-notification-shadow);
+}
+
+.swal2-toast .swal2-title {
+    margin: 0 12px;
+
+    color: var(--fc-notification-text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: left;
+}
+
+.swal2-toast .swal2-html-container {
+    margin: 4px 12px 0;
+
+    color: #6B7068;
+
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    text-align: left;
+}
+
+.swal2-toast .swal2-icon {
+    margin: 0;
+}
+
+
+/* ==================================================
+   NOTIFICACIONES SEGÚN TIPO
+   ================================================== */
+
+.swal2-toast.fc-toast-success {
+    border-left: 4px solid var(--fc-notification-success);
+}
+
+.swal2-toast.fc-toast-error {
+    border-left: 4px solid var(--fc-notification-error);
+}
+
+.swal2-toast.fc-toast-warning {
+    border-left: 4px solid var(--fc-notification-warning);
+}
+
+.swal2-toast.fc-toast-info {
+    border-left: 4px solid var(--fc-notification-info);
+}
+
+
+/* ==================================================
+   BARRA DE PROGRESO
+   ================================================== */
+
+.swal2-timer-progress-bar-container {
+    border-radius: 0 0 12px 12px;
+}
+
+.swal2-timer-progress-bar {
+    height: 3px;
+
+    background: var(--fc-notification-primary);
+}
+
+.fc-toast-success .swal2-timer-progress-bar {
+    background: var(--fc-notification-success);
+}
+
+.fc-toast-error .swal2-timer-progress-bar {
+    background: var(--fc-notification-error);
+}
+
+.fc-toast-warning .swal2-timer-progress-bar {
+    background: var(--fc-notification-warning);
+}
+
+.fc-toast-info .swal2-timer-progress-bar {
+    background: var(--fc-notification-info);
+}
+
+
+/* ==================================================
+   BOTÓN DE CIERRE
+   ================================================== */
+
+.swal2-close {
+    color: #92978E;
+
+    font-size: 1.5rem;
+
+    transition: color 0.2s ease;
+}
+
+.swal2-close:hover {
+    color: var(--fc-notification-text);
+}
+
+.swal2-close:focus-visible {
+    outline: 2px solid var(--fc-notification-primary);
+    outline-offset: 2px;
+}
+
+
+/* ==================================================
+   VENTANAS MODALES
+   ================================================== */
+
+.swal2-popup:not(.swal2-toast) {
+    width: 460px;
+
+    padding: 24px 20px;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-title {
+    color: #704735;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-html-container {
+    color: var(--fc-notification-text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   BOTONES DE CONFIRMACIÓN
+   ================================================== */
+
+.swal2-styled.swal2-confirm,
+.swal2-styled.swal2-cancel,
+.swal2-styled.swal2-deny {
+    padding: 10px 22px;
+
+    border-radius: 8px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    box-shadow: none;
+}
+
+.swal2-styled.swal2-confirm {
+    background: var(--fc-notification-primary);
+    color: #FFFFFF;
+}
+
+.swal2-styled.swal2-confirm:hover {
+    background: var(--fc-notification-primary-hover);
+}
+
+.swal2-styled.swal2-cancel {
+    background: #F3EBDD;
+    color: #704735;
+}
+
+.swal2-styled.swal2-cancel:hover {
+    background: #E8DCCB;
+}
+
+.swal2-styled.swal2-deny,
+.swal2-styled.fc-confirm-danger {
+    background: var(--fc-notification-error);
+    color: #FFFFFF;
+}
+
+.swal2-styled.fc-confirm-danger:hover {
+    background: #9E493F;
+}
+
+.swal2-styled:focus-visible {
+    outline: 2px solid var(--fc-notification-primary);
+    outline-offset: 3px;
+}
+
+
+/* ==================================================
+   FONDO DE VENTANAS MODALES
+   ================================================== */
+
+.swal2-container.swal2-backdrop-show {
+    background: rgba(52, 61, 50, 0.40);
+}
+
+
+/* ==================================================
+   DISPOSITIVOS MÓVILES
+   ================================================== */
+
+@media (max-width: 575.98px) {
+
+    .swal2-container {
+        padding: 12px;
+    }
+
+    .swal2-popup.swal2-toast {
+        width: 100%;
+
+        padding: 14px;
+    }
+
+    .swal2-toast .swal2-title {
+        font-size: 0.9rem;
+    }
+
+    .swal2-popup:not(.swal2-toast) {
+        width: 100%;
+
+        padding: 20px 16px;
+    }
+
+    .swal2-popup:not(.swal2-toast) .swal2-title {
+        font-size: 1.65rem;
+    }
+
+}
+
+
+/* ==================================================
+   ACCESIBILIDAD - MOVIMIENTO REDUCIDO
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .swal2-popup,
+    .swal2-icon,
+    .swal2-container,
+    .swal2-close {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}

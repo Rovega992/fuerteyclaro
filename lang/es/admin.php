@@ -39,6 +39,7 @@ return [
         'dashboard' => 'Inicio',
         'students' => 'Estudiantes',
         'teachers' => 'Profesores',
+        'academic_management' => 'Gestión académica',
         'schedule' => 'Agenda',
         'classes' => 'Clases',
         'bookings' => 'Reservas',

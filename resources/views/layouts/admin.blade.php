@@ -42,6 +42,13 @@
         href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}"
     >
 
+    {{-- SweetAlert2 --}}
+
+    <link
+        rel="stylesheet"
+        href="{{ asset('vendor/sweetalert2/sweetalert2.min.css') }}"
+    >
+
     {{-- Identidad visual general --}}
 
     <link
@@ -54,6 +61,13 @@
     <link
         rel="stylesheet"
         href="{{ asset('css/admin.css') }}"
+    >
+
+    {{-- Sistema global de notificaciones --}}
+
+    <link
+        rel="stylesheet"
+        href="{{ asset('css/notifications.css') }}"
     >
 
     {{-- Estilos específicos de cada módulo --}}
@@ -132,135 +146,6 @@
 
                 <div class="admin-content-inner">
 
-                    {{-- ==========================================
-                         MENSAJES DE SESIÓN
-                         ========================================== --}}
-
-                    @if (session('success'))
-
-                        <div
-                            class="alert alert-success alert-dismissible fade show"
-                            role="status"
-                        >
-
-                            <i
-                                class="bi bi-check-circle me-2"
-                                aria-hidden="true"
-                            ></i>
-
-                            {{ session('success') }}
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="{{ __('admin.actions.close') }}"
-                            ></button>
-
-                        </div>
-
-                    @endif
-
-
-                    @if (session('error'))
-
-                        <div
-                            class="alert alert-danger alert-dismissible fade show"
-                            role="alert"
-                        >
-
-                            <i
-                                class="bi bi-exclamation-circle me-2"
-                                aria-hidden="true"
-                            ></i>
-
-                            {{ session('error') }}
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="{{ __('admin.actions.close') }}"
-                            ></button>
-
-                        </div>
-
-                    @endif
-
-
-                    @if (session('warning'))
-
-                        <div
-                            class="alert alert-warning alert-dismissible fade show"
-                            role="alert"
-                        >
-
-                            <i
-                                class="bi bi-exclamation-triangle me-2"
-                                aria-hidden="true"
-                            ></i>
-
-                            {{ session('warning') }}
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="{{ __('admin.actions.close') }}"
-                            ></button>
-
-                        </div>
-
-                    @endif
-
-
-                    @if (session('info'))
-
-                        <div
-                            class="alert alert-info alert-dismissible fade show"
-                            role="status"
-                        >
-
-                            <i
-                                class="bi bi-info-circle me-2"
-                                aria-hidden="true"
-                            ></i>
-
-                            {{ session('info') }}
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="{{ __('admin.actions.close') }}"
-                            ></button>
-
-                        </div>
-
-                    @endif
-
-
-                    @if (session('status'))
-
-                        <div
-                            class="alert alert-info alert-dismissible fade show"
-                            role="status"
-                        >
-
-                            {{ session('status') }}
-
-                            <button
-                                type="button"
-                                class="btn-close"
-                                data-bs-dismiss="alert"
-                                aria-label="{{ __('admin.actions.close') }}"
-                            ></button>
-
-                        </div>
-
-                    @endif
-
-
                     {{-- Contenido específico de la página --}}
 
                     @yield('content')
@@ -296,11 +181,100 @@
         src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"
     ></script>
 
+    {{-- SweetAlert2 --}}
+
+    <script
+        src="{{ asset('vendor/sweetalert2/sweetalert2.min.js') }}"
+    ></script>
+
+    {{-- Sistema global de notificaciones --}}
+
+    <script
+        src="{{ asset('js/notifications.js') }}"
+    ></script>
+
     {{-- Funciones generales del panel administrativo --}}
 
     <script
         src="{{ asset('js/admin.js') }}"
     ></script>
+
+
+    {{-- ==================================================
+         MENSAJES DE SESIÓN
+         ================================================== --}}
+
+    @php
+
+        $mensajesNotificacion = [
+            'success' => session('success'),
+            'error' => session('error'),
+            'warning' => session('warning'),
+            'info' => session('info'),
+            'status' => session('status'),
+        ];
+
+    @endphp
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const mensajes = {{ \Illuminate\Support\Js::from($mensajesNotificacion) }};
+
+            if (
+                typeof window.FCNotifications !== 'undefined' &&
+                typeof window.Swal !== 'undefined'
+            ) {
+
+                window.FCNotifications.procesarMensajes(mensajes);
+
+            } else {
+
+                /*
+                |--------------------------------------------------------------------------
+                | Respaldo en caso de que SweetAlert2 no esté disponible
+                |--------------------------------------------------------------------------
+                */
+
+                const contenedor = document.querySelector(
+                    '.admin-content-inner'
+                );
+
+                if (!contenedor) {
+                    return;
+                }
+
+                Object.entries(mensajes).forEach(function ([tipo, mensaje]) {
+
+                    if (!mensaje) {
+                        return;
+                    }
+
+                    const clase = tipo === 'error'
+                        ? 'danger'
+                        : tipo === 'status'
+                            ? 'info'
+                            : tipo;
+
+                    const alerta = document.createElement('div');
+
+                    alerta.className = 'alert alert-' + clase;
+
+                    alerta.setAttribute('role', 'alert');
+
+                    alerta.textContent = String(mensaje);
+
+                    contenedor.prepend(alerta);
+
+                });
+
+            }
+
+        });
+
+    </script>
+
 
     {{-- Scripts específicos de cada módulo --}}
 

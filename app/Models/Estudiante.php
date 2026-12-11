@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Estudiante extends Model
 {
@@ -118,6 +121,152 @@ class Estudiante extends Model
 
     /*
     |--------------------------------------------------------------------------
+    | Relaciones con grupos
+    |--------------------------------------------------------------------------
+    */
+
+    public function grupos(): HasMany
+    {
+        return $this->hasMany(
+            GrupoEstudiante::class,
+            'estudiante_id'
+        );
+    }
+
+
+    public function grupoVigente(): HasOne
+    {
+        return $this->hasOne(
+            GrupoEstudiante::class,
+            'estudiante_id'
+        )->whereIn('estado', [
+
+            GrupoEstudiante::ESTADO_ACTIVO,
+            GrupoEstudiante::ESTADO_EN_GRACIA,
+
+        ]);
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relaciones con encuentros
+    |--------------------------------------------------------------------------
+    */
+
+    public function participaciones(): HasMany
+    {
+        return $this->hasMany(
+            EncuentroEstudiante::class,
+            'estudiante_id'
+        );
+    }
+
+
+    public function participacionesIndividuales(): HasMany
+    {
+        return $this->participaciones()
+            ->individuales();
+    }
+
+
+    public function participacionesGrupales(): HasMany
+    {
+        return $this->participaciones()
+            ->grupales();
+    }
+
+
+    public function proximasParticipaciones(): HasMany
+    {
+        return $this->participaciones()
+            ->proximos();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relaciones con créditos individuales
+    |--------------------------------------------------------------------------
+    */
+
+    public function creditosClases(): HasMany
+    {
+        return $this->hasMany(
+            CreditoClase::class,
+            'estudiante_id'
+        );
+    }
+
+
+    public function creditosDisponibles(): HasMany
+    {
+        return $this->creditosClases()
+            ->disponiblesVigentes()
+            ->porVencimiento();
+    }
+
+
+    public function creditosReservados(): HasMany
+    {
+        return $this->creditosClases()
+            ->reservados();
+    }
+
+
+    public function creditosConsumidos(): HasMany
+    {
+        return $this->creditosClases()
+            ->consumidos();
+    }
+
+
+    public function creditosVencidos(): HasMany
+    {
+        return $this->creditosClases()
+            ->vencidos();
+    }
+
+
+    public function creditosRevocados(): HasMany
+    {
+        return $this->creditosClases()
+            ->revocados();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relaciones con períodos de membresías
+    |--------------------------------------------------------------------------
+    */
+
+    public function periodosMembresias(): HasMany
+    {
+        return $this->hasMany(
+            PeriodoMembresia::class,
+            'estudiante_id'
+        );
+    }
+
+
+    public function periodosMembresiasVigentes(): HasMany
+    {
+        return $this->periodosMembresias()
+            ->conCoberturaActual();
+    }
+
+
+    public function periodosMembresiasFuturos(): HasMany
+    {
+        return $this->periodosMembresias()
+            ->futuros()
+            ->cronologicos();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
     | Estado del perfil académico
     |--------------------------------------------------------------------------
     */
@@ -157,6 +306,22 @@ class Estudiante extends Model
 
     /*
     |--------------------------------------------------------------------------
+    | Habilitación para operaciones académicas
+    |--------------------------------------------------------------------------
+    */
+
+    public function tieneAccesoAcademico(): bool
+    {
+        return $this->isHabilitado()
+            && $this->user->puedeAcceder()
+            && $this->user->hasVerifiedEmail()
+            && !$this->user->isAdmin()
+            && !$this->user->isProfesor();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
     | Verificar nivel de español
     |--------------------------------------------------------------------------
     */
@@ -168,6 +333,191 @@ class Estudiante extends Model
             self::NIVELES_ESPANOL,
             true
         );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Control de créditos individuales
+    |--------------------------------------------------------------------------
+    */
+
+    public function cantidadCreditosDisponibles(): int
+    {
+        return $this->creditosDisponibles()->count();
+    }
+
+
+    public function cantidadCreditosReservados(): int
+    {
+        return $this->creditosReservados()->count();
+    }
+
+
+    public function cantidadCreditosConsumidos(): int
+    {
+        return $this->creditosConsumidos()->count();
+    }
+
+
+    public function cantidadCreditosVencidos(): int
+    {
+        return $this->creditosVencidos()->count();
+    }
+
+
+    public function cantidadCreditosRevocados(): int
+    {
+        return $this->creditosRevocados()->count();
+    }
+
+
+    public function tieneCreditosDisponibles(): bool
+    {
+        return $this->creditosDisponibles()->exists();
+    }
+
+
+    public function obtenerProximoCreditoDisponible(): ?CreditoClase
+    {
+        return $this->creditosDisponibles()->first();
+    }
+
+
+    public function puedeReservarClaseIndividual(): bool
+    {
+        return $this->tieneAccesoAcademico()
+            && $this->tieneCreditosDisponibles();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Control de membresías
+    |--------------------------------------------------------------------------
+    */
+
+    public function tieneMembresiaVigente(): bool
+    {
+        return $this->periodosMembresiasVigentes()
+            ->exists();
+    }
+
+
+    public function tieneMembresiaEn(
+        CarbonInterface $fecha
+    ): bool {
+        return $this->periodosMembresias()
+            ->conCoberturaEn($fecha)
+            ->exists();
+    }
+
+
+    public function obtenerPeriodoMembresiaVigente(): ?PeriodoMembresia
+    {
+        return $this->periodosMembresiasVigentes()
+            ->orderByDesc('fin_at')
+            ->orderByDesc('id')
+            ->first();
+    }
+
+
+    public function obtenerUltimoPeriodoMembresia(): ?PeriodoMembresia
+    {
+        return $this->periodosMembresias()
+            ->recientes()
+            ->first();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Control de pertenencia grupal
+    |--------------------------------------------------------------------------
+    */
+
+    public function tieneGrupoAsignado(): bool
+    {
+        return $this->grupoVigente()->exists();
+    }
+
+
+    public function obtenerPertenenciaGrupal(): ?GrupoEstudiante
+    {
+        return $this->grupoVigente()->first();
+    }
+
+
+    public function obtenerGrupoActual(): ?Grupo
+    {
+        $pertenencia = $this->grupoVigente()
+            ->with('grupo')
+            ->first();
+
+        return $pertenencia?->grupo;
+    }
+
+
+    public function estaEnGraciaGrupal(): bool
+    {
+        return $this->grupoVigente()
+            ->where(
+                'estado',
+                GrupoEstudiante::ESTADO_EN_GRACIA
+            )
+            ->exists();
+    }
+
+
+    public function tienePertenenciaGrupalActiva(): bool
+    {
+        return $this->grupoVigente()
+            ->where(
+                'estado',
+                GrupoEstudiante::ESTADO_ACTIVO
+            )
+            ->exists();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Condiciones básicas para seleccionar un grupo
+    |--------------------------------------------------------------------------
+    */
+
+    public function cumpleCondicionesSeleccionGrupo(): bool
+    {
+        return $this->tieneAccesoAcademico()
+            && $this->tieneMembresiaVigente()
+            && !$this->tieneGrupoAsignado();
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Condiciones básicas de participación grupal
+    |--------------------------------------------------------------------------
+    */
+
+    public function cumpleCondicionesParticipacionGrupal(): bool
+    {
+        if (!$this->tieneAccesoAcademico()) {
+            return false;
+        }
+
+        if (!$this->tieneMembresiaVigente()) {
+            return false;
+        }
+
+        $pertenencia = $this->grupoVigente()
+            ->with('grupo')
+            ->first();
+
+        return $pertenencia !== null
+            && $pertenencia->estaActivo()
+            && $pertenencia->grupo !== null
+            && $pertenencia->grupo->estaActivo();
     }
 
 
@@ -241,6 +591,83 @@ class Estudiante extends Model
     {
         return $query->whereNull(
             'estudiantes.nivel_espanol'
+        );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Filtrar estudiantes con créditos disponibles
+    |--------------------------------------------------------------------------
+    */
+
+    public function scopeConCreditosDisponibles(
+        Builder $query
+    ): Builder {
+        return $query->whereHas(
+            'creditosDisponibles'
+        );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Filtrar estudiantes con membresía vigente
+    |--------------------------------------------------------------------------
+    */
+
+    public function scopeConMembresiaVigente(
+        Builder $query
+    ): Builder {
+        return $query->whereHas(
+            'periodosMembresiasVigentes'
+        );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Filtrar estudiantes con grupo asignado
+    |--------------------------------------------------------------------------
+    */
+
+    public function scopeConGrupo(
+        Builder $query
+    ): Builder {
+        return $query->whereHas(
+            'grupoVigente'
+        );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Filtrar estudiantes sin grupo asignado
+    |--------------------------------------------------------------------------
+    */
+
+    public function scopeSinGrupo(
+        Builder $query
+    ): Builder {
+        return $query->whereDoesntHave(
+            'grupoVigente'
+        );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Filtrar estudiantes en período de gracia grupal
+    |--------------------------------------------------------------------------
+    */
+
+    public function scopeEnGraciaGrupal(
+        Builder $query
+    ): Builder {
+        return $query->whereHas(
+            'grupoVigente',
+            fn (Builder $pertenencia) => $pertenencia
+                ->enGracia()
         );
     }
 }

@@ -33,6 +33,12 @@
 
         'academic' => [
             [
+                'label' => 'academic_management',
+                'icon' => 'bi-mortarboard',
+                'route' => 'admin.academico.index',
+                'active' => 'admin.academico.*',
+            ],
+            [
                 'label' => 'schedule',
                 'icon' => 'bi-calendar3',
                 'route' => 'admin.schedule.index',

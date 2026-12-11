@@ -1,8 +1,12 @@
 *.log
 .DS_Store
+
+# Variables de entorno
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+
+# Entorno de desarrollo
 .phpactor.json
 .phpunit.result.cache
 /.fleet
@@ -11,14 +15,33 @@
 /.phpunit.cache
 /.vscode
 /.zed
+
+# Credenciales
 /auth.json
+/storage/*.key
+
+# Dependencias
 /node_modules
+/vendor
+
+# Archivos generados
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
 /storage/pail
-/vendor
+
+# Ngrok
+/ngrok-policy.yml
+/ngrok.yml
+
+# Copias de seguridad
+/backups/
+/database/backups/
+*.sql
+*.sql.gz
+*.dump
+
+# Otros
 Homestead.json
 Homestead.yaml
 Thumbs.db

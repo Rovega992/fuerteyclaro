@@ -1,0 +1,471 @@
+/*
+|--------------------------------------------------------------------------
+| FUERTE Y CLARO — AGENDA ACADÉMICA
+|--------------------------------------------------------------------------
+*/
+
+#agenda-academica {
+    --agenda-marfil: #F3EBDD;
+    --agenda-terracota: #A66F50;
+    --agenda-cafe: #704735;
+    --agenda-oliva: #343D32;
+    --agenda-arena: #D5BFA5;
+    --agenda-borde: #E5D9CA;
+    --agenda-verde: #65866B;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| CONTENEDOR DEL CALENDARIO
+|--------------------------------------------------------------------------
+*/
+
+.agenda-calendar-container {
+    padding: 1.5rem;
+    min-width: 0;
+    overflow-x: auto;
+}
+
+#agenda-calendario {
+    width: 100%;
+    min-height: 600px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| VARIABLES FULLCALENDAR
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc,
+#agenda-calendario.fc {
+
+    --fc-border-color: #E5D9CA;
+    --fc-page-bg-color: #FFFFFF;
+    --fc-neutral-bg-color: #F8F4EE;
+    --fc-neutral-text-color: #777B73;
+
+    --fc-today-bg-color: rgba(213, 191, 165, 0.20);
+
+    --fc-button-text-color: #FFFFFF;
+    --fc-button-bg-color: #A66F50;
+    --fc-button-border-color: #A66F50;
+
+    --fc-button-hover-bg-color: #704735;
+    --fc-button-hover-border-color: #704735;
+
+    --fc-button-active-bg-color: #704735;
+    --fc-button-active-border-color: #704735;
+
+    --fc-event-border-color: #A66F50;
+    --fc-event-bg-color: #A66F50;
+    --fc-event-text-color: #FFFFFF;
+
+    --fc-now-indicator-color: #B85C50;
+
+    --fc-bg-event-opacity: 0.28;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    color: #343D32;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| BARRA DE HERRAMIENTAS
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc-toolbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#agenda-calendario .fc-toolbar-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    color: #704735;
+}
+
+#agenda-calendario .fc-button {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    box-shadow: none;
+    transition: background-color 0.15s ease;
+}
+
+#agenda-calendario .fc-button:focus {
+    box-shadow: 0 0 0 3px rgba(166, 111, 80, 0.18);
+}
+
+#agenda-calendario .fc-button:disabled {
+    opacity: 0.55;
+}
+
+#agenda-calendario .fc-today-button {
+    background-color: #343D32;
+    border-color: #343D32;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| ENCABEZADOS Y GRILLA
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc-col-header-cell {
+    background-color: #F8F4EE;
+}
+
+#agenda-calendario .fc-col-header-cell-cushion {
+    padding: 0.85rem 0.4rem;
+    color: #704735;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+
+#agenda-calendario .fc-daygrid-day-number {
+    padding: 0.5rem 0.65rem;
+    color: #343D32;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+#agenda-calendario .fc-timegrid-slot {
+    height: 2.2rem;
+}
+
+#agenda-calendario .fc-timegrid-slot-label {
+    font-size: 0.75rem;
+    color: #777B73;
+}
+
+#agenda-calendario .fc-timegrid-axis {
+    font-size: 0.72rem;
+}
+
+#agenda-calendario .fc-scrollgrid {
+    border-radius: 8px;
+}
+
+#agenda-calendario .fc-day-today .fc-daygrid-day-number {
+    color: #A66F50;
+    font-weight: 700;
+}
+
+#agenda-calendario .fc-day-sat,
+#agenda-calendario .fc-day-sun {
+    background-color: rgba(243, 235, 221, 0.20);
+}
+
+#agenda-calendario .fc-day-today {
+    background-color: var(--fc-today-bg-color);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| ENCUENTROS
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc-event {
+    border-radius: 5px;
+    font-size: 0.78rem;
+}
+
+#agenda-calendario .fc-encuentro {
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+#agenda-calendario .fc-encuentro:hover {
+    filter: brightness(0.94);
+}
+
+#agenda-calendario .fc-timegrid-event .fc-event-main {
+    padding: 5px 7px;
+}
+
+#agenda-calendario .fc-event-title {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#agenda-calendario .fc-event-time {
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+#agenda-calendario .fc-daygrid-event {
+    margin-top: 3px;
+    margin-bottom: 3px;
+}
+
+#agenda-calendario .fc-daygrid-block-event .fc-event-main {
+    padding: 3px 5px;
+}
+
+#agenda-calendario .fc-daygrid-dot-event {
+    padding: 3px 4px;
+}
+
+#agenda-calendario .fc-more-link {
+    color: #704735;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| ESTADOS DE LOS ENCUENTROS
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc-estado-cancelado {
+    opacity: 0.8;
+}
+
+#agenda-calendario .fc-estado-cancelado .fc-event-title {
+    text-decoration: line-through;
+}
+
+#agenda-calendario .fc-estado-reprogramado {
+    opacity: 0.8;
+}
+
+#agenda-calendario .fc-estado-pendiente_finalizacion {
+    border-width: 2px !important;
+    border-color: #C69B52 !important;
+}
+
+#agenda-calendario .fc-estado-en_curso {
+    border-width: 2px !important;
+    border-color: #343D32 !important;
+}
+
+#agenda-calendario .fc-estado-realizado {
+    opacity: 0.9;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| BLOQUEOS
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc-bloqueo-agenda {
+    cursor: pointer;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.10) 6px,
+        rgba(255, 255, 255, 0.10) 12px
+    );
+}
+
+#agenda-calendario .fc-bloqueo-agenda:hover {
+    filter: brightness(0.94);
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| DISPONIBILIDADES SEMANALES
+|--------------------------------------------------------------------------
+*/
+
+#agenda-calendario .fc-bg-event {
+    border-radius: 0;
+}
+
+#agenda-calendario .fc-disponibilidad-individual {
+    background-color: #D5BFA5;
+}
+
+#agenda-calendario .fc-disponibilidad-grupal {
+    background-color: #A8BBA6;
+}
+
+#agenda-calendario .fc-bg-event .fc-event-title {
+    font-size: 0.70rem;
+    color: #343D32;
+    font-style: normal;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| REFERENCIAS
+|--------------------------------------------------------------------------
+*/
+
+.agenda-referencias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.5rem;
+}
+
+.agenda-referencia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: #343D32;
+}
+
+.agenda-color {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    border: 1px solid rgba(52, 61, 50, 0.15);
+    border-radius: 4px;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| MODAL DE DETALLE
+|--------------------------------------------------------------------------
+*/
+
+#agenda-detalle-modal .modal-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: #704735;
+}
+
+.agenda-detalle-item {
+    padding: 0.9rem 1rem;
+    background-color: #F8F4EE;
+    border: 1px solid #E5D9CA;
+    border-radius: 8px;
+    height: 100%;
+    font-weight: 500;
+    color: #343D32;
+}
+
+.agenda-detalle-label {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #777B73;
+    margin-bottom: 0.35rem;
+}
+
+.agenda-texto-largo {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #343D32;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| INDICADOR DE CARGA
+|--------------------------------------------------------------------------
+*/
+
+#agenda-cargando {
+    color: #704735 !important;
+}
+
+#agenda-actualizar:disabled {
+    opacity: 0.65;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| DISEÑO RESPONSIVO
+|--------------------------------------------------------------------------
+*/
+
+@media (max-width: 991.98px) {
+
+    .agenda-calendar-container {
+        padding: 1rem;
+    }
+
+    #agenda-calendario .fc-toolbar-title {
+        font-size: 1.55rem;
+    }
+
+    #agenda-calendario .fc-toolbar {
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 767.98px) {
+
+    .agenda-calendar-container {
+        padding: 0.75rem;
+    }
+
+    #agenda-calendario {
+        min-width: 650px;
+    }
+
+    #agenda-calendario .fc-toolbar-title {
+        font-size: 1.4rem;
+    }
+
+    #agenda-calendario .fc-button {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.6rem;
+    }
+
+    .agenda-referencias {
+        gap: 0.75rem 1rem;
+    }
+
+    .agenda-referencia {
+        font-size: 0.75rem;
+    }
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| IMPRESIÓN
+|--------------------------------------------------------------------------
+*/
+
+@media print {
+
+    #agenda-calendario .fc-toolbar {
+        display: none;
+    }
+
+    #agenda-calendario {
+        min-height: auto;
+    }
+
+    .agenda-calendar-container {
+        overflow: visible;
+    }
+
+    #agenda-calendario .fc-event {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}

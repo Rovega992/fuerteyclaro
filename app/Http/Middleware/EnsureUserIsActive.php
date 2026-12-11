@@ -22,39 +22,33 @@ class EnsureUserIsActive
 
         $usuario = $request->user();
 
-
         /*
         |--------------------------------------------------------------------------
-        | Usuario autenticado con cuenta desactivada
+        | Verificar habilitación y activación de la cuenta
         |--------------------------------------------------------------------------
         */
 
-        if ($usuario && !$usuario->isActivo()) {
+        if ($usuario && !$usuario->puedeAcceder()) {
 
             // Conservar el idioma seleccionado
 
             $locale = app()->getLocale();
 
-
             // Cerrar la sesión del usuario
 
             Auth::logout();
-
 
             // Invalidar la sesión anterior
 
             $request->session()->invalidate();
 
-
             // Regenerar el token CSRF
 
             $request->session()->regenerateToken();
 
-
             // Restaurar el idioma
 
             $request->session()->put('locale', $locale);
-
 
             // Respuesta para solicitudes JSON
 
@@ -68,7 +62,6 @@ class EnsureUserIsActive
 
             }
 
-
             // Redirigir al inicio de sesión
 
             return redirect()
@@ -79,7 +72,6 @@ class EnsureUserIsActive
                 );
 
         }
-
 
         /*
         |--------------------------------------------------------------------------

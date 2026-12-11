@@ -7,6 +7,9 @@ use App\Http\Requests\Public\StoreContratacionRequest;
 use App\Models\Orden;
 use App\Models\Producto;
 use App\Services\Contratacion\ContratacionService;
+use App\Services\PayPal\PayPalCheckoutService;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 use DateTimeZone;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,13 +26,14 @@ class ContratacionController extends Controller
     */
 
     public function __construct(
-        private readonly ContratacionService $contratacionService
+        private readonly ContratacionService $contratacionService,
+        private readonly PayPalCheckoutService $checkout
     ) {
     }
 
     /*
     |--------------------------------------------------------------------------
-    | MOSTRAR FORMULARIO DE CONTRATACIÓN
+    | MOSTRAR FORMULARIO DE CONTRATACIÃ“N
     |--------------------------------------------------------------------------
     */
 
@@ -48,7 +52,7 @@ class ContratacionController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | CONFIGURACIÓN DEL SISTEMA
+        | CONFIGURACIÃ“N DEL SISTEMA
         |--------------------------------------------------------------------------
         */
 
@@ -63,7 +67,7 @@ class ContratacionController extends Controller
         $pagosHabilitados = (bool) config(
             'contratacion.pagos.habilitados',
             false
-        );
+        ) && (bool) config('paypal.habilitado', false);
 
         /*
         |--------------------------------------------------------------------------
@@ -106,8 +110,8 @@ class ContratacionController extends Controller
         |--------------------------------------------------------------------------
         |
         | Permite comprobar que las condiciones comerciales
-        | y legales no hayan cambiado entre la visualización
-        | del formulario y su posterior envío.
+        | y legales no hayan cambiado entre la visualizaciÃ³n
+        | del formulario y su posterior envÃo.
         |
         */
 
@@ -142,7 +146,7 @@ class ContratacionController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | REGISTRAR CONTRATACIÓN
+    | REGISTRAR CONTRATACIÃ“N
     |--------------------------------------------------------------------------
     */
 
@@ -155,7 +159,7 @@ class ContratacionController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | VERIFICAR HABILITACIÓN
+        | VERIFICAR HABILITACIÃ“N
         |--------------------------------------------------------------------------
         */
 
@@ -167,7 +171,7 @@ class ContratacionController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | VERIFICAR DOCUMENTACIÓN LEGAL
+        | VERIFICAR DOCUMENTACIÃ“N LEGAL
         |--------------------------------------------------------------------------
         */
 
@@ -254,21 +258,37 @@ class ContratacionController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | REDIRIGIR AL RESUMEN
+        | INICIAR DIRECTAMENTE EL PAGO
         |--------------------------------------------------------------------------
         */
 
-        return redirect()
+        $pagosHabilitados = (bool) config(
+            'contratacion.pagos.habilitados',
+            false
+        ) && (bool) config('paypal.habilitado', false);
 
-            ->route(
-                'contratacion.show',
-                $orden
-            )
+        if (!$pagosHabilitados) {
+            return redirect()->route('contratacion.show', $orden, 303);
+        }
 
-            ->with(
-                'success',
-                __('contratacion.messages.order_created')
-            );
+        try {
+            $resultado = $this->checkout->iniciar($orden);
+
+            if (($resultado['requiere_aprobacion'] ?? false)
+                && !empty($resultado['url_aprobacion'])) {
+                return redirect()->away($resultado['url_aprobacion'], 303);
+            }
+
+            return redirect()->route('contratacion.paypal.resultado', $orden, 303);
+        } catch (Throwable $e) {
+            Log::warning('Incidencia al iniciar el pago de una contratación.', [
+                'orden_uuid' => $orden->uuid,
+                'excepcion' => get_class($e),
+            ]);
+
+            return redirect()->route('contratacion.show', $orden, 303)
+                ->with('warning', __('contratacion.messages.paypal_unavailable'));
+        }
     }
 
     /*
@@ -298,7 +318,7 @@ class ContratacionController extends Controller
         $pagosHabilitados = (bool) config(
             'contratacion.pagos.habilitados',
             false
-        );
+        ) && (bool) config('paypal.habilitado', false);
 
         /*
         |--------------------------------------------------------------------------
@@ -312,7 +332,7 @@ class ContratacionController extends Controller
         $puedeCancelarse = (bool) config(
             'contratacion.ordenes.cancelacion_pendiente_habilitada',
             true
-        ) && $orden->puedeCancelarse();
+        ) && $this->contratacionService->puedeCancelarOrden($orden);
 
         /*
         |--------------------------------------------------------------------------
@@ -434,7 +454,7 @@ class ContratacionController extends Controller
 
     /*
     |--------------------------------------------------------------------------
-    | VERIFICAR DOCUMENTACIÓN LEGAL
+    | VERIFICAR DOCUMENTACIÃ“N LEGAL
     |--------------------------------------------------------------------------
     */
 
@@ -556,8 +576,8 @@ class ContratacionController extends Controller
     | REGISTRAR ACCESO A UNA ORDEN
     |--------------------------------------------------------------------------
     |
-    | Los visitantes podrán consultar las órdenes creadas
-    | durante su propia sesión de navegación.
+    | Los visitantes podrÃ¡n consultar las Ã³rdenes creadas
+    | durante su propia sesiÃ³n de navegaciÃ³n.
     |
     */
 
@@ -579,7 +599,7 @@ class ContratacionController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | LIMITAR REGISTROS EN SESIÓN
+        | LIMITAR REGISTROS EN SESIÃ“N
         |--------------------------------------------------------------------------
         */
 

@@ -583,6 +583,14 @@ class ContratacionService
     |
     */
 
+    public function puedeCancelarOrden(Orden $orden): bool
+    {
+        return $orden->puedeCancelarse()
+            && !$orden->operaciones()->exists()
+            && !$orden->pagos()->exists()
+            && !$orden->suscripcion()->exists();
+    }
+
     public function cancelarOrden(
         Orden $orden
     ): Orden {
@@ -600,7 +608,7 @@ class ContratacionService
 
             }
 
-            if (!$ordenActual->puedeCancelarse()) {
+            if (!$this->puedeCancelarOrden($ordenActual)) {
 
                 throw ValidationException::withMessages([
 

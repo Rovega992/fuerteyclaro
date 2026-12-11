@@ -1290,3 +1290,71 @@
     }
 
 }
+
+/* ==========================================================
+   28. RESUMEN Y RESULTADO SIMPLIFICADOS
+   ========================================================== */
+
+/* El precio sobre una tarjeta clara necesita contraste oscuro. */
+.fc-checkout-card .fc-checkout-product-price > span {
+    color: var(--checkout-dark);
+}
+
+.fc-checkout-card .fc-checkout-product-price small {
+    color: var(--checkout-muted);
+}
+
+/* Detalles secundarios de la contratación. */
+.fc-checkout-card > details {
+    border-color: var(--checkout-border) !important;
+}
+
+.fc-checkout-card > details > summary {
+    cursor: pointer;
+    color: var(--checkout-secondary);
+    font-size: 0.875rem;
+    padding: 8px 0;
+}
+
+.fc-checkout-card > details > summary:focus-visible {
+    outline: 2px solid var(--checkout-primary);
+    outline-offset: 4px;
+}
+
+.fc-checkout-card > .text-center[role="status"] h2 {
+    font-family: var(--fc-font-titulos);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    color: var(--checkout-dark);
+}
+
+.fc-checkout-card > .text-center[role="status"] p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.fc-checkout-card > .text-center.border-top.border-bottom {
+    border-color: var(--checkout-border) !important;
+}
+
+.fc-checkout-card > .text-center.border-top.border-bottom .fs-2 {
+    font-family: var(--fc-font-titulos);
+    color: var(--checkout-dark);
+    font-variant-numeric: lining-nums;
+}
+
+.fc-checkout-actions .fc-checkout-back {
+    margin-bottom: 0;
+    min-height: 44px;
+    justify-content: center;
+}
+
+#resultadoEsperaSpinner {
+    color: var(--checkout-primary) !important;
+}
+
+@media (max-width: 575.98px) {
+    .fc-checkout-card > .text-center[role="status"] h2 {
+        font-size: 1.85rem;
+    }
+}

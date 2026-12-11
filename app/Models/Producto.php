@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Producto extends Model
 {
@@ -100,7 +101,35 @@ class Producto extends Model
     {
         return 'slug';
     }
+    /*
+|--------------------------------------------------------------------------
+| RELACIONES
+|--------------------------------------------------------------------------
+*/
 
+    public function ordenItems(): HasMany
+    {
+        return $this->hasMany(
+            OrdenItem::class,
+            'producto_id'
+        );
+    }
+
+    public function suscripciones(): HasMany
+    {
+        return $this->hasMany(
+            Suscripcion::class,
+            'producto_id'
+        );
+    }
+
+    public function operaciones(): HasMany
+    {
+        return $this->hasMany(
+            PagoOperacion::class,
+            'producto_id'
+        );
+    }
     /*
     |--------------------------------------------------------------------------
     | INTERNACIONALIZACIÓN
@@ -319,5 +348,213 @@ class Producto extends Model
         return $query
             ->orderBy('orden')
             ->orderBy('id');
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| CONFIGURACIONES COMERCIALES DE PAYPAL
+|--------------------------------------------------------------------------
+*/
+
+    public function productosPayPal(): HasMany
+    {
+        return $this->hasMany(
+            ProductoPayPal::class,
+            'producto_id'
+        );
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| CONFIGURACIONES DE LA APLICACIÓN ACTUAL
+|--------------------------------------------------------------------------
+*/
+
+    public function productosPayPalActuales(): HasMany
+    {
+        return $this->productosPayPal()
+            ->deLaAplicacionActual();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| CONFIGURACIONES VIGENTES
+|--------------------------------------------------------------------------
+*/
+
+    public function productosPayPalVigentes(): HasMany
+    {
+        return $this->productosPayPalActuales()
+            ->vigentes();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| OBTENER CONFIGURACIÓN VIGENTE
+|--------------------------------------------------------------------------
+*/
+
+    public function getProductoPayPalVigente(): ?ProductoPayPal
+    {
+        $registros = $this->productosPayPalVigentes()
+            ->limit(2)
+            ->get();
+
+        /*
+    | No seleccionamos arbitrariamente una versión
+    | cuando existen múltiples configuraciones vigentes.
+    */
+
+        if ($registros->count() > 1) {
+
+            throw new \RuntimeException(
+                'Existe más de una configuración vigente '
+                    . 'de PayPal para este producto.'
+            );
+        }
+
+        return $registros->first();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| OBTENER ÚLTIMA VERSIÓN
+|--------------------------------------------------------------------------
+*/
+
+    public function getUltimaVersionPayPal(): ?ProductoPayPal
+    {
+        return $this->productosPayPalActuales()
+            ->ultimasVersiones()
+            ->first();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| COMPROBAR CONFIGURACIÓN COMERCIAL
+|--------------------------------------------------------------------------
+*/
+
+    public function tieneConfiguracionPayPalVigente(): bool
+    {
+        return $this->getProductoPayPalVigente() !== null;
+    }
+
+    public function tienePlanPayPalDisponible(): bool
+    {
+        if (!$this->isSuscripcion()) {
+
+            return false;
+        }
+
+        $registro = $this->getProductoPayPalVigente();
+
+        return $registro !== null
+            && $registro->puedeContratarse();
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| OBTENER IDENTIFICADORES EXTERNOS VIGENTES
+|--------------------------------------------------------------------------
+*/
+
+    public function getPaypalProductIdVigente(): ?string
+    {
+        $registro = $this->getProductoPayPalVigente();
+
+        if (
+            $registro === null
+            || !$registro->puedeContratarse()
+        ) {
+
+            return null;
+        }
+
+        return $registro->paypal_product_id;
+    }
+
+    public function getPaypalPlanIdVigente(): ?string
+    {
+        $registro = $this->getProductoPayPalVigente();
+
+        if (
+            $registro === null
+            || !$registro->puedeContratarse()
+        ) {
+
+            return null;
+        }
+
+        return $registro->paypal_plan_id;
+    }
+
+    /*
+|--------------------------------------------------------------------------
+| DISPONIBILIDAD PARA PAGOS MEDIANTE PAYPAL
+|--------------------------------------------------------------------------
+*/
+
+    public function puedeContratarseConPayPal(): bool
+    {
+        if (!$this->puedeContratarse()) {
+
+            return false;
+        }
+
+        if (!config('paypal.habilitado', false)) {
+
+            return false;
+        }
+
+        if (
+            !in_array(
+                config('paypal.mode'),
+                ['sandbox', 'live'],
+                true
+            )
+        ) {
+
+            return false;
+        }
+
+        if (
+            blank(config('paypal.client_id'))
+            || blank(config('paypal.client_secret'))
+            || blank(config('paypal.merchant_id'))
+        ) {
+
+            return false;
+        }
+
+        if (
+            $this->moneda !== 'USD'
+            || $this->moneda !== config('paypal.business.currency')
+        ) {
+
+            return false;
+        }
+
+        /*
+    | Los pagos individuales utilizan Orders API.
+    | No requieren un plan de suscripción externo.
+    */
+
+        if ($this->isIndividual() && $this->isPagoUnico()) {
+
+            return true;
+        }
+
+        /*
+    | Las membresías grupales requieren un plan
+    | vigente, activo y comercialmente compatible.
+    */
+
+        if ($this->isGrupal() && $this->isSuscripcion()) {
+
+            return $this->tienePlanPayPalDisponible();
+        }
+
+        return false;
     }
 }

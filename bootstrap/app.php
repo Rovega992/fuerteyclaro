@@ -43,6 +43,16 @@ return Application::configure(basePath: dirname(__DIR__))
 
         /*
         |--------------------------------------------------------------------------
+        | Excepción CSRF para webhooks de PayPal
+        |--------------------------------------------------------------------------
+        */
+
+        $middleware->validateCsrfTokens(except: [
+            'webhooks/paypal',
+        ]);
+
+        /*
+        |--------------------------------------------------------------------------
         | Alias de middleware
         |--------------------------------------------------------------------------
         */
@@ -54,5 +64,29 @@ return Application::configure(basePath: dirname(__DIR__))
 
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+
+        /*
+        |--------------------------------------------------------------------------
+        | Protección de datos sensibles
+        |--------------------------------------------------------------------------
+        |
+        | Estos campos no deberán almacenarse temporalmente
+        | en la sesión cuando se produzcan errores de validación.
+        |
+        | Protegemos especialmente las contraseñas y los
+        | tokens utilizados para activar cuentas.
+        |
+        */
+
+        $exceptions->dontFlash([
+            'current_password',
+            'password',
+            'password_confirmation',
+            'token',
+            'token_activacion',
+            'token_hash',
+            'remember_token',
+            '_token',
+        ]);
+
     })->create();

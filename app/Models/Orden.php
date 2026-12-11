@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Str;
 
 class Orden extends Model
@@ -36,7 +37,7 @@ class Orden extends Model
     public const ESTADO_REEMBOLSADA = 'reembolsada';
 
     public const ESTADO_REEMBOLSADA_PARCIALMENTE =
-        'reembolsada_parcialmente';
+    'reembolsada_parcialmente';
 
     /*
     |--------------------------------------------------------------------------
@@ -143,9 +144,7 @@ class Orden extends Model
             if (blank($orden->uuid)) {
 
                 $orden->uuid = (string) Str::uuid();
-
             }
-
         });
     }
 
@@ -161,10 +160,10 @@ class Orden extends Model
     }
 
     /*
-    |--------------------------------------------------------------------------
-    | RELACIONES
-    |--------------------------------------------------------------------------
-    */
+|--------------------------------------------------------------------------
+| RELACIONES
+|--------------------------------------------------------------------------
+*/
 
     public function user(): BelongsTo
     {
@@ -180,6 +179,136 @@ class Orden extends Model
             OrdenItem::class,
             'orden_id'
         );
+    }
+
+    public function suscripcion(): HasOne
+    {
+        return $this->hasOne(
+            Suscripcion::class,
+            'orden_id'
+        );
+    }
+
+    public function tieneSuscripcionVinculada(): bool
+    {
+        return $this->exists && $this->suscripcion()->exists();
+    }
+
+    public function puedeCrearSuscripcion(): bool
+    {
+        return $this->exists
+            && $this->isSuscripcion()
+            && $this->puedePagarse()
+            && !$this->tieneSuscripcionVinculada()
+            && $this->items()->count() === 1
+            && $this->items()->where('modalidad', 'grupal')
+            ->where('tipo_pago', self::PAGO_SUSCRIPCION)
+            ->where('cantidad', 1)->exists();
+    }
+
+    public function pagos(): HasMany
+    {
+        return $this->hasMany(
+            Pago::class,
+            'orden_id'
+        );
+    }
+
+    public function operaciones(): HasMany
+    {
+        return $this->hasMany(
+            PagoOperacion::class,
+            'orden_id'
+        );
+    }
+
+    public function webhooks(): HasMany
+    {
+        return $this->hasMany(
+            PagoWebhook::class,
+            'orden_id'
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | ACTIVACIONES DE CUENTA
+    |--------------------------------------------------------------------------
+    */
+
+    public function activacionesCuenta(): HasMany
+    {
+        return $this->hasMany(ActivacionCuenta::class, 'orden_id');
+    }
+
+    public function ultimaActivacionCuenta(): HasOne
+    {
+        return $this->hasOne(ActivacionCuenta::class, 'orden_id')->latestOfMany();
+    }
+
+    public function tieneActivacionCuenta(): bool
+    {
+        return $this->activacionesCuenta()->exists();
+    }
+
+    public function tieneActivacionVigente(): bool
+    {
+        return $this->activacionesCuenta()->vigentes()->exists();
+    }
+
+    public function tieneActivacionCompletada(): bool
+    {
+        return $this->activacionesCuenta()->activadas()->exists();
+    }
+
+    public function getEstadoAccesoCuenta(): string
+    {
+        if (!$this->isPagada() || !$this->tienePagoConfirmado()) {
+            return 'pendiente';
+        }
+
+        $usuario = $this->user;
+
+        if (!$usuario) {
+            return 'preparando';
+        }
+
+        if (
+            !$usuario->isEstudianteActivo()
+            || $usuario->hasAnyRole(['admin', 'profesor'])
+        ) {
+            return 'preparando';
+        }
+
+        if ($usuario->puedeAcceder() && $usuario->hasVerifiedEmail()) {
+            return 'activada';
+        }
+
+        $activacion = $this->ultimaActivacionCuenta;
+
+        if (!$activacion) {
+            return 'preparando';
+        }
+
+        if (
+            (int) $activacion->user_id !== (int) $usuario->id
+        ) {
+            return 'preparando';
+        }
+
+        if (!$activacion->isVigente()) {
+            return 'requiere_reenvio';
+        }
+
+        if ($activacion->enviado_at !== null) {
+            return 'correo_enviado';
+        }
+
+        if ($activacion->ultimo_error_envio !== null) {
+            return 'requiere_reenvio';
+        }
+
+        return 'preparando';
     }
 
     /*
@@ -229,13 +358,11 @@ class Orden extends Model
         if ($this->estado === self::ESTADO_VENCIDA) {
 
             return true;
-
         }
 
         if (!$this->isPendiente()) {
 
             return false;
-
         }
 
         return $this->vence_at !== null
@@ -450,19 +577,17 @@ class Orden extends Model
                 self::ESTADO_VENCIDA
             )
 
-            ->orWhere(function (Builder $query) {
+                ->orWhere(function (Builder $query) {
 
-                $query->where(
-                    'estado',
-                    self::ESTADO_PENDIENTE
-                )
+                    $query->where(
+                        'estado',
+                        self::ESTADO_PENDIENTE
+                    )
 
-                ->whereNotNull('vence_at')
+                        ->whereNotNull('vence_at')
 
-                ->where('vence_at', '<=', now());
-
-            });
-
+                        ->where('vence_at', '<=', now());
+                });
         });
     }
 
@@ -502,9 +627,9 @@ class Orden extends Model
             self::ESTADO_PAGADA
         )
 
-        ->whereNotNull('pagada_at')
+            ->whereNotNull('pagada_at')
 
-        ->whereNull('procesada_at');
+            ->whereNull('procesada_at');
     }
 
     public function scopePorUsuario(
@@ -524,6 +649,16 @@ class Orden extends Model
             'email_comprador',
             Str::lower(trim($email))
         );
+    }
+
+    public function scopeConSuscripcion(Builder $query): Builder
+    {
+        return $query->whereHas('suscripcion');
+    }
+
+    public function scopeSinSuscripcion(Builder $query): Builder
+    {
+        return $query->whereDoesntHave('suscripcion');
     }
 
     public function scopeRecientes(

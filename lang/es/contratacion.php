@@ -196,7 +196,7 @@ return [
 
     'summary' => [
 
-        'title' => 'Resumen de tu contratación',
+        'title' => 'Tu contratación',
 
         'description' => 'Revisá los datos de tu compra antes de continuar.',
 
@@ -269,6 +269,8 @@ return [
     */
 
     'actions' => [
+        'back_to_checkout' => 'Volver a la contratación',
+
 
         'contract' => 'Contratar servicio',
 
@@ -305,7 +307,14 @@ return [
         'contact' => 'Contactar con Fuerte y Claro',
 
         'processing' => 'Procesando...',
+        'resend_activation' => 'Solicitar un nuevo enlace de activación',
 
+
+        'confirm_payment' => 'Verificar pago',
+
+        'check_subscription_payment' => 'Verificar pago',
+
+        'refresh_order_status' => 'Actualizar estado',
     ],
 
     /*
@@ -341,6 +350,9 @@ return [
     */
 
     'payment' => [
+        'not_paid_title' => 'Pago no realizado',
+        'not_paid_description' => 'Podés retomar tu contratación.',
+
 
         'title' => 'Realizá el pago',
 
@@ -350,17 +362,17 @@ return [
 
         'secure_description' => 'Los datos de tu medio de pago se procesan directamente a través de PayPal.',
 
-        'pending_title' => 'Estamos esperando tu pago',
+        'pending_title' => 'Pago pendiente',
 
-        'pending_description' => 'Tu contratación fue registrada, pero todavía no recibimos la confirmación del pago.',
+        'pending_description' => 'Todavía no recibimos la confirmación del pago.',
 
-        'processing_title' => 'Estamos verificando tu pago',
+        'processing_title' => 'Estamos confirmando tu pago',
 
-        'processing_description' => 'La confirmación puede demorar unos instantes. No realices otro pago mientras verificamos esta operación.',
+        'processing_description' => 'Aguardá unos instantes. No realices otro pago.',
 
         'success_title' => '¡Pago confirmado!',
 
-        'success_description' => 'Recibimos la confirmación de tu pago. Estamos preparando el acceso a los servicios que contrataste.',
+        'success_description' => 'Gracias por tu contratación.',
 
         'cancelled_title' => 'Pago interrumpido',
 
@@ -376,6 +388,13 @@ return [
 
         'unavailable' => 'El sistema de pagos no está disponible en este momento.',
 
+
+        'approval_help' => 'Si ya aprobaste el pago en PayPal, utilizá esta opción para verificarlo.',
+        'auto_refresh' => 'Esta página se actualizará automáticamente.',
+
+        'auto_refresh_timeout' => 'La confirmación está demorando. Verificá tu pago antes de volver a pagar.',
+
+        'auto_refresh_waiting' => 'Confirmando tu pago...',
     ],
 
     /*
@@ -390,8 +409,8 @@ return [
 
         'description' => 'Tu contratación fue confirmada.',
 
-        'email_sent' => 'Enviamos las instrucciones de acceso a tu correo electrónico.',
-
+        'email_sent' => 'Te enviamos un correo electrónico con las instrucciones para activar tu cuenta. Revisá también la carpeta de correo no deseado.',
+        'resend_required' => 'Necesitás solicitar un nuevo enlace para activar tu cuenta. Tu contratación ya está confirmada y no necesitás realizar otro pago.',
         'check_email' => 'Revisá tu bandeja de entrada y, si no encontrás nuestro mensaje, consultá la carpeta de correo no deseado.',
 
         'create_password' => 'Creá tu contraseña para acceder a tu cuenta.',
@@ -446,6 +465,12 @@ return [
 
         'legal_unavailable' => 'La contratación no está disponible hasta que se publiquen las condiciones del servicio.',
 
+
+        'paypal_unavailable' => 'No pudimos completar la consulta u operación con PayPal. Verificá el estado de tu contratación antes de realizar otro pago.',
+
+        'paypal_confirmed' => 'Tu pago fue confirmado correctamente.',
+
+        'paypal_pending' => 'Todavía no recibimos la confirmación del pago. Consultá el estado de tu contratación antes de realizar otro pago.',
     ],
 
     /*

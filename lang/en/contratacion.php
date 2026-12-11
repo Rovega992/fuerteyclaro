@@ -196,7 +196,7 @@ return [
 
     'summary' => [
 
-        'title' => 'Your order summary',
+        'title' => 'Your order',
 
         'description' => 'Review your purchase details before continuing.',
 
@@ -269,6 +269,8 @@ return [
     */
 
     'actions' => [
+        'back_to_checkout' => 'Return to your order',
+
 
         'contract' => 'Purchase service',
 
@@ -305,7 +307,14 @@ return [
         'contact' => 'Contact Fuerte y Claro',
 
         'processing' => 'Processing...',
+        'resend_activation' => 'Request a new activation link',
 
+
+        'confirm_payment' => 'Check payment',
+
+        'check_subscription_payment' => 'Check payment',
+
+        'refresh_order_status' => 'Refresh status',
     ],
 
     /*
@@ -341,6 +350,9 @@ return [
     */
 
     'payment' => [
+        'not_paid_title' => 'Payment not completed',
+        'not_paid_description' => 'You can resume your purchase.',
+
 
         'title' => 'Complete your payment',
 
@@ -350,17 +362,17 @@ return [
 
         'secure_description' => 'Your payment details are processed directly by PayPal.',
 
-        'pending_title' => 'We are waiting for your payment',
+        'pending_title' => 'Payment pending',
 
-        'pending_description' => 'Your order has been registered, but we have not yet received payment confirmation.',
+        'pending_description' => 'We have not yet received payment confirmation.',
 
-        'processing_title' => 'We are verifying your payment',
+        'processing_title' => 'Confirming your payment',
 
-        'processing_description' => 'Confirmation may take a few moments. Please do not make another payment while we verify this transaction.',
+        'processing_description' => 'Please wait a moment. Do not make another payment.',
 
         'success_title' => 'Payment confirmed!',
 
-        'success_description' => 'We have received confirmation of your payment. We are preparing access to your purchased services.',
+        'success_description' => 'Thank you for your purchase.',
 
         'cancelled_title' => 'Payment interrupted',
 
@@ -376,6 +388,13 @@ return [
 
         'unavailable' => 'The payment system is currently unavailable.',
 
+
+        'approval_help' => 'If you have already approved the payment in PayPal, use this option to verify it.',
+        'auto_refresh' => 'This page will update automatically.',
+
+        'auto_refresh_timeout' => 'Confirmation is taking longer than expected. Check your payment before paying again.',
+
+        'auto_refresh_waiting' => 'Confirming your payment...',
     ],
 
     /*
@@ -390,8 +409,8 @@ return [
 
         'description' => 'Your purchase has been confirmed.',
 
-        'email_sent' => 'We have sent access instructions to your email address.',
-
+       'email_sent' => 'We have sent you an email with instructions to activate your account. Please also check your spam folder.',
+        'resend_required' => 'You need to request a new account activation link. Your purchase has already been confirmed, and you do not need to pay again.',
         'check_email' => 'Check your inbox. If you cannot find our message, please check your spam folder.',
 
         'create_password' => 'Create your password to access your account.',
@@ -446,6 +465,12 @@ return [
 
         'legal_unavailable' => 'Purchases are unavailable until the terms of service have been published.',
 
+
+        'paypal_unavailable' => 'We could not complete the PayPal request. Please check your order status before making another payment.',
+
+        'paypal_confirmed' => 'Your payment has been confirmed.',
+
+        'paypal_pending' => 'We have not yet received payment confirmation. Please check your order status before making another payment.',
     ],
 
     /*

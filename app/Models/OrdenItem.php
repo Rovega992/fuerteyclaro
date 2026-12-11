@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class OrdenItem extends Model
 {
@@ -124,6 +126,78 @@ class OrdenItem extends Model
         );
     }
 
+    public function suscripcion(): HasOne
+    {
+        return $this->hasOne(
+            Suscripcion::class,
+            'orden_item_id'
+        );
+    }
+
+    public function creditosClases(): HasMany
+    {
+        return $this->hasMany(
+            CreditoClase::class,
+            'orden_item_id'
+        );
+    }
+
+
+    public function periodosMembresias(): HasMany
+    {
+        return $this->hasMany(
+            PeriodoMembresia::class,
+            'orden_item_id'
+        );
+    }
+
+    public function tieneSuscripcionVinculada(): bool
+    {
+        return $this->exists && $this->suscripcion()->exists();
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDACIÓN DE CONTRATACIÓN RECURRENTE
+    |--------------------------------------------------------------------------
+    */
+
+    public function tieneCondicionesSuscripcionValidas(): bool
+    {
+        return $this->isMembresiaGrupal()
+            && $this->isFacturacionMensual()
+            && $this->cantidad === 1
+            && $this->cantidad_encuentros > 0
+            && $this->total_encuentros === $this->cantidad_encuentros
+            && $this->plazo_reserva_dias > 0
+            && $this->moneda === 'USD'
+            && filled($this->nombre_es)
+            && filled($this->nombre_en)
+            && preg_match('/^\d{1,10}\.\d{2}$/D', (string) $this->precio_unitario) === 1
+            && $this->precio_unitario !== '0.00'
+            && $this->subtotal === $this->precio_unitario
+            && $this->total === $this->precio_unitario
+            && $this->descuento === '0.00';
+    }
+
+    public function puedeCrearSuscripcion(): bool
+    {
+        if (!$this->exists || !$this->tieneCondicionesSuscripcionValidas()) {
+            return false;
+        }
+
+        $orden = $this->orden;
+
+        return $orden !== null
+            && $orden->isSuscripcion()
+            && $orden->puedePagarse()
+            && $orden->moneda === $this->moneda
+            && $orden->total === $this->total
+            && $orden->items()->count() === 1
+            && !$orden->suscripcion()->exists()
+            && !$this->tieneSuscripcionVinculada();
+    }
+
     /*
     |--------------------------------------------------------------------------
     | INTERNACIONALIZACIÓN
@@ -140,7 +214,6 @@ class OrdenItem extends Model
 
             return $this->nombre_en
                 ?: $this->nombre_es;
-
         }
 
         return $this->nombre_es
@@ -157,7 +230,6 @@ class OrdenItem extends Model
 
             return $this->descripcion_en
                 ?: $this->descripcion_es;
-
         }
 
         return $this->descripcion_es
@@ -209,14 +281,14 @@ class OrdenItem extends Model
     {
         return $this->isSuscripcion()
             && $this->intervalo_facturacion ===
-                self::INTERVALO_MENSUAL;
+            self::INTERVALO_MENSUAL;
     }
 
     public function isFacturacionAnual(): bool
     {
         return $this->isSuscripcion()
             && $this->intervalo_facturacion ===
-                self::INTERVALO_ANUAL;
+            self::INTERVALO_ANUAL;
     }
 
     /*
@@ -246,6 +318,59 @@ class OrdenItem extends Model
     }
 
     /*
+|--------------------------------------------------------------------------
+| DERECHOS ACADÉMICOS
+|--------------------------------------------------------------------------
+*/
+
+    public function generaCreditosIndividuales(): bool
+    {
+        return $this->isIndividual()
+            && $this->isPagoUnico()
+            && $this->total_encuentros > 0;
+    }
+
+
+    public function generaPeriodosMembresia(): bool
+    {
+        return $this->isMembresiaGrupal();
+    }
+
+
+    public function cantidadCreditosAGenerar(): int
+    {
+        if (!$this->generaCreditosIndividuales()) {
+            return 0;
+        }
+
+        return $this->total_encuentros;
+    }
+
+
+    public function cantidadCreditosGenerados(): int
+    {
+        return $this->creditosClases()->count();
+    }
+
+
+    public function cantidadPeriodosGenerados(): int
+    {
+        return $this->periodosMembresias()->count();
+    }
+
+
+    public function tieneCreditosGenerados(): bool
+    {
+        return $this->creditosClases()->exists();
+    }
+
+
+    public function tienePeriodosGenerados(): bool
+    {
+        return $this->periodosMembresias()->exists();
+    }
+
+    /*
     |--------------------------------------------------------------------------
     | REFERENCIAS DE PAYPAL
     |--------------------------------------------------------------------------
@@ -270,15 +395,13 @@ class OrdenItem extends Model
     |
     */
 
-    public function getFechaLimiteReserva():
-        ?\Illuminate\Support\Carbon
+    public function getFechaLimiteReserva(): ?\Illuminate\Support\Carbon
     {
         $orden = $this->orden;
 
         if (!$orden || !$orden->tienePagoConfirmado()) {
 
             return null;
-
         }
 
         return $orden->pagada_at
@@ -434,6 +557,16 @@ class OrdenItem extends Model
         );
     }
 
+    public function scopeConSuscripcion(Builder $query): Builder
+    {
+        return $query->whereHas('suscripcion');
+    }
+
+    public function scopeSinSuscripcion(Builder $query): Builder
+    {
+        return $query->whereDoesntHave('suscripcion');
+    }
+
     public function scopeDeOrdenesPagadas(
         Builder $query
     ): Builder {
@@ -446,8 +579,7 @@ class OrdenItem extends Model
                     'estado',
                     Orden::ESTADO_PAGADA
                 )
-                ->whereNotNull('pagada_at');
-
+                    ->whereNotNull('pagada_at');
             }
         );
     }

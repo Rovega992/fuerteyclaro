@@ -30,9 +30,9 @@
             <a href="{{ route('home') }}#inicio"
                class="website-brand">
 
-                @if (file_exists(public_path('images/brand/logo.png')))
+                @if (file_exists(public_path('images//otro/logo.png')))
 
-                    <img src="{{ asset('images/brand/logo.png') }}"
+                    <img src="{{ asset('images/logo.png') }}"
                          alt="{{ __('website.brand.name') }}"
                          class="website-brand-logo">
 
