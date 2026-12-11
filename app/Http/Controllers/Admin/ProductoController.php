@@ -168,7 +168,7 @@ class ProductoController extends Controller
 
             'visibles' => Producto::visiblesWeb()->count(),
 
-            'suscripciones' => Producto::suscripciones()->count(),
+            'suscripciones' => Producto::query()->suscripciones()->count(),
 
             'pagos_unicos' => Producto::pagosUnicos()->count(),
 
