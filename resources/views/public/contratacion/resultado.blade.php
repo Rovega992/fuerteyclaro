@@ -38,6 +38,10 @@
             && $habilitado
             && !$pagoNoRealizado;
 
+        $confirmarAutomaticamente = $esperarPago
+            && $orden->isPagoUnico()
+            && ($puedeCapturarse ?? false);
+
         $esperarAcceso = $confirmado
             && $estadoAcceso === 'preparando'
             && config('contratacion.activacion.automatica', false);
@@ -511,6 +515,31 @@
             | No realiza operaciones financieras ni solicitudes a PayPal.
             |
             */
+
+            // Confirmar una sola vez por orden y pestaña, mediante POST.
+            const confirmarAutomaticamente = @json($confirmarAutomaticamente);
+            const claveConfirmacion = 'paypal_confirmacion_' + @json($orden->uuid);
+
+            if (form && confirmarAutomaticamente) {
+                let intentoRealizado = true;
+
+                try {
+                    intentoRealizado = sessionStorage.getItem(claveConfirmacion) === '1';
+
+                    if (!intentoRealizado) {
+                        sessionStorage.setItem(claveConfirmacion, '1');
+                    }
+                } catch (error) {
+                    // Conservar la confirmación manual si no hay almacenamiento.
+                }
+
+                if (!intentoRealizado && typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                    return;
+                }
+
+                form.classList.remove('d-none');
+            }
 
             @if ($esperarPago || $esperarAcceso)
 

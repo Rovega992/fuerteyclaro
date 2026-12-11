@@ -74,8 +74,6 @@ class PayPalCheckoutController extends Controller
         }
     }
 
-    /** GET: mostrar el resultado local sin ejecutar operaciones financieras. */
-    /** GET: mostrar el resultado sin iniciar ni capturar pagos. */
     public function resultado(Request $request, Orden $orden): Response
     {
         $this->verificarAccesoOrden($request, $orden);
@@ -83,11 +81,10 @@ class PayPalCheckoutController extends Controller
         $orden->refresh();
 
         $pagoNoRealizado = false;
+        $puedeCapturarse = false;
 
         $confirmado = $orden->isPagada()
             && $orden->tienePagoConfirmado();
-
-
 
         if (
             !$confirmado
@@ -100,6 +97,9 @@ class PayPalCheckoutController extends Controller
 
                 $pagoNoRealizado =
                     ($resultado['pago_no_realizado'] ?? false) === true;
+
+                $puedeCapturarse =
+                    ($resultado['puede_capturarse'] ?? false) === true;
             } catch (Throwable $e) {
                 $this->registrarError($orden, 'resultado', $e);
             }
@@ -109,11 +109,13 @@ class PayPalCheckoutController extends Controller
 
         if ($orden->isPagada() && $orden->tienePagoConfirmado()) {
             $pagoNoRealizado = false;
+            $puedeCapturarse = false;
         }
 
         return response()->view('public.contratacion.resultado', [
             'orden' => $orden,
             'pagoNoRealizado' => $pagoNoRealizado,
+            'puedeCapturarse' => $puedeCapturarse,
         ])->header('Cache-Control', 'no-store, private');
     }
 
