@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Mail;
+use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
+use Symfony\Component\Mailer\Transport\Dsn;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -27,12 +30,45 @@ class AppServiceProvider extends ServiceProvider
     | INICIALIZACIÓN DE SERVICIOS
     |--------------------------------------------------------------------------
     */
-
     public function boot(): void
     {
         $this->configurarLimitadoresActivacion();
+
+        $this->configurarTransporteBrevo();
     }
 
+    /*
+|--------------------------------------------------------------------------
+| TRANSPORTE DE CORREO BREVO
+|--------------------------------------------------------------------------
+|
+| Registra el transporte de correo transaccional mediante
+| la API HTTPS de Brevo, sin utilizar conexiones SMTP.
+|
+*/
+
+    private function configurarTransporteBrevo(): void
+    {
+        Mail::extend('brevo', function (array $config = []) {
+
+            $apiKey = (string) config('services.brevo.key');
+
+            if (trim($apiKey) === '') {
+
+                throw new \RuntimeException(
+                    'La clave API de Brevo no está configurada.'
+                );
+            }
+
+            return (new BrevoTransportFactory())->create(
+                new Dsn(
+                    'brevo+api',
+                    'default',
+                    $apiKey
+                )
+            );
+        });
+    }
 
     /*
     |--------------------------------------------------------------------------
@@ -61,7 +97,7 @@ class AppServiceProvider extends ServiceProvider
                     Limit::perMinute(30)
                         ->by(
                             'activacion-consulta-ip:'
-                            . $request->ip()
+                                . $request->ip()
                         ),
 
                 ];
@@ -94,13 +130,11 @@ class AppServiceProvider extends ServiceProvider
                 ) {
 
                     $identificador = $activacion->uuid;
-
                 } else {
 
                     $identificador = is_string($activacion)
                         ? $activacion
                         : 'desconocida';
-
                 }
 
                 $identificadorHash = hash(
@@ -113,13 +147,13 @@ class AppServiceProvider extends ServiceProvider
                     Limit::perMinute(10)
                         ->by(
                             'activacion-cuenta-ip:'
-                            . $request->ip()
+                                . $request->ip()
                         ),
 
                     Limit::perMinute(5)
                         ->by(
                             'activacion-cuenta-enlace:'
-                            . $identificadorHash
+                                . $identificadorHash
                         ),
 
                 ];
@@ -142,7 +176,7 @@ class AppServiceProvider extends ServiceProvider
                     Limit::perMinute(30)
                         ->by(
                             'activacion-reenvio-consulta-ip:'
-                            . $request->ip()
+                                . $request->ip()
                         ),
 
                 ];
@@ -181,7 +215,6 @@ class AppServiceProvider extends ServiceProvider
                 ) {
 
                     $email = 'correo-invalido';
-
                 }
 
                 $emailHash = hash_hmac(
@@ -199,13 +232,13 @@ class AppServiceProvider extends ServiceProvider
                     Limit::perMinute(5)
                         ->by(
                             'activacion-reenvio-ip-minuto:'
-                            . $request->ip()
+                                . $request->ip()
                         ),
 
                     Limit::perHour(20)
                         ->by(
                             'activacion-reenvio-ip-hora:'
-                            . $request->ip()
+                                . $request->ip()
                         ),
 
                     /*
@@ -215,13 +248,13 @@ class AppServiceProvider extends ServiceProvider
                     Limit::perMinute(2)
                         ->by(
                             'activacion-reenvio-email-minuto:'
-                            . $emailHash
+                                . $emailHash
                         ),
 
                     Limit::perHour(10)
                         ->by(
                             'activacion-reenvio-email-hora:'
-                            . $emailHash
+                                . $emailHash
                         ),
 
                 ];
