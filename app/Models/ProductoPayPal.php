@@ -149,9 +149,7 @@ class ProductoPayPal extends Model
             if (blank($registro->uuid)) {
 
                 $registro->uuid = (string) Str::uuid();
-
             }
-
         });
     }
 
@@ -253,7 +251,6 @@ class ProductoPayPal extends Model
         ) {
 
             return false;
-
         }
 
         return $this->perteneceAlComercioActual()
@@ -382,7 +379,6 @@ class ProductoPayPal extends Model
             default => throw new \RuntimeException(
                 'El intervalo de facturación no es válido.'
             ),
-
         };
     }
 
@@ -397,9 +393,9 @@ class ProductoPayPal extends Model
         $precio = (string) $this->precio;
 
         return preg_match(
-                '/^[0-9]{1,10}\.[0-9]{2}$/D',
-                $precio
-            ) === 1
+            '/^[0-9]{1,10}\.[0-9]{2}$/D',
+            $precio
+        ) === 1
 
             && preg_match('/[1-9]/', $precio) === 1
 
@@ -432,9 +428,7 @@ class ProductoPayPal extends Model
         $producto = $this->producto;
 
         if ($producto === null) {
-
             return false;
-
         }
 
         return $producto->isGrupal()
@@ -442,19 +436,13 @@ class ProductoPayPal extends Model
             && $producto->isSuscripcion()
 
             && (string) $producto->precio
-                === (string) $this->precio
+            === (string) $this->precio
 
             && $producto->moneda
-                === $this->moneda
-
-            && $producto->cantidad_encuentros
-                === $this->cantidad_encuentros
-
-            && $producto->plazo_reserva_dias
-                === $this->plazo_reserva_dias
+            === $this->moneda
 
             && $producto->intervalo_facturacion
-                === $this->intervalo_facturacion;
+            === $this->intervalo_facturacion;
     }
 
     /*
@@ -598,7 +586,6 @@ class ProductoPayPal extends Model
         ) {
 
             return $query->whereRaw('1 = 0');
-
         }
 
         return $query
@@ -618,7 +605,6 @@ class ProductoPayPal extends Model
         ) {
 
             return $query->whereRaw('1 = 0');
-
         }
 
         return $query
@@ -638,7 +624,6 @@ class ProductoPayPal extends Model
         ) {
 
             return $query->whereRaw('1 = 0');
-
         }
 
         return $query
@@ -842,7 +827,6 @@ class ProductoPayPal extends Model
                     ->where('visible_web', true)
                     ->where('modalidad', 'grupal')
                     ->where('tipo_pago', 'suscripcion');
-
             });
     }
 

@@ -1029,17 +1029,13 @@ class Suscripcion extends Model
     {
         if (
             !$this->tieneCondicionesComercialesValidas()
-
             || !$this->tieneRelacionesComercialesValidas()
         ) {
-
             return false;
         }
 
         $orden = $this->orden;
-
         $item = $this->ordenItem;
-
         $plan = $this->productoPayPal;
 
         return (string) $this->precio
@@ -1066,14 +1062,8 @@ class Suscripcion extends Model
             && $this->cantidad_encuentros
             === $item->total_encuentros
 
-            && $this->cantidad_encuentros
-            === $plan->cantidad_encuentros
-
             && $this->plazo_reserva_dias
             === $item->plazo_reserva_dias
-
-            && $this->plazo_reserva_dias
-            === $plan->plazo_reserva_dias
 
             && $this->intervalo_facturacion
             === $item->intervalo_facturacion
@@ -1087,7 +1077,6 @@ class Suscripcion extends Model
             && $this->renovacion_automatica
             === $plan->renovacion_automatica;
     }
-
     /*
     |--------------------------------------------------------------------------
     | DISPONIBILIDAD PARA CREACIÓN EXTERNA
