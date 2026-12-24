@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Models\Pago;
+use App\Services\Academico\CreditoClaseService;
+use App\Services\Academico\PeriodoMembresiaService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
@@ -33,7 +35,9 @@ class PostPagoContratacionService
 
     public function __construct(
         private readonly ProcesamientoContratacionService $procesamiento,
-        private readonly EnvioActivacionCuentaService $envios
+        private readonly EnvioActivacionCuentaService $envios,
+        private readonly CreditoClaseService $creditos,
+        private readonly PeriodoMembresiaService $periodos
     ) {
     }
 
@@ -143,6 +147,44 @@ class PostPagoContratacionService
 
         /*
         |--------------------------------------------------------------------------
+        | GENERACIÓN DE DERECHOS ACADÉMICOS
+        |--------------------------------------------------------------------------
+        */
+
+        $errorAcademico = null;
+
+        $etapaAcademica = $pago->isPagoUnico()
+            ? 'generacion_creditos_individuales'
+            : 'generacion_periodo_membresia';
+
+        try {
+            if ($pago->isPagoUnico()) {
+                $this->creditos->generarDesdePago($pago->id);
+            } elseif ($pago->isSuscripcion()) {
+                $this->periodos->generarDesdePago($pago->id);
+            }
+        } catch (Throwable $exception) {
+            $errorAcademico = 'error_' . $etapaAcademica;
+
+            $this->registrarError(
+                $pago,
+                $etapaAcademica,
+                $exception
+            );
+        }
+
+        // Las renovaciones no requieren un nuevo envío de activación.
+        if ($pago->isRenovacion()) {
+            return $this->resultado(
+                $errorAcademico ? self::ESTADO_PENDIENTE : self::ESTADO_COMPLETADO,
+                $pago,
+                $resultado,
+                motivo: $errorAcademico
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
         | ENVÍO DE ACTIVACIÓN
         |--------------------------------------------------------------------------
         |
@@ -240,6 +282,22 @@ class PostPagoContratacionService
                 motivo: 'envio_no_confirmado'
             );
 
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | EVALUAR RESULTADO ACADÉMICO
+        |--------------------------------------------------------------------------
+        */
+
+        if ($errorAcademico) {
+            return $this->resultado(
+                self::ESTADO_PENDIENTE,
+                $pago,
+                $resultado,
+                $resultadoEnvio,
+                motivo: $errorAcademico
+            );
         }
 
         /*

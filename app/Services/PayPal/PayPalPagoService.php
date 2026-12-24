@@ -35,11 +35,13 @@ class PayPalPagoService
         $fecha = $this->fecha($captura['fecha_creacion'] ?? null);
         $pago = DB::transaction(function () use ($orden, $resultado, $captura, $id, $externa, $fecha) {
             $o = Orden::query()->lockForUpdate()->findOrFail($orden->id);
-            if (!$o->isPagoUnico() || $o->items()->count() !== 1
+            if (
+                !$o->isPagoUnico() || $o->items()->count() !== 1
                 || !$o->items()->where('modalidad', 'individual')->where('tipo_pago', 'unico')->exists()
                 || ($resultado['orden_uuid'] ?? null) !== $o->uuid
                 || ($resultado['merchant_id'] ?? null) !== config('paypal.merchant_id')
-                || ($resultado['entorno'] ?? null) !== $this->auth->getMode()) {
+                || ($resultado['entorno'] ?? null) !== $this->auth->getMode()
+            ) {
                 throw new RuntimeException('La captura no corresponde a la orden.');
             }
             $this->validarImporte($captura['importe'] ?? null, $captura['moneda'] ?? null, $o->total, $o->moneda);
@@ -51,8 +53,10 @@ class PayPalPagoService
                 if ($p->isDirty()) $p->save();
                 return $p;
             }
-            if (!in_array($o->estado, ['pendiente', 'procesando'], true)
-                || Pago::query()->where('orden_id', $o->id)->whereNotNull('confirmado_at')->exists()) {
+            if (
+                !in_array($o->estado, ['pendiente', 'procesando'], true)
+                || Pago::query()->where('orden_id', $o->id)->whereNotNull('confirmado_at')->exists()
+            ) {
                 throw new RuntimeException('La orden requiere conciliación manual.');
             }
             $p = $this->nuevoPago($o, null, Pago::TIPO_UNICO, $fecha);
@@ -86,7 +90,7 @@ class PayPalPagoService
             'end_time' => $fecha->copy()->addDay()->utc()->format('Y-m-d\TH:i:s\Z'),
         ]);
         if (!$response->successful()) throw new RuntimeException('No se pudo consultar el cobro recurrente.');
-        $coincidencias = collect($response->json('transactions', []))->filter(fn ($t) => is_array($t) && ($t['id'] ?? null) === $id)->values();
+        $coincidencias = collect($response->json('transactions', []))->filter(fn($t) => is_array($t) && ($t['id'] ?? null) === $id)->values();
         if ($coincidencias->count() !== 1) throw new RuntimeException('Cobro no localizado; requiere conciliación.');
         $t = $coincidencias->first();
         if (($t['status'] ?? null) !== 'COMPLETED') throw new RuntimeException('Cobro recurrente no confirmado.');
@@ -94,8 +98,10 @@ class PayPalPagoService
         $pago = DB::transaction(function () use ($s, $id, $t, $fecha) {
             $o = Orden::query()->lockForUpdate()->findOrFail($s->orden_id);
             $actual = Suscripcion::query()->lockForUpdate()->findOrFail($s->id);
-            if (!$actual->perteneceALaAplicacionActual() || $actual->paypal_subscription_id !== $s->paypal_subscription_id
-                || !$actual->coincideConCondicionesContratadas() || !$o->isSuscripcion()) {
+            if (
+                !$actual->perteneceALaAplicacionActual() || $actual->paypal_subscription_id !== $s->paypal_subscription_id
+                || !$actual->coincideConCondicionesContratadas() || !$o->isSuscripcion()
+            ) {
                 throw new RuntimeException('Condiciones de suscripción incompatibles.');
             }
             $this->validarImporte(data_get($t, 'amount_with_breakdown.gross_amount.value'), data_get($t, 'amount_with_breakdown.gross_amount.currency_code'), $actual->precio, $actual->moneda);
@@ -132,11 +138,17 @@ class PayPalPagoService
     /** Ejecuta la contratación solo después del commit financiero definitivo. */
     private function procesarDespuesDelPago(Pago $pago): void
     {
-        if (!config('contratacion.activacion.automatica', false)
-            || !in_array($pago->tipo, [Pago::TIPO_UNICO, Pago::TIPO_SUSCRIPCION_INICIAL], true)
+        if (
+            !config('contratacion.activacion.automatica', false)
+            || !in_array($pago->tipo, [
+                Pago::TIPO_UNICO,
+                Pago::TIPO_SUSCRIPCION_INICIAL,
+                Pago::TIPO_SUSCRIPCION_RENOVACION,
+            ], true)
             || $pago->estado !== Pago::ESTADO_COMPLETADO
             || !$pago->tieneConfirmacion()
-            || $pago->importe_reembolsado > 0) {
+            || $pago->importe_reembolsado > 0
+        ) {
             return;
         }
 
@@ -182,7 +194,8 @@ class PayPalPagoService
         $netActual = $p->importe_neto === null ? $net : $this->centavos($p->importe_neto, true);
 
         if (($fee !== null && $feeActual !== $fee) || ($net !== null && $netActual !== $net)
-            || ($feeActual !== null && $netActual !== null && $feeActual + $netActual !== $bruto)) {
+            || ($feeActual !== null && $netActual !== null && $feeActual + $netActual !== $bruto)
+        ) {
             throw new RuntimeException('Desglose financiero incompatible; requiere conciliación.');
         }
 
@@ -220,16 +233,18 @@ class PayPalPagoService
     private function buscarTransaccion(string $id): ?Pago
     {
         $registros = Pago::query()->where('proveedor', 'paypal')->where('entorno', $this->auth->getMode())
-            ->where(fn ($q) => $q->where('paypal_transaction_id', $id)->orWhere('paypal_capture_id', $id))->lockForUpdate()->get();
+            ->where(fn($q) => $q->where('paypal_transaction_id', $id)->orWhere('paypal_capture_id', $id))->lockForUpdate()->get();
         if ($registros->count() > 1) throw new RuntimeException('Identificador financiero duplicado.');
         return $registros->first();
     }
 
     private function validarExistente(Pago $p, Orden $o, ?Suscripcion $s, string $id): void
     {
-        if (!$p->perteneceAlComercioActual() || $p->orden_id !== $o->id || $p->suscripcion_id !== $s?->id
+        if (
+            !$p->perteneceAlComercioActual() || $p->orden_id !== $o->id || $p->suscripcion_id !== $s?->id
             || !$p->tieneConfirmacion() || ($s && $p->paypal_subscription_id !== $s->paypal_subscription_id)
-            || (!$s && $p->paypal_capture_id !== $id)) throw new RuntimeException('Transacción existente incompatible.');
+            || (!$s && $p->paypal_capture_id !== $id)
+        ) throw new RuntimeException('Transacción existente incompatible.');
         $this->validarImporte($p->importe, $p->moneda, $s ? $s->precio : $o->total, $s ? $s->moneda : $o->moneda);
     }
 
