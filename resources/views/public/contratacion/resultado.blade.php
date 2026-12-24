@@ -207,6 +207,16 @@
                                                 aria-hidden="true"></i>
                                             @break
 
+                                        @case('requiere_verificacion_titularidad')
+                                            <i class="bi bi-shield-exclamation"
+                                                aria-hidden="true"></i>
+                                            @break
+
+                                        @case('revision_manual')
+                                            <i class="bi bi-exclamation-circle"
+                                                aria-hidden="true"></i>
+                                            @break
+
                                         @default
                                             <i class="bi bi-person-check"
                                                 aria-hidden="true"></i>
@@ -227,6 +237,8 @@
                                             'activada' => 'contratacion.activation.completed',
                                             'correo_enviado' => 'contratacion.activation.email_sent',
                                             'requiere_reenvio' => 'contratacion.activation.resend_required',
+                                            'requiere_verificacion_titularidad' => 'contratacion.activation.ownership_verification_required',
+                                            'revision_manual' => 'contratacion.activation.manual_review_required',
                                             default => 'contratacion.activation.pending',
                                         }) }}
 
@@ -279,6 +291,23 @@
                                             </a>
 
                                         @endif
+
+
+                                    {{-- VERIFICACIÓN DE TITULARIDAD O REVISIÓN MANUAL --}}
+
+                                    @elseif (in_array($estadoAcceso, [
+                                        'requiere_verificacion_titularidad',
+                                        'revision_manual',
+                                    ], true))
+
+                                        <a class="btn btn-primary"
+                                            href="{{ route('home') }}#contacto">
+
+                                            {{ app()->getLocale() === 'en'
+                                                ? 'Contact us'
+                                                : 'Contactanos' }}
+
+                                        </a>
 
 
                                     {{-- PREPARACIÓN DEL ACCESO --}}

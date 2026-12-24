@@ -352,6 +352,17 @@
 
                                         @enderror
 
+                                        @if (!$usuario && in_array(__('contratacion.validation.existing_email'), $errors->get('email_comprador'), true))
+                                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                                <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm">
+                                                    {{ __('contratacion.actions.login') }}
+                                                </a>
+                                                <a href="{{ url('/reenviar-activacion') }}" class="btn btn-outline-secondary btn-sm">
+                                                    {{ __('contratacion.actions.resend_activation') }}
+                                                </a>
+                                            </div>
+                                        @endif
+
                                         <div class="form-text"
                                              id="emailHelp">
 

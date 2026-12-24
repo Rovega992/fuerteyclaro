@@ -270,6 +270,26 @@ class Orden extends Model
         $usuario = $this->user;
 
         if (!$usuario) {
+
+            $email = Str::lower(trim((string) $this->email_comprador));
+
+            $cuentaExistente = User::query()
+                ->where('email', $email)
+                ->first();
+
+            if ($cuentaExistente !== null) {
+
+                if (
+                    !$cuentaExistente->isActivo()
+                    || !$cuentaExistente->isEstudianteActivo()
+                    || $cuentaExistente->hasAnyRole(['admin', 'profesor'])
+                ) {
+                    return 'revision_manual';
+                }
+
+                return 'requiere_verificacion_titularidad';
+            }
+
             return 'preparando';
         }
 

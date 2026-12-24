@@ -74,6 +74,11 @@ class ContratacionService
                 $usuario
             );
 
+            $this->validarCorreoComprador(
+                $comprador['email_comprador'],
+                $usuario
+            );
+
             /*
             |--------------------------------------------------------------------------
             | CALCULAR IMPORTES
@@ -422,6 +427,27 @@ class ContratacionService
                 __('contratacion.messages.unauthorized')
             );
 
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | VALIDAR CORREO DEL COMPRADOR
+    |--------------------------------------------------------------------------
+    */
+
+    private function validarCorreoComprador(
+        string $email,
+        ?User $usuario
+    ): void {
+        if ($usuario) {
+            return;
+        }
+
+        if (User::query()->whereRaw('LOWER(TRIM(email)) = ?', [$email])->exists()) {
+            throw ValidationException::withMessages([
+                'email_comprador' => __('contratacion.validation.existing_email'),
+            ]);
         }
     }
 

@@ -427,6 +427,10 @@ return [
 
         'booking_deadline' => 'Recordá que tenés :days días desde la confirmación del pago para realizar tus reservas.',
 
+        'ownership_verification_required' => 'Tu pago se ha confirmado correctamente. Para vincular esta contratación con tu cuenta, necesitamos verificar su titularidad. Comunicate con nosotros para completar el proceso. No es necesario realizar otro pago.',
+
+        'manual_review_required' => 'Tu pago se ha confirmado correctamente, pero la contratación requiere una revisión administrativa. Comunicate con nosotros para completar el proceso. No es necesario realizar otro pago.',
+
     ],
 
     /*
@@ -492,6 +496,8 @@ return [
         'email_invalid' => 'Ingresá una dirección de correo electrónico válida.',
 
         'email_max' => 'El correo electrónico no puede superar los 255 caracteres.',
+
+        'existing_email' => 'Este correo electrónico ya está registrado. Iniciá sesión para continuar con la contratación. Si todavía no activaste tu cuenta, solicitá un nuevo correo de activación.',
 
         'phone_invalid' => 'Ingresá un número de teléfono válido.',
 

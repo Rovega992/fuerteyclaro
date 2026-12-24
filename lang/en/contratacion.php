@@ -409,7 +409,7 @@ return [
 
         'description' => 'Your purchase has been confirmed.',
 
-       'email_sent' => 'We have sent you an email with instructions to activate your account. Please also check your spam folder.',
+        'email_sent' => 'We have sent you an email with instructions to activate your account. Please also check your spam folder.',
         'resend_required' => 'You need to request a new account activation link. Your purchase has already been confirmed, and you do not need to pay again.',
         'check_email' => 'Check your inbox. If you cannot find our message, please check your spam folder.',
 
@@ -426,6 +426,10 @@ return [
         'individual_booking' => 'Sign in to your account to check the schedule and book your individual lessons.',
 
         'booking_deadline' => 'Remember that you have :days days from payment confirmation to make your bookings.',
+
+        'ownership_verification_required' => 'Your payment has been successfully confirmed. To link this purchase to your account, we need to verify account ownership. Please contact us to complete the process. No additional payment is required.',
+
+'manual_review_required' => 'Your payment has been successfully confirmed, but your purchase requires administrative review. Please contact us to complete the process. No additional payment is required.',
 
     ],
 
@@ -492,6 +496,8 @@ return [
         'email_invalid' => 'Please enter a valid email address.',
 
         'email_max' => 'Your email address cannot exceed 255 characters.',
+
+        'existing_email' => 'This email address is already registered. Please sign in to continue with your purchase. If you have not activated your account yet, request a new activation email.',
 
         'phone_invalid' => 'Please enter a valid phone number.',
 
